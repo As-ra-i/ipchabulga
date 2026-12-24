@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>입차불가: AI가 추천한 차, 계약 전에 기계식 주차타워에 넣어 보세요</title>
+<meta name="description" content="AI가 추천한 차가 우리 건물 기계식 주차타워에 들어가는지 계약 전에 확인하세요. 높이, 너비, 길이, 무게를 mm와 kg로 대조해요.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c1c1e'/%3E%3Cpath d='M9 9l14 14M23 9L9 23' stroke='%23ff453a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app" data-load="loading">
+  <header class="bar">
+    <h1 class="led" id="led"><canvas id="ledCanvas" width="280" height="76" aria-hidden="true"></canvas><span class="sr" id="ledText">입차불가</span></h1>
+    <p class="tagline">AI가 추천한 차, 계약 전에 <br>주차타워에 넣어 보세요</p>
+    <button class="icon" id="sound" type="button" aria-pressed="true" aria-label="소리">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5v5h3.2l4.3 3.6V5.9L7.2 9.5z"/><path class="on" d="M15 9.2a4 4 0 010 5.6M17.6 6.6a7.6 7.6 0 010 10.8"/><path class="off" d="M15.4 9.6l4.8 4.8M20.2 9.6l-4.8 4.8"/></svg>
+    </button>
+  </header>
+
+  <p class="why" id="why"></p>
+
+  <section class="status" role="status">
+    <h2 id="loadTitle"></h2><p id="loadText"></p>
+    <button type="button" id="retry" hidden>다시 시도</button>
+  </section>
+
+  <section class="picks" aria-label="조건 고르기">
+    <label class="pick"><span>질문</span><select id="question"></select><i aria-hidden="true"></i></label>
+    <div class="pick"><label for="standard">주차타워</label><select id="standard"></select><i aria-hidden="true"></i></div>
+  </section>
+
+  <section class="verdict" aria-live="polite">
+    <p class="who" id="who"></p>
+    <p class="big" id="big"></p>
+    <p class="sub" id="sub"></p>
+  </section>
+
+  <div class="cars" id="cars" role="group" aria-label="이 질문에서 AI가 추천한 차"></div>
+
+  <section class="stage" id="stage" aria-label="주차타워 입구 그림">
+    <svg id="scene" role="img" aria-labelledby="sceneTitle"><title id="sceneTitle">주차타워 입구와 차의 뒷모습</title></svg>
+    <p class="callout" id="callout"></p>
+  </section>
+
+  <section class="gauges" aria-label="길이와 무게">
+    <div class="gauge" id="gLength"><span>길이</span><b><i></i><u></u></b><output></output></div>
+    <div class="gauge" id="gWeight"><span>무게</span><b><i></i><u></u></b><output></output></div>
+  </section>
+
+  <section class="actions">
+    <button class="slide" id="slide" type="button"><span class="fill"></span><span class="label" id="slideLabel">리프트에 밀어 넣기</span><span class="thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></span></button>
+    <div class="row">
+      <button class="alt" id="alt" type="button"></button>
+      <button class="copy" id="copy" type="button">판정표 복사</button>
+    </div>
+  </section>
+</main>
+
+<section class="more">
+  <article>
+    <h2>판정표</h2>
+    <p class="note" id="tableNote"></p>
+    <table id="table">
+      <thead><tr><th scope="col">차</th><th scope="col">높이</th><th scope="col">너비</th><th scope="col">길이</th><th scope="col">무게</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </article>
+
+  <article>
+    <h2 id="evTitle"></h2>
+    <p class="body" id="evBody"></p>
+    <h3>규격별로 못 들어가는 추천</h3>
+    <div class="rates" id="rates"></div>
+    <p class="note" id="evNote"></p>
+  </article>
+
+  <article>
+    <h2>근거</h2>
+    <ul class="sources">
+      <li><a id="srcQ" target="_blank" rel="noopener"></a><span id="srcQNote"></span></li>
+      <li><a href="https://www.genrank.com/ko-kr/methodology" target="_blank" rel="noopener">GenRank 측정 방법</a><span>질문을 고르고 AI 답변을 모으는 방법이에요.</span></li>
+      <li><a href="https://www.law.go.kr/법령/주차장법시행규칙" target="_blank" rel="noopener">국토교통부 주차장법 시행규칙 제16조의2</a><span id="srcLaw"></span></li>
+      <li><b>차량 제원</b><span>제조사 공개 제원. 너비는 사이드미러를 뺀 값이고, 무게는 가장 가벼운 트림의 공차중량으로 판정해요. 무거운 트림이 제한을 넘으면 주황으로 알려요.</span></li>
+    </ul>
+    <p class="note">그림의 틀은 실제 입구 크기가 아니라 들어갈 수 있는 차의 최대 치수예요. 같은 규격이라도 건물마다 제한이 다르니 계약 전에 입구 안내판을 확인하세요.</p>
+  </article>
+</section>
+<!-- pages -->
+
+<dialog id="custom" aria-labelledby="customTitle">
+  <form method="dialog" novalidate>
+    <h2 id="customTitle">내 건물 안내판</h2>
+    <p class="note">주차타워 입구에 적힌 숫자를 그대로 옮겨 주세요.</p>
+    <label><span>너비(전폭)</span><input name="width" inputmode="numeric" autocomplete="off"><em>mm</em></label>
+    <label><span>높이(전고)</span><input name="height" inputmode="numeric" autocomplete="off"><em>mm</em></label>
+    <label><span>길이(전장)</span><input name="length" inputmode="numeric" autocomplete="off"><em>mm</em></label>
+    <label><span>무게(중량)</span><input name="weight" inputmode="numeric" autocomplete="off"><em>kg</em></label>
+    <p class="error" id="customError" role="alert"></p>
+    <div class="buttons"><button type="button" id="customCancel">취소</button><button type="submit" class="strong">적용</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<noscript>이 도구는 자바스크립트를 켜야 움직여요.</noscript>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

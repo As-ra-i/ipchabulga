@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://as-ra-i.github.io/ipchabulga/sitemap.xml
