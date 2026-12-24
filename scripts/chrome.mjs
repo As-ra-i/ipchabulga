@@ -24,7 +24,9 @@ export async function openChrome(port) {
     send, ev, errs,
     size: (w, h, mobile = true, dpr = 2) => send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: dpr, mobile }),
     media: (...f) => send('Emulation.setEmulatedMedia', { features: f.map(([name, value]) => ({ name, value })) }),
-    goto: async url => { await send('Page.navigate', { url: 'about:blank' }); const p = new Promise(r => once['Page.loadEventFired'] = r); await send('Page.navigate', { url }); await p; },
+    goto: async url => { // 빈 화면의 load 신호를 다음 페이지 것으로 착각하지 않게 둘 다 기다린다
+      for (const u of ['about:blank', url]) { const p = new Promise(r => once['Page.loadEventFired'] = r); await send('Page.navigate', { url: u }); await p; }
+    },
     shot: async (file, full) => {
       const o = full ? { captureBeyondViewport: true, clip: { x: 0, y: 0, width: await ev('innerWidth'), height: await ev('document.documentElement.scrollHeight'), scale: 1 } } : {};
       fs.writeFileSync(file, Buffer.from((await send('Page.captureScreenshot', o)).data, 'base64'));

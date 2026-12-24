@@ -29,21 +29,31 @@ GenRank의 자동차 추천 질문 20개를 4주 동안 모은 AI 답변 518편�
 1. 질문과 주차타워를 골라요. 입구 안내판의 숫자를 직접 적을 수도 있어요.
 2. 버튼을 밀거나 눌러 차를 넣어요. 천장, 옆, 길이, 무게 가운데 걸리는 곳에서 멈춰요.
 3. 못 들어가면 대안 버튼으로 들어가는 추천 차를 바로 넣어 봐요.
-4. 판정표를 복사해 가족이나 딜러에게 보내요. 주소에 질문, 차, 주차타워가 담겨서 같은 화면이 열려요.
+4. 책갈피를 눌러 후보에 담아요. 내 주차타워와 후보가 이 브라우저에 남아서, 다음에 열면 "내 후보 3대 중 1대가 들어가요"부터 보여 줘요. 새 주 측정이 나오면 추천 횟수와 지난주와 달라진 추천도 바뀌어요.
+5. 판정표를 복사해 가족이나 딜러에게 보내요. 주소에 질문, 차, 주차타워가 담겨서 같은 화면이 열려요.
 
 초록은 입차가능, 빨강은 입차불가, 주황은 턱걸이예요. 여유가 10mm나 10kg 이하이거나, 무거운 트림이 무게 제한을 넘으면 턱걸이로 표시해요.
 
-## GenRank API를 어떻게 썼나요
+## GenRank.com API를 어떻게 썼나요
 
-`GET https://www.genrank.com/api/v2/questions/{slug}/results?language=ko&week=YYYY-MM-DD`
+화면의 추천 차, 추천 횟수, 비율은 모두 API 응답에서 계산해요. 호출하는 코드는 [`scripts/collect.py`](scripts/collect.py)에 있어요.
 
-질문마다 2026년 11월 29일, 12월 6일, 13일, 20일에 시작하는 주의 결과를 받아 세 가지를 써요.
+- `GET https://www.genrank.com/api/v2/runs?language=ko&weeks=8`: 측정이 끝난 최근 4주를 찾아요.
+- `GET https://www.genrank.com/api/v2/questions/{slug}/results?language=ko&week=YYYY-MM-DD`: 질문 20개의 주간 응답을 받아요.
 
-- **추천된 차 이름:** 같은 차의 표기를 `data/specs.json`의 별칭과 정확히 맞춰 묶고, 제원과 대조해요.
-- **AI별 추천 여부:** 최근 주에 AI 6곳 중 몇 곳이 추천했는지 세어 순서를 정해요.
-- **답변 문장:** '기계식', '중량' 같은 낱말이 나왔는지 세요.
+| 응답에서 쓰는 값 | 화면에서 하는 일 |
+| --- | --- |
+| `responses[].entities`의 이름과 순서 | 같은 차의 표기를 `data/specs.json`의 별칭과 정확히 맞춰 묶고 제원과 대조해요. AI 6곳 중 몇 곳이 추천했는지 세고, 동률이면 답변에서 더 앞에 나온 차를 먼저 놓아요 |
+| `responses[].response_text` | '기계식', '중량' 같은 낱말이 나왔는지만 세고 원문은 저장하지 않아요 |
+| `week_start` | 데이터 옆에 측정 주를 적고, 지난주와 달라진 추천을 찾아요 |
 
-웹앱은 API 키를 쓰거나 저장하지 않아요. 모아 둔 자료만 읽어요. 질문별 원문은 앱의 근거 영역에서 GenRank로 이어지고, 측정 방법은 [GenRank 방법론](https://www.genrank.com/ko-kr/methodology)에 있어요.
+응답은 `data/answers/`에 저장해 두고 써요. 새 주가 나오면 아래 명령이 없는 주만 받아 자료, 정적 사이트, 검사까지 이어서 해요.
+
+```sh
+GENRANK_API_KEY=... bash scripts/refresh.sh
+```
+
+키는 환경 변수나 macOS 키체인에서만 읽어요. 저장소와 웹앱에는 키가 없어요. 데이터가 나오는 곳마다 GenRank.com의 질문 원문으로 이어지는 출처 링크가 있고, 측정 방법은 [GenRank.com 방법론](https://www.genrank.com/ko-kr/methodology)에 있어요.
 
 ## 법령과 제원
 
@@ -56,19 +66,27 @@ GenRank의 자동차 추천 질문 20개를 4주 동안 모은 AI 답변 518편�
 `web/index.html`을 열면 바로 움직여요. 설치할 패키지는 없어요. 검사와 공유 그림에는 Python 3, Node.js 22, Chrome이 필요해요.
 
 ```sh
-python3 scripts/build_bundle.py   # 원자료로 숫자를 다시 세고, 번들과 다르면 멈춤
+python3 scripts/collect.py        # GenRank.com API에서 없는 주만 받기 (키 필요)
+python3 scripts/build_bundle.py   # 저장한 응답으로 숫자와 앱 자료 만들기
 node scripts/build_pages.mjs      # docs/ 정적 사이트 77쪽과 공유 그림
-bash scripts/check.sh             # 위 두 가지와 화면 검사 전부
+bash scripts/check.sh             # 집계, 사이트, 화면 검사 전부
 python3 scripts/single.py out.html  # HTML 한 파일로 합치기
 ```
 
-`check.sh`는 질문 20개와 규격 5개의 모든 판정을 원본과 대조하고, 밀기 조작, 화면 크기, 다크 모드, 자료 실패와 지연, 잘못된 주소, 정적 페이지의 메타 정보와 링크를 확인해요. 실패와 지연은 주소에 `?state=error`, `?state=slow`를 붙여 직접 볼 수 있어요.
+`check.sh`는 질문 20개와 규격 5개의 모든 판정을 원본과 대조하고, 밀기 조작, 화면 크기, 다크 모드, 자료 실패와 지연, 잘못된 주소, 정적 페이지의 메타 정보와 링크를 확인해요. 
+
+| 상태 | 화면 안내 | 직접 보기 |
+| --- | --- | --- |
+| 자료를 못 받음, 형식이 깨짐 | "자료를 불러오지 못했어요"와 다시 시도 단추 | `?state=error` |
+| 응답이 2.5초 넘게 느림 | "연결이 느려요"와 다시 시도 단추, 도착하면 자동으로 열림 | `?state=slow` |
+| 담은 후보가 없음 | 책갈피로 담는 방법 | 처음 열었을 때 |
+| 지난주와 달라진 추천이 없음 | "추천된 차가 같아요" | 첫 화면 질문 |
 
 배포 주소가 바뀌면 `SITE_URL=https://... node scripts/build_pages.mjs`로 다시 만들어요.
 
 | 폴더 | 내용 |
 | --- | --- |
 | `web/` | 웹앱. `core.js`의 판정 코드를 앱, 정적 페이지, 검사가 함께 써요 |
-| `data/` | 원자료, 제원, 집계 |
+| `data/` | API 응답(`answers/`), 제원, 집계 |
 | `docs/` | GitHub Pages에 올릴 정적 사이트 |
-| `scripts/` | 집계, 빌드, 검사 |
+| `scripts/` | API 수집, 집계, 빌드, 검사 |

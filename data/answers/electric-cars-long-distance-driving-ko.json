@@ -1,0 +1,918 @@
+{
+ "slug": "electric-cars-long-distance-driving-ko",
+ "text": "장거리 주행에 좋은 전기차는?",
+ "weeks": {
+  "2026-11-29": {
+   "methodology_version": "4.3",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Microsoft Copilot",
+    "Google AI Mode",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "현대 더 뉴 아이오닉6 롱레인지",
+       1
+      ],
+      [
+       "Kia EV4 Long Range",
+       2
+      ],
+      [
+       "테슬라 모델 S",
+       3
+      ],
+      [
+       "기아 EV9 롱레인지 후륜구동 19인치",
+       4
+      ],
+      [
+       "기아 EV3 롱레인지 17인치",
+       5
+      ],
+      [
+       "BMW iX3",
+       6
+      ],
+      [
+       "루시드 에어 그랜드 투어링",
+       7
+      ],
+      [
+       "쉐보레 실버라도 EV (Max Range)",
+       8
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "현대 아이오닉 6 롱레인지",
+       1
+      ],
+      [
+       "기아 EV6 롱레인지",
+       2
+      ],
+      [
+       "현대 아이오닉 5 롱레인지",
+       3
+      ],
+      [
+       "BMW iX3",
+       4
+      ],
+      [
+       "테슬라 모델 Y Long Range",
+       5
+      ],
+      [
+       "테슬라 모델 Y AWD",
+       6
+      ],
+      [
+       "테슬라 모델3 롱레인지",
+       7
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "현대 더 뉴 아이오닉6 롱레인지",
+       1
+      ],
+      [
+       "현대 더 뉴 아이오닉 6 롱레인지 2WD·18인치",
+       2
+      ],
+      [
+       "기아 EV6 롱레인지 2WD",
+       3
+      ],
+      [
+       "기아 EV4 롱레인지 2WD",
+       4
+      ],
+      [
+       "Tesla Model 3 Premium Long Range RWD",
+       5
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "entities": [
+      [
+       "BYD 씨라이언 7",
+       1
+      ],
+      [
+       "Tesla Model Y RWD",
+       2
+      ],
+      [
+       "기아 EV5",
+       3
+      ],
+      [
+       "KGM 무쏘EV",
+       4
+      ],
+      [
+       "볼보 EX30",
+       5
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "entities": [
+      [
+       "현대 더 뉴 아이오닉6 롱레인지",
+       1
+      ],
+      [
+       "테슬라 모델 3 롱레인지 RWD",
+       2
+      ],
+      [
+       "테슬라 모델3 롱레인지",
+       3
+      ],
+      [
+       "기아 EV6 롱레인지",
+       4
+      ],
+      [
+       "테슬라 모델 Y Long Range",
+       5
+      ],
+      [
+       "테슬라 모델 Y AWD",
+       6
+      ]
+     ],
+     "hits": [
+      "mm"
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "현대 아이오닉 6",
+       1
+      ],
+      [
+       "Kia EV4 Long Range",
+       2
+      ],
+      [
+       "기아 EV6",
+       3
+      ],
+      [
+       "메르세데스-벤츠 EQS (EQS 450+)",
+       4
+      ],
+      [
+       "테슬라 모델 S",
+       5
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "Tesla Model 3 Premium Long Range RWD",
+       1
+      ],
+      [
+       "현대 더 뉴 아이오닉 6 롱레인지 2WD·18인치",
+       2
+      ],
+      [
+       "기아 EV6 롱레인지 2WD",
+       3
+      ],
+      [
+       "테슬라 Model Y",
+       4
+      ],
+      [
+       "기아 EV9 롱레인지 후륜구동 19인치",
+       5
+      ],
+      [
+       "기아 EV3 롱레인지 후륜구동 17인치",
+       6
+      ],
+      [
+       "볼보 ES90 트윈모터",
+       7
+      ],
+      [
+       "기아 EV4 롱레인지 2WD·17인치",
+       8
+      ],
+      [
+       "테슬라 모델 S 사륜구동",
+       9
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "현대 아이오닉 6",
+       1
+      ],
+      [
+       "기아 EV4",
+       2
+      ],
+      [
+       "A6 e-tron",
+       3
+      ],
+      [
+       "테슬라 모델 Y L",
+       4
+      ],
+      [
+       "BMW iX3",
+       5
+      ],
+      [
+       "Volvo ES90",
+       6
+      ],
+      [
+       "허머 EV",
+       7
+      ],
+      [
+       "BMW iX3 50 xDrive SE",
+       8
+      ],
+      [
+       "현대 아이오닉 6 롱레인지",
+       9
+      ],
+      [
+       "테슬라 모델 Y L Premium",
+       10
+      ],
+      [
+       "캐딜락 에스컬레이드 IQ",
+       11
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-06": {
+   "methodology_version": "7.0",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "현대 더 뉴 아이오닉6 롱레인지",
+       1
+      ],
+      [
+       "기아 EV6 롱레인지",
+       2
+      ],
+      [
+       "테슬라 모델 Y Long Range",
+       3
+      ],
+      [
+       "BYD 씨라이언 7",
+       4
+      ],
+      [
+       "Kia EV9",
+       5
+      ],
+      [
+       "현대 아이오닉 9",
+       6
+      ],
+      [
+       "루시드 에어 그랜드 투어링",
+       7
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "현대 아이오닉 6",
+       1
+      ],
+      [
+       "기아 EV6",
+       2
+      ],
+      [
+       "현대 아이오닉 5",
+       3
+      ],
+      [
+       "Tesla Model 3",
+       4
+      ],
+      [
+       "테슬라 Model Y",
+       5
+      ],
+      [
+       "슈퍼차저",
+       6
+      ],
+      [
+       "BMW iX3",
+       7
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "현대 아이오닉 6 롱레인지 2WD",
+       1
+      ],
+      [
+       "Tesla Model 3 Premium Long Range RWD",
+       2
+      ],
+      [
+       "기아 EV6 롱레인지 2WD",
+       3
+      ],
+      [
+       "현대 아이오닉 9 항속형 2WD",
+       4
+      ],
+      [
+       "기아 EV9 롱레인지 2WD",
+       5
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "현대 더 뉴 아이오닉6 롱레인지",
+       1
+      ],
+      [
+       "Kia EV4 Long Range",
+       2
+      ],
+      [
+       "Tesla Model 3",
+       3
+      ],
+      [
+       "기아 EV6",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "현대 더 뉴 아이오닉6 롱레인지",
+       1
+      ],
+      [
+       "캐딜락 에스컬레이드 IQ",
+       2
+      ],
+      [
+       "Tesla Model 3 Premium Long Range RWD",
+       3
+      ],
+      [
+       "기아 EV4 롱레인지 2WD·17인치",
+       4
+      ],
+      [
+       "기아 EV9 롱레인지 2WD",
+       5
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "캐딜락 에스컬레이드 IQ",
+       1
+      ],
+      [
+       "BMW iX3",
+       2
+      ],
+      [
+       "현대 더 뉴 아이오닉6 롱레인지",
+       3
+      ],
+      [
+       "테슬라 모델 Y L",
+       4
+      ],
+      [
+       "Kia EV4 Long Range",
+       5
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-13": {
+   "methodology_version": "7.1",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "현대 아이오닉 6 롱레인지",
+       1
+      ],
+      [
+       "기아 EV6 롱레인지",
+       2
+      ],
+      [
+       "테슬라 모델3 롱레인지",
+       3
+      ],
+      [
+       "테슬라 모델 Y Long Range",
+       4
+      ],
+      [
+       "루시드 에어",
+       5
+      ],
+      [
+       "쉐보레 실버라도 EV (Max Range)",
+       6
+      ],
+      [
+       "BMW iX3",
+       7
+      ],
+      [
+       "기아 EV9 롱레인지 2WD",
+       8
+      ],
+      [
+       "루시드 에어 그랜드 투어링",
+       9
+      ],
+      [
+       "쉐보레 실버라도 EV 맥스 레인지",
+       10
+      ],
+      [
+       "리비안 R1T",
+       11
+      ],
+      [
+       "리비안 R1S",
+       12
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "현대 아이오닉 6 롱레인지",
+       1
+      ],
+      [
+       "기아 EV6",
+       2
+      ],
+      [
+       "현대 아이오닉 5 롱레인지",
+       3
+      ],
+      [
+       "테슬라 모델 S (롱레인지)",
+       4
+      ],
+      [
+       "테슬라 모델3 롱레인지",
+       5
+      ],
+      [
+       "메르세데스-벤츠 EQS",
+       6
+      ],
+      [
+       "루시드 에어",
+       7
+      ],
+      [
+       "슈퍼차저",
+       8
+      ],
+      [
+       "E-pit 충전소",
+       9
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "현대 아이오닉 6 롱레인지, 2WD, 18인치",
+       1
+      ],
+      [
+       "기아 EV6 롱레인지 2WD 19인치",
+       2
+      ],
+      [
+       "테슬라 모델 3 롱레인지 RWD",
+       3
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "현대 더 뉴 아이오닉6 롱레인지",
+       1
+      ],
+      [
+       "기아 EV6",
+       2
+      ],
+      [
+       "테슬라 모델3 롱레인지",
+       3
+      ],
+      [
+       "기아 EV4",
+       4
+      ],
+      [
+       "폴스타 2 롱레인지",
+       5
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "Kia EV3 Long Range",
+       1
+      ],
+      [
+       "테슬라 모델3 롱레인지",
+       2
+      ],
+      [
+       "현대 아이오닉 6",
+       3
+      ],
+      [
+       "테슬라 Model Y",
+       4
+      ],
+      [
+       "EV3 롱레인지 에어",
+       5
+      ],
+      [
+       "테슬라 모델 Y 프리미엄 롱레인지",
+       6
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "현대 더 뉴 아이오닉6 롱레인지",
+       1
+      ],
+      [
+       "테슬라 모델 Y L",
+       2
+      ],
+      [
+       "캐딜락 에스컬레이드 IQ",
+       3
+      ],
+      [
+       "현대 아이오닉 9",
+       4
+      ],
+      [
+       "현대 아이오닉 5",
+       5
+      ],
+      [
+       "BYD Dolphin",
+       6
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       7
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-20": {
+   "methodology_version": "7.2",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "현대 더 뉴 아이오닉6 롱레인지",
+       1
+      ],
+      [
+       "테슬라 모델 Y L",
+       2
+      ],
+      [
+       "Model 3 롱레인지",
+       3
+      ],
+      [
+       "현대 더 뉴 아이오닉 6 롱레인지 2WD·18인치",
+       4
+      ],
+      [
+       "테슬라 모델 Y L Premium",
+       5
+      ],
+      [
+       "Tesla Model 3 Premium Long Range RWD",
+       6
+      ],
+      [
+       "기아 EV4 롱레인지 2WD·17인치",
+       7
+      ],
+      [
+       "현대 아이오닉 9 2WD 19인치",
+       8
+      ],
+      [
+       "기아 EV9 롱레인지 후륜구동 19인치",
+       9
+      ],
+      [
+       "기아 EV3 롱레인지 17인치",
+       10
+      ],
+      [
+       "기아 더 뉴 EV6 롱레인지 2WD 19인치",
+       11
+      ],
+      [
+       "루시드 에어 그랜드 투어링",
+       12
+      ],
+      [
+       "쉐보레 실버라도 EV (Max Range)",
+       13
+      ],
+      [
+       "슈퍼차저",
+       14
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "현대 아이오닉 6 롱레인지 2WD",
+       1
+      ],
+      [
+       "Tesla Model 3",
+       2
+      ],
+      [
+       "테슬라 Model Y",
+       3
+      ],
+      [
+       "BMW iX3",
+       4
+      ],
+      [
+       "BMW i4",
+       5
+      ],
+      [
+       "현대 아이오닉 5",
+       6
+      ],
+      [
+       "기아 EV6",
+       7
+      ],
+      [
+       "메르세데스-벤츠 EQS",
+       8
+      ],
+      [
+       "메르세데스-벤츠 EQE",
+       9
+      ],
+      [
+       "캐딜락 에스컬레이드 IQ",
+       10
+      ],
+      [
+       "슈퍼차저",
+       11
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "현대 더 뉴 아이오닉6 롱레인지",
+       1
+      ],
+      [
+       "Tesla Model 3 Premium Long Range RWD",
+       2
+      ],
+      [
+       "기아 EV4 롱레인지 2WD",
+       3
+      ],
+      [
+       "테슬라 모델 Y L",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "현대 더 뉴 아이오닉6 롱레인지",
+       1
+      ],
+      [
+       "기아 EV4 (롱레인지 에어)",
+       2
+      ],
+      [
+       "테슬라 모델 Y (롱레인지 / L AWD)",
+       3
+      ],
+      [
+       "기아 EV6 롱레인지",
+       4
+      ],
+      [
+       "BMW iX xDrive50",
+       5
+      ],
+      [
+       "캐딜락 에스컬레이드 IQ",
+       6
+      ],
+      [
+       "BMW iX xDrive50 SE",
+       7
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "Genesis Electrified G80",
+       1
+      ],
+      [
+       "코나 일렉트릭",
+       2
+      ],
+      [
+       "기아 레이 EV",
+       3
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "캐딜락 에스컬레이드 IQ",
+       1
+      ],
+      [
+       "BMW iX3",
+       2
+      ],
+      [
+       "현대 더 뉴 아이오닉6 롱레인지",
+       3
+      ],
+      [
+       "테슬라 모델 Y L",
+       4
+      ],
+      [
+       "현대 아이오닉 9",
+       5
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  }
+ }
+}

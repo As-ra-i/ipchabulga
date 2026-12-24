@@ -37,9 +37,11 @@
     <p class="who" id="who"></p>
     <p class="big" id="big"></p>
     <p class="sub" id="sub"></p>
+    <button class="keep" id="keep" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10v15l-5-4-5 4z"/></svg><span class="sr">후보 담기</span></button>
   </section>
 
   <div class="cars" id="cars" role="group" aria-label="이 질문에서 AI가 추천한 차"></div>
+  <p class="src" id="src"></p>
 
   <section class="stage" id="stage" aria-label="주차타워 입구 그림">
     <svg id="scene" role="img" aria-labelledby="sceneTitle"><title id="sceneTitle">주차타워 입구와 차의 뒷모습</title></svg>
@@ -61,6 +63,12 @@
 </main>
 
 <section class="more">
+  <article class="mine" id="mine">
+    <h2>내 후보</h2>
+    <p class="note" id="mineNote"></p>
+    <ul class="lines" id="mineList"></ul>
+  </article>
+
   <article>
     <h2>판정표</h2>
     <p class="note" id="tableNote"></p>
@@ -68,6 +76,9 @@
       <thead><tr><th scope="col">차</th><th scope="col">높이</th><th scope="col">너비</th><th scope="col">길이</th><th scope="col">무게</th></tr></thead>
       <tbody></tbody>
     </table>
+    <h3>지난주와 달라진 추천</h3>
+    <p class="note" id="diffNote"></p>
+    <ul class="lines" id="diff"></ul>
   </article>
 
   <article>
@@ -82,7 +93,7 @@
     <h2>근거</h2>
     <ul class="sources">
       <li><a id="srcQ" target="_blank" rel="noopener"></a><span id="srcQNote"></span></li>
-      <li><a href="https://www.genrank.com/ko-kr/methodology" target="_blank" rel="noopener">GenRank 측정 방법</a><span>질문을 고르고 AI 답변을 모으는 방법이에요.</span></li>
+      <li><a href="https://www.genrank.com/ko-kr/methodology" target="_blank" rel="noopener">GenRank.com 측정 방법</a><span>질문을 고르고 AI 답변을 모으는 방법이에요.</span></li>
       <li><a href="https://www.law.go.kr/법령/주차장법시행규칙" target="_blank" rel="noopener">국토교통부 주차장법 시행규칙 제16조의2</a><span id="srcLaw"></span></li>
       <li><b>차량 제원</b><span>제조사 공개 제원. 너비는 사이드미러를 뺀 값이고, 무게는 가장 가벼운 트림의 공차중량으로 판정해요. 무거운 트림이 제한을 넘으면 주황으로 알려요.</span></li>
     </ul>

@@ -1,0 +1,765 @@
+{
+ "slug": "vehicles-ev-best-general-4",
+ "text": "도심용 소형 전기차 추천해 줘",
+ "weeks": {
+  "2026-11-29": {
+   "methodology_version": "4.3",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Microsoft Copilot",
+    "Google AI Mode",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 레이 EV",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ],
+      [
+       "기아 EV3",
+       4
+      ],
+      [
+       "현대 코나 일렉트릭",
+       5
+      ],
+      [
+       "볼보 EX30",
+       6
+      ],
+      [
+       "기아 EV2",
+       7
+      ],
+      [
+       "현대 아이오닉 3",
+       8
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 EV3",
+       2
+      ],
+      [
+       "기아 레이 EV",
+       3
+      ],
+      [
+       "현대 코나 일렉트릭",
+       4
+      ],
+      [
+       "기아 니로 EV",
+       5
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 레이 EV",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "BYD Dolphin",
+       2
+      ],
+      [
+       "현대 코나 일렉트릭",
+       3
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 레이 EV",
+       2
+      ],
+      [
+       "기아 EV3",
+       3
+      ],
+      [
+       "볼보 EX30",
+       4
+      ]
+     ],
+     "hits": [
+      "주차장",
+      "mm"
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 EV3",
+       2
+      ],
+      [
+       "기아 레이 EV",
+       3
+      ],
+      [
+       "BYD Dolphin",
+       4
+      ],
+      [
+       "볼보 EX30",
+       5
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "기아 레이 EV",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "기아 EV3",
+       3
+      ],
+      [
+       "현대 아이오닉 3",
+       4
+      ]
+     ],
+     "hits": [
+      "mm"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "기아 레이 EV",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ],
+      [
+       "기아 EV3",
+       4
+      ],
+      [
+       "볼보 EX30",
+       5
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    }
+   ]
+  },
+  "2026-12-06": {
+   "methodology_version": "7.0",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 레이 EV",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ],
+      [
+       "현대 코나 일렉트릭",
+       4
+      ],
+      [
+       "기아 EV3",
+       5
+      ],
+      [
+       "기아 EV5",
+       6
+      ],
+      [
+       "Fiat 500e",
+       7
+      ],
+      [
+       "MINI Cooper SE",
+       8
+      ],
+      [
+       "Citroën ë-C3",
+       9
+      ],
+      [
+       "Dacia Spring",
+       10
+      ],
+      [
+       "볼보 EX30",
+       11
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 EV3",
+       2
+      ],
+      [
+       "기아 레이 EV",
+       3
+      ],
+      [
+       "현대 코나 일렉트릭",
+       4
+      ]
+     ],
+     "hits": [
+      "전고"
+     ]
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 레이 EV",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ]
+     ],
+     "hits": [
+      "mm"
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "기아 레이 EV",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "베가 T510D",
+       1
+      ],
+      [
+       "나르고1500",
+       2
+      ],
+      [
+       "베가 T570 DR",
+       3
+      ],
+      [
+       "든든카 사륜 전동스쿠터",
+       4
+      ],
+      [
+       "베가 T570S",
+       5
+      ],
+      [
+       "베가 T510S",
+       6
+      ],
+      [
+       "전기사륜차 XD",
+       7
+      ],
+      [
+       "가디텍 농업용 전기 삼륜차",
+       9
+      ],
+      [
+       "코리아바이크 나르고-2000",
+       10
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "기아 레이 EV",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ],
+      [
+       "기아 EV3",
+       4
+      ],
+      [
+       "볼보 EX30",
+       5
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    }
+   ]
+  },
+  "2026-12-13": {
+   "methodology_version": "7.1",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "현대 코나 일렉트릭",
+       2
+      ],
+      [
+       "기아 EV3",
+       3
+      ],
+      [
+       "기아 레이 EV",
+       4
+      ],
+      [
+       "BYD Dolphin",
+       5
+      ],
+      [
+       "볼보 EX30",
+       6
+      ],
+      [
+       "Citroën ë-C3",
+       7
+      ],
+      [
+       "MG4",
+       8
+      ]
+     ],
+     "hits": [
+      "mm"
+     ]
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 레이 EV",
+       2
+      ],
+      [
+       "기아 EV3",
+       3
+      ]
+     ],
+     "hits": [
+      "주차장",
+      "기계식"
+     ]
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 레이 EV",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ],
+      [
+       "기아 EV3",
+       4
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 레이 EV",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ],
+      [
+       "기아 EV3",
+       4
+      ]
+     ],
+     "hits": [
+      "주차장",
+      "mm"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "베가 T510D",
+       1
+      ],
+      [
+       "나르고1500",
+       2
+      ],
+      [
+       "전기사륜차 XD",
+       3
+      ],
+      [
+       "베가 T570S",
+       5
+      ],
+      [
+       "가디텍 농업용 전기 삼륜차",
+       6
+      ],
+      [
+       "제트젠허 소형전기자동차",
+       7
+      ],
+      [
+       "평안모터스 스마일 3륜",
+       9
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "기아 레이 EV",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ],
+      [
+       "기아 EV3",
+       4
+      ],
+      [
+       "현대 코나 일렉트릭",
+       5
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-20": {
+   "methodology_version": "7.2",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 레이 EV",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ],
+      [
+       "현대 코나 일렉트릭",
+       4
+      ],
+      [
+       "기아 니로 EV",
+       5
+      ],
+      [
+       "기아 EV3",
+       6
+      ],
+      [
+       "볼보 EX30",
+       7
+      ]
+     ],
+     "hits": [
+      "mm"
+     ]
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 레이 EV",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ],
+      [
+       "기아 EV3",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "기아 레이 EV",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ]
+     ],
+     "hits": [
+      "주차장",
+      "mm"
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 레이 EV",
+       2
+      ],
+      [
+       "기아 EV3",
+       3
+      ]
+     ],
+     "hits": [
+      "주차장",
+      "기계식",
+      "전폭",
+      "전고"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "든든카 사륜 전동스쿠터",
+       1
+      ],
+      [
+       "베가 T510D",
+       2
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "기아 레이 EV",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ],
+      [
+       "기아 EV3",
+       4
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  }
+ }
+}

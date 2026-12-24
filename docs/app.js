@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const { fmt, shortName, STD, QUOTES, DIMS, words, shape } = PARKING_CORE;
+const { fmt, shortName, STD, quote, weekName, genrank, changes, DIMS, words, shape } = PARKING_CORE;
 let B = null; // 측정 자료
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -23,6 +23,29 @@ function alternative() {
   const t = B.models[state.car].type, kind = ['경', '전기', 'SUV', '세단'].find(k => t.includes(k)) || '';
   const others = B.questions.filter(q => q.slug !== state.q).flatMap(q => pool(q, true));
   return best(others.filter(c => B.models[c.name].type.includes(kind))) || best(others) || null;
+}
+
+/* ───────── 이 브라우저에 남기는 것: 내 주차타워, 후보 차, 마지막으로 본 측정 주 ───────── */
+let mine = { cars: [] };
+try { const m = JSON.parse(localStorage.getItem('mine')); if (m && Array.isArray(m.cars)) mine = m; } catch {}
+function keepMine(next) { Object.assign(mine, next); try { localStorage.setItem('mine', JSON.stringify(mine)); return true; } catch { return false; } }
+const saved = () => mine.cars.filter(n => Object.hasOwn(B.models, n));
+const votesIn = (q, car) => (q.cars_latest.find(c => c.name === car) || { votes: 0 }).votes;
+const bestQ = car => votesIn(question(), car) ? state.q : [...B.questions].sort((a, b) => votesIn(b, car) - votesIn(a, car))[0].slug;
+let freshWeek = false, intro = '';
+
+function renderMine() {
+  const list = saved(), on = list.includes(state.car), M = B.meta;
+  $('keep').setAttribute('aria-pressed', on); $('keep').querySelector('span').textContent = on ? '후보에서 빼기' : '후보 담기';
+  const asked = (n, k) => B.questions.filter(q => q[k].some(c => c.name === n)).length;
+  $('mineNote').textContent = list.length ? `${stdName()} 주차타워 기준이에요. 추천 횟수는 ${weekName(M.latest_week)} 측정이고 매주 바뀌어요.` : '판정 옆 책갈피를 누르면 마음에 둔 차가 여기에 모여요. 다음에 열어도 내 주차타워 기준으로 바로 견줄 수 있어요.';
+  $('mineList').innerHTML = list.map(n => {
+    const j = judge(n), a = asked(n, 'cars_latest'), p = asked(n, 'cars_prev');
+    return `<li><button type="button" class="go" data-car="${n}"><span class="dot ${j.v}"></span>${shortName(n)}<small>${words(j).big}. 질문 ${B.questions.length}개 중 ${a}개에서 추천${a === p ? '' : `, 지난주 ${p}개`}</small></button><button type="button" class="drop" data-car="${n}" aria-label="${shortName(n)} 빼기">빼기</button></li>`;
+  }).join('');
+  const fit = list.filter(n => judge(n).v !== 'no').length;
+  if (list.length) $('why').innerHTML = `<span>${freshWeek ? `${weekName(M.latest_week)} 추천이 새로 나왔어요.` : `${stdName()} 주차타워 기준이에요.`}</span> <span><b>내 후보 ${list.length}대 중 ${fit}대</b>가 들어가요. <a href="#mine">후보 보기</a></span>`;
+  else $('why').innerHTML = intro;
 }
 
 /* ───────── 소리 ───────── */
@@ -206,9 +229,9 @@ function waiting() {
   $('slideLabel').textContent = '리프트에 밀어 넣기';
 }
 function show(v) {
-  const t = words(J), quote = v === 'no' && QUOTES[state.q + '|' + state.car];
+  const t = words(J), said = v === 'no' && quote(B.meta.latest_week, state.q, state.car);
   setV(v); led(...LED[v]);
-  $('big').textContent = t.big; $('callout').textContent = t.call; $('sub').textContent = quote || t.sub;
+  $('big').textContent = t.big; $('callout').textContent = t.call; $('sub').textContent = said || t.sub;
   $('slideLabel').textContent = '다시 밀어 넣기';
 }
 
@@ -236,7 +259,7 @@ function render() {
   $('alt').hidden = !a; $('alt')._to = a;
   if (a) $('alt').innerHTML = `${shortName(a.name)} 넣어 보기<small>${a.extra ? `추천 ${q.cars_latest.length}대 모두 입차불가 · 다른 질문에서` : `이 타워에 들어가는 추천 · ${a.votes}곳`}</small>`;
 
-  $('tableNote').textContent = `‘${q.text}’에 AI ${q.ok_latest}곳이 추천한 차 (${B.meta.latest_week} 주), ${stdName()} 기준. 숫자 아래는 넘친 만큼이에요.`;
+  $('tableNote').textContent = `‘${q.text}’에 AI ${q.ok_latest}곳이 추천한 차 (${weekName(B.meta.latest_week)}), ${stdName()} 기준. 숫자 아래는 넘친 만큼이에요.`;
   const lim = `<tr><th scope="row"><b>제한</b></th>${DIMS.map(d => `<td><b>${fmt(L[d.k])}</b></td>`).join('')}</tr>`;
   $('table').tBodies[0].innerHTML = lim + q.cars_latest.map(c => {
     const x = judge(c.name);
@@ -244,9 +267,15 @@ function render() {
       x.rows.map(r => `<td class="${r.v}">${fmt(r.val)}${r.v === 'no' ? `<small>+${fmt(r.over)}</small>` : r.heavy ? `<small>최대 ${fmt(x.m.weight_max)}</small>` : ''}</td>`).join('') + '</tr>';
   }).join('');
 
+  $('src').innerHTML = `출처: <a href="${genrank(q.slug)}" target="_blank" rel="noopener">GenRank.com 질문 원문</a>, ${weekName(B.meta.latest_week)} 측정`;
+  const ch = changes(q), row = (c, t) => { const x = judge(c.name); return `<li><span><span class="dot ${x.v}"></span>${shortName(c.name)}<small>${words(x).big}</small></span><b>${t}</b></li>`; };
+  $('diffNote').textContent = `${weekName(B.meta.prev_week)}와 ${weekName(B.meta.latest_week)}의 답변을 견줬어요.` + (ch.added.length + ch.gone.length ? '' : ' 추천된 차가 같아요.');
+  $('diff').innerHTML = ch.added.map(c => row(c, '새로 추천')).join('') + ch.gone.map(c => row(c, '빠짐')).join('');
+  renderMine();
+
   $('rates').innerHTML = Object.keys(B.standards).map(k => `<div class="rate${k === state.std ? ' on' : ''}"><span>${STD[k].name}<br><small>질문별 1위 차 ${B.meta.rank1_fail_latest[k].replace('/', '대 중 ').replace(/^(\d+)대 중 (\d+)$/, '$2대 중 $1대')} 입차불가</small></span><b>${B.meta.fail_rates_4w[k].toFixed(1)}%</b><span><i style="width:${B.meta.fail_rates_4w[k]}%"></i></span></div>`).join('');
-  $('srcQ').href = `https://www.genrank.com/ko-kr/q/${q.slug}`;
-  $('srcQ').textContent = `GenRank ‘${q.text}’ 원문`;
+  $('srcQ').href = genrank(q.slug);
+  $('srcQ').textContent = `GenRank.com ‘${q.text}’ 원문`;
   $('srcQNote').textContent = `이 질문의 4주 답변 ${q.ok_4w}편 중 ‘기계식’을 언급한 답변은 ${q.mech_4w}편이에요.`;
   $('srcLaw').textContent = state.std === 'custom' ? '지금은 직접 입력한 안내판 숫자로 판정하고 있어요.' : `${stdName()}: ${STD[state.std].law}`;
   build();
@@ -283,6 +312,10 @@ function readHash() {
     const [length, width, height, weight] = (p.get('dim') || '').split('x').map(Number), c = { length, width, height, weight };
     if (!inRange(c)) { n.std = 'custom'; n.custom = c; }
   }
+  if (!p.has('std')) { // 받은 링크가 아니면 지난번에 고른 내 주차타워로 연다
+    if (Object.hasOwn(B.standards, mine.std)) n.std = mine.std;
+    else if (mine.std === 'custom' && mine.custom && !inRange(mine.custom)) { n.std = 'custom'; n.custom = mine.custom; }
+  }
   n.q = n.q || DEFAULTS.q;
   return n;
 }
@@ -294,7 +327,7 @@ function report() {
     ...j.rows.map(r => `${r.ko} ${fmt(r.val)} / 제한 ${fmt(r.lim)}${r.u}` + (r.v === 'no' ? ` (${fmt(r.over)}${r.u} 초과)` : r.heavy ? ` (무거운 트림 ${fmt(j.m.weight_max)}kg)` : '')), '',
     `‘${q.text}’에 AI ${q.ok_latest}곳이 추천한 차`,
     ...q.cars_latest.map(c => { const x = judge(c.name), r = x.bad[0]; return `${mark[x.v]} ${shortName(c.name)} (${c.votes}곳)` + (r ? ` ${r.ko} +${fmt(r.over)}${r.u}` : ''); }), '',
-    `GenRank ${B.meta.latest_week} 주 실측. 계약 전에 건물 안내판을 확인하세요.`];
+    `출처: GenRank.com ${weekName(B.meta.latest_week)} 측정. 계약 전에 건물 안내판을 확인하세요.`];
   if (/^http/.test(location.protocol)) lines.push(location.href.split('#')[0] + hash());
   return lines.join('\n');
 }
@@ -321,7 +354,7 @@ function bind() {
   document.addEventListener('keydown', wakeAudio);
 
   $('question').onchange = e => pick({ q: e.target.value, car: '' });
-  S.onchange = () => { if (S.value === 'edit' || S.value === 'custom' && !state.custom) { S.value = state.std; openCustom(); } else pick({ std: S.value }); };
+  S.onchange = () => { if (S.value === 'edit' || S.value === 'custom' && !state.custom) { S.value = state.std; openCustom(); } else { keepMine({ std: S.value }); pick({ std: S.value }); } };
   $('customCancel').onclick = () => $('custom').close();
   $('custom').querySelector('form').onsubmit = e => {
     e.preventDefault();
@@ -332,11 +365,21 @@ function bind() {
       const d = DIMS.find(x => x.k === wrong);
       $('customError').textContent = `${d.ko}는 ${fmt(RANGE[wrong][0])}에서 ${fmt(RANGE[wrong][1])}${d.u} 사이로 적어 주세요.`; f[wrong].focus(); return;
     }
-    $('custom').close(); pick({ std: 'custom', custom: c });
+    $('custom').close(); keepMine({ std: 'custom', custom: c }); pick({ std: 'custom', custom: c });
   };
   $('cars').onclick = e => { const b = e.target.closest('.chip'); if (b) pick({ car: b.dataset.car }); };
   $('alt').onclick = () => { const a = $('alt')._to; if (a) pick({ q: a.q.slug, car: a.name }); };
   $('copy').onclick = async () => toast(await copyText(report()) ? '판정표를 복사했어요' : '복사하지 못했어요');
+  $('keep').onclick = () => {
+    const on = mine.cars.includes(state.car), ok = keepMine({ cars: on ? mine.cars.filter(n => n !== state.car) : [...mine.cars, state.car] });
+    renderMine(); toast(!ok ? '이 브라우저에는 저장되지 않아요. 창을 닫으면 사라져요' : on ? '후보에서 뺐어요' : `${shortName(state.car)}, 후보에 담았어요`);
+  };
+  $('mineList').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.className === 'drop') { keepMine({ cars: mine.cars.filter(n => n !== b.dataset.car) }); renderMine(); return; }
+    pick({ q: bestQ(b.dataset.car), car: b.dataset.car }); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
+  };
+  $('why').onclick = e => { if (e.target.closest('a')) { e.preventDefault(); $('mine').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); } };
   $('stage').onclick = () => run();
   const sound = () => $('sound').setAttribute('aria-pressed', soundOn);
   $('sound').onclick = () => { soundOn = !soundOn; sound(); wakeAudio(); try { localStorage.setItem('sound', soundOn ? 'on' : 'off'); } catch {} };
@@ -420,11 +463,12 @@ function start(b) {
   B = b;
   const M = B.meta, pct = n => (n / M.total_ok_responses * 100).toFixed(1), mech = M.kw_hits['기계식'], rate = M.fail_rates_4w.legacy_medium;
   phase('ready');
-  $('why').innerHTML = `<span>AI 답변 ${M.total_ok_responses}편 중 <b>기계식 주차를 말한 건 ${pct(mech)}%</b>뿐이에요.</span> <span>그런데 <b>추천 차의 ${rate}%</b>는 구축 중형 주차타워에 못 들어가요.</span>`;
+  freshWeek = !!mine.week && mine.week < M.latest_week; keepMine({ week: M.latest_week });
+  intro = `<span>AI 답변 ${M.total_ok_responses}편 중 <b>기계식 주차를 말한 건 ${pct(mech)}%</b>뿐이에요.</span> <span>그런데 <b>추천 차의 ${rate}%</b>는 구축 중형 주차타워에 못 들어가요.</span>`;
   $('evTitle').textContent = `AI 답변 ${M.total_ok_responses}편 중 기계식 주차를 말한 건 ${mech}편`;
   $('evBody').textContent = `자동차 추천 질문 ${M.total_questions}개를 ${M.weeks.length}주 동안 모은 답변이에요. ‘기계식’은 ${pct(mech)}%, ‘중량’은 ${M.kw_hits['중량']}편(${pct(M.kw_hits['중량'])}%)에만 나왔어요. 그런데 구축 중형 주차타워에는 추천의 ${rate}%가 못 들어가요.`;
   const [bad, all] = M.fail_counts_4w.legacy_medium.split('/');
-  $('evNote').textContent = `GenRank ${M.weeks[0]} 주부터 ${M.latest_week} 주까지, ${M.collected_at} 수집. 구축 중형 ${rate}%는 제원을 확인한 ${M.total_models}개 차종의 추천 ${fmt(all)}번 중 ${fmt(bad)}번이에요. 이 차종들이 전체 언급 ${fmt(M.total_mentions_4w)}번의 ${M.coverage_4w}%예요. 1위 차는 마지막 주 기준이에요.`;
+  $('evNote').textContent = `출처: GenRank.com, ${weekName(M.weeks[0])}부터 ${weekName(M.latest_week)}까지 측정, ${M.collected_at} 수집. 구축 중형 ${rate}%는 제원을 확인한 ${M.total_models}개 차종의 추천 ${fmt(all)}번 중 ${fmt(bad)}번이에요. 이 차종들이 전체 언급 ${fmt(M.total_mentions_4w)}번의 ${M.coverage_4w}%예요. 1위 차는 마지막 주 기준이에요.`;
   bind();
   pick(readHash(), false);
   setTimeout(() => { if (!done && pos === 0) run(); }, 500);

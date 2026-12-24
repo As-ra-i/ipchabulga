@@ -1,0 +1,931 @@
+{
+ "slug": "vehicles-cars-best-general-4",
+ "text": "고급 세단 추천해 줘",
+ "weeks": {
+  "2026-11-29": {
+   "methodology_version": "4.3",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Microsoft Copilot",
+    "Google AI Mode",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "제네시스 G80",
+       1
+      ],
+      [
+       "현대 그랜저",
+       2
+      ],
+      [
+       "기아 K8",
+       3
+      ],
+      [
+       "BMW 7시리즈",
+       4
+      ],
+      [
+       "메르세데스-벤츠 S-클래스",
+       5
+      ],
+      [
+       "BMW 3 Series",
+       6
+      ],
+      [
+       "Mercedes-Benz C-Class",
+       7
+      ],
+      [
+       "Lexus LS",
+       8
+      ],
+      [
+       "Lexus ES",
+       9
+      ],
+      [
+       "제네시스 G90",
+       10
+      ]
+     ],
+     "hits": [
+      "mm"
+     ]
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "제네시스 G80",
+       1
+      ],
+      [
+       "메르세데스-벤츠 S-클래스",
+       2
+      ],
+      [
+       "BMW 7시리즈",
+       3
+      ],
+      [
+       "BMW i7",
+       4
+      ],
+      [
+       "Volvo ES90",
+       5
+      ],
+      [
+       "제네시스 G90",
+       6
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "제네시스 G80",
+       1
+      ],
+      [
+       "BMW 5시리즈",
+       2
+      ],
+      [
+       "메르세데스-벤츠 E클래스",
+       3
+      ],
+      [
+       "Audi A6",
+       4
+      ],
+      [
+       "제네시스 G90",
+       5
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "entities": [
+      [
+       "기아 K8 2.5 가솔린",
+       1
+      ],
+      [
+       "그랜저 가솔린 2.5",
+       2
+      ],
+      [
+       "기아 K8 하이브리드",
+       3
+      ],
+      [
+       "현대 그랜저 하이브리드",
+       4
+      ],
+      [
+       "제네시스 G80 2.5 터보",
+       5
+      ],
+      [
+       "기아 K9",
+       6
+      ],
+      [
+       "BMW 520i",
+       7
+      ]
+     ],
+     "hits": [
+      "mm"
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "entities": [
+      [
+       "제네시스 G90",
+       1
+      ],
+      [
+       "메르세데스-벤츠 S-클래스",
+       2
+      ],
+      [
+       "BMW 7시리즈",
+       3
+      ],
+      [
+       "BMW i7",
+       4
+      ],
+      [
+       "볼보 S90",
+       5
+      ],
+      [
+       "기아 K9",
+       6
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "제네시스 G80",
+       1
+      ],
+      [
+       "메르세데스-벤츠 E클래스",
+       2
+      ],
+      [
+       "BMW 5시리즈",
+       3
+      ],
+      [
+       "Lexus ES",
+       4
+      ],
+      [
+       "제네시스 G90",
+       5
+      ],
+      [
+       "메르세데스-벤츠 S-클래스",
+       6
+      ],
+      [
+       "BMW 7시리즈",
+       7
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "BMW 320i",
+       1
+      ],
+      [
+       "제네시스 G80",
+       2
+      ],
+      [
+       "제네시스 G90",
+       3
+      ],
+      [
+       "기아 K9",
+       4
+      ],
+      [
+       "렉서스 ES 300h",
+       5
+      ],
+      [
+       "기아 K8 베스트셀렉션",
+       6
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-06": {
+   "methodology_version": "7.0",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "메르세데스-벤츠 S-클래스",
+       1
+      ],
+      [
+       "BMW 7시리즈",
+       2
+      ],
+      [
+       "제네시스 G90",
+       3
+      ],
+      [
+       "Lexus ES",
+       4
+      ],
+      [
+       "메르세데스-벤츠 E클래스",
+       5
+      ],
+      [
+       "제네시스 G80",
+       6
+      ],
+      [
+       "파나메라",
+       7
+      ],
+      [
+       "BMW 4 시리즈 그란쿠페",
+       8
+      ],
+      [
+       "메르세데스-AMG",
+       9
+      ],
+      [
+       "BMW i4",
+       10
+      ],
+      [
+       "Porsche Taycan",
+       11
+      ],
+      [
+       "BMW 5시리즈",
+       12
+      ],
+      [
+       "BMW 3시리즈",
+       13
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "제네시스 G80",
+       1
+      ],
+      [
+       "제네시스 G90",
+       2
+      ],
+      [
+       "메르세데스-벤츠 E클래스",
+       3
+      ],
+      [
+       "BMW 5시리즈",
+       4
+      ],
+      [
+       "Lexus ES",
+       5
+      ],
+      [
+       "메르세데스-벤츠 S-클래스",
+       6
+      ],
+      [
+       "BMW 7시리즈",
+       7
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "제네시스 G80",
+       1
+      ],
+      [
+       "BMW 5시리즈",
+       2
+      ],
+      [
+       "메르세데스-벤츠 E클래스",
+       3
+      ],
+      [
+       "제네시스 G90",
+       4
+      ],
+      [
+       "BMW 7시리즈",
+       5
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "제네시스 G80",
+       1
+      ],
+      [
+       "메르세데스-벤츠 E클래스",
+       2
+      ],
+      [
+       "BMW 5시리즈",
+       3
+      ],
+      [
+       "제네시스 G90",
+       4
+      ],
+      [
+       "메르세데스-벤츠 S-클래스",
+       5
+      ],
+      [
+       "BMW 7시리즈",
+       6
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "제네시스 G80",
+       1
+      ],
+      [
+       "BMW 5시리즈",
+       2
+      ],
+      [
+       "메르세데스-벤츠 E클래스",
+       3
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "제네시스 G80",
+       1
+      ],
+      [
+       "기아 K8",
+       2
+      ],
+      [
+       "BMW 520i",
+       3
+      ],
+      [
+       "그랜저 GN7",
+       4
+      ],
+      [
+       "현대 그랜저",
+       5
+      ],
+      [
+       "재규어 XF",
+       6
+      ],
+      [
+       "크라이슬러 300",
+       7
+      ],
+      [
+       "제네시스 G90",
+       8
+      ],
+      [
+       "메르세데스-벤츠 S-클래스",
+       9
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-13": {
+   "methodology_version": "7.1",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "메르세데스-벤츠 S-클래스",
+       1
+      ],
+      [
+       "BMW 7시리즈",
+       2
+      ],
+      [
+       "BMW i7",
+       3
+      ],
+      [
+       "제네시스 G90",
+       4
+      ],
+      [
+       "제네시스 G80",
+       5
+      ],
+      [
+       "메르세데스-벤츠 E클래스",
+       6
+      ],
+      [
+       "BMW 5시리즈",
+       7
+      ],
+      [
+       "BMW 3시리즈",
+       8
+      ],
+      [
+       "현대 그랜저 하이브리드",
+       9
+      ],
+      [
+       "기아 K8 하이브리드",
+       10
+      ],
+      [
+       "메르세데스-벤츠 EQS",
+       11
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "제네시스 G90",
+       1
+      ],
+      [
+       "더 뉴 G90",
+       2
+      ],
+      [
+       "제네시스 G80",
+       3
+      ],
+      [
+       "메르세데스-벤츠 S-클래스",
+       4
+      ],
+      [
+       "BMW 7시리즈",
+       5
+      ],
+      [
+       "BMW 740 xDrive",
+       6
+      ],
+      [
+       "BMW 5시리즈",
+       7
+      ],
+      [
+       "메르세데스-벤츠 E클래스",
+       8
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "제네시스 G80",
+       1
+      ],
+      [
+       "제네시스 G80 2.5 터보",
+       2
+      ],
+      [
+       "BMW 520i",
+       3
+      ],
+      [
+       "메르세데스-벤츠 E클래스",
+       4
+      ],
+      [
+       "렉서스 ES 350h",
+       5
+      ],
+      [
+       "제네시스 G90",
+       6
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "제네시스 G80",
+       1
+      ],
+      [
+       "메르세데스-벤츠 S-클래스",
+       2
+      ],
+      [
+       "메르세데스-벤츠 E클래스",
+       3
+      ],
+      [
+       "BMW 5시리즈",
+       4
+      ],
+      [
+       "제네시스 G90",
+       5
+      ],
+      [
+       "BMW 7시리즈",
+       7
+      ],
+      [
+       "Lexus ES",
+       8
+      ],
+      [
+       "렉서스 LS",
+       9
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "EQ900",
+       1
+      ],
+      [
+       "G80 1세대",
+       2
+      ],
+      [
+       "그랜저 IG",
+       3
+      ],
+      [
+       "Kia K7 Premier",
+       4
+      ],
+      [
+       "기아 K9",
+       5
+      ],
+      [
+       "재규어 XF",
+       6
+      ],
+      [
+       "크라이슬러 300",
+       7
+      ],
+      [
+       "제네시스 G90",
+       8
+      ],
+      [
+       "메르세데스-벤츠 S-클래스",
+       9
+      ],
+      [
+       "메르세데스-벤츠 E클래스",
+       10
+      ],
+      [
+       "E 200",
+       11
+      ],
+      [
+       "E300",
+       12
+      ],
+      [
+       "E450",
+       13
+      ],
+      [
+       "AMG",
+       14
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-20": {
+   "methodology_version": "7.2",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "Lexus ES",
+       1
+      ],
+      [
+       "메르세데스-벤츠 E클래스",
+       2
+      ],
+      [
+       "Audi A6",
+       3
+      ],
+      [
+       "제네시스 G80",
+       4
+      ],
+      [
+       "BMW 3시리즈",
+       5
+      ],
+      [
+       "벤츠 C클래스",
+       6
+      ],
+      [
+       "제네시스 G70",
+       7
+      ],
+      [
+       "메르세데스-벤츠 S-클래스",
+       8
+      ],
+      [
+       "BMW 7시리즈",
+       9
+      ],
+      [
+       "BMW i7",
+       10
+      ],
+      [
+       "제네시스 G90",
+       11
+      ],
+      [
+       "렉서스 LS",
+       12
+      ],
+      [
+       "파나메라",
+       13
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "제네시스 G90",
+       1
+      ],
+      [
+       "더 뉴 G90",
+       2
+      ],
+      [
+       "메르세데스-벤츠 S-클래스",
+       3
+      ],
+      [
+       "BMW 7시리즈",
+       4
+      ],
+      [
+       "BMW i7",
+       5
+      ],
+      [
+       "메르세데스-벤츠 E클래스",
+       6
+      ],
+      [
+       "BMW 5시리즈",
+       7
+      ],
+      [
+       "볼보 S90",
+       8
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "제네시스 G80",
+       1
+      ],
+      [
+       "BMW 5시리즈",
+       2
+      ],
+      [
+       "메르세데스-벤츠 E클래스",
+       3
+      ],
+      [
+       "제네시스 G90",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "제네시스 G80",
+       1
+      ],
+      [
+       "제네시스 G90",
+       2
+      ],
+      [
+       "메르세데스-벤츠 E클래스",
+       3
+      ],
+      [
+       "BMW 5시리즈",
+       4
+      ],
+      [
+       "Lexus ES",
+       5
+      ],
+      [
+       "BMW 7시리즈",
+       6
+      ],
+      [
+       "BMW i7",
+       7
+      ],
+      [
+       "메르세데스-벤츠 S-클래스",
+       8
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "제네시스 G80",
+       1
+      ],
+      [
+       "제네시스 G90",
+       2
+      ],
+      [
+       "메르세데스-벤츠 S-클래스",
+       3
+      ],
+      [
+       "BMW 5시리즈",
+       4
+      ],
+      [
+       "BMW 7시리즈",
+       5
+      ],
+      [
+       "기아 K9",
+       6
+      ],
+      [
+       "재규어 XF",
+       7
+      ],
+      [
+       "크라이슬러 300",
+       8
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  }
+ }
+}

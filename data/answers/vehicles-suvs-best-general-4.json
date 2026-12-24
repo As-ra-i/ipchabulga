@@ -1,0 +1,839 @@
+{
+ "slug": "vehicles-suvs-best-general-4",
+ "text": "7인승 대형 SUV 추천해 줘",
+ "weeks": {
+  "2026-11-29": {
+   "methodology_version": "4.3",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Microsoft Copilot",
+    "Google AI Mode",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "기아 카니발",
+       2
+      ],
+      [
+       "현대 아이오닉 9",
+       3
+      ],
+      [
+       "Kia EV9",
+       4
+      ],
+      [
+       "BMW X7",
+       5
+      ],
+      [
+       "볼보 XC90",
+       6
+      ],
+      [
+       "벤츠 GLS",
+       7
+      ],
+      [
+       "Audi Q7",
+       8
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "기아 쏘렌토",
+       2
+      ],
+      [
+       "기아 카니발",
+       3
+      ],
+      [
+       "현대 아이오닉 9",
+       4
+      ],
+      [
+       "Kia EV9",
+       5
+      ],
+      [
+       "BMW X7",
+       6
+      ],
+      [
+       "벤츠 GLS",
+       7
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "Hyundai Palisade Hybrid",
+       1
+      ],
+      [
+       "Kia EV9",
+       2
+      ],
+      [
+       "현대 아이오닉 9",
+       3
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "기아 카니발",
+       2
+      ],
+      [
+       "Kia EV9",
+       3
+      ],
+      [
+       "현대 아이오닉 9",
+       4
+      ],
+      [
+       "제네시스 GV80",
+       5
+      ],
+      [
+       "기아 모하비",
+       6
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "기아 쏘렌토",
+       2
+      ],
+      [
+       "현대 아이오닉 9",
+       3
+      ],
+      [
+       "Kia EV9",
+       4
+      ]
+     ],
+     "hits": [
+      "mm",
+      "kg",
+      "전폭",
+      "전고"
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "Kia EV9",
+       2
+      ],
+      [
+       "현대 아이오닉 9",
+       3
+      ],
+      [
+       "볼보 XC90",
+       4
+      ],
+      [
+       "BMW X7",
+       5
+      ],
+      [
+       "벤츠 GLS",
+       6
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [],
+     "hits": [
+      "mm",
+      "kg",
+      "전폭"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "쉐보레 트래버스",
+       1
+      ],
+      [
+       "타호",
+       2
+      ],
+      [
+       "쉐보레 서버번",
+       3
+      ],
+      [
+       "Hyundai Palisade",
+       4
+      ],
+      [
+       "하이랜더",
+       5
+      ],
+      [
+       "Kia EV9",
+       6
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-06": {
+   "methodology_version": "7.0",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "기아 모하비",
+       2
+      ],
+      [
+       "기아 카니발",
+       3
+      ],
+      [
+       "현대 아이오닉 9",
+       4
+      ],
+      [
+       "Kia EV9",
+       5
+      ],
+      [
+       "BMW X7",
+       6
+      ],
+      [
+       "벤츠 GLS",
+       7
+      ],
+      [
+       "Audi Q7",
+       8
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "기아 쏘렌토",
+       2
+      ],
+      [
+       "현대 싼타페",
+       3
+      ],
+      [
+       "Ford Explorer",
+       4
+      ],
+      [
+       "쉐보레 트래버스",
+       5
+      ],
+      [
+       "기아 카니발",
+       6
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "Hyundai Palisade Hybrid",
+       1
+      ],
+      [
+       "Kia EV9",
+       2
+      ],
+      [
+       "볼보 XC90",
+       3
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "현대 아이오닉 9",
+       2
+      ],
+      [
+       "Kia EV9",
+       3
+      ],
+      [
+       "쉐보레 트래버스",
+       4
+      ],
+      [
+       "혼다 파일럿",
+       5
+      ],
+      [
+       "BMW X7",
+       6
+      ],
+      [
+       "Audi Q7",
+       7
+      ]
+     ],
+     "hits": [
+      "mm",
+      "전폭"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "Kia EV9",
+       2
+      ],
+      [
+       "볼보 XC90",
+       3
+      ],
+      [
+       "폭스바겐 아틀라스",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "기아 쏘렌토",
+       2
+      ],
+      [
+       "현대 아이오닉 9",
+       3
+      ],
+      [
+       "Kia EV9",
+       4
+      ],
+      [
+       "쉐보레 트래버스",
+       5
+      ],
+      [
+       "현대 싼타페",
+       6
+      ],
+      [
+       "볼보 XC90",
+       7
+      ],
+      [
+       "제네시스 GV80",
+       8
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-13": {
+   "methodology_version": "7.1",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "기아 모하비",
+       2
+      ],
+      [
+       "Kia EV9",
+       3
+      ],
+      [
+       "현대 아이오닉 9",
+       4
+      ],
+      [
+       "기아 카니발",
+       5
+      ],
+      [
+       "기아 쏘렌토",
+       6
+      ],
+      [
+       "현대 싼타페",
+       7
+      ],
+      [
+       "Audi Q7",
+       8
+      ],
+      [
+       "BMW X7",
+       9
+      ],
+      [
+       "벤츠 GLS",
+       10
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "기아 쏘렌토",
+       2
+      ],
+      [
+       "현대 싼타페",
+       3
+      ],
+      [
+       "Kia EV9",
+       4
+      ],
+      [
+       "현대 아이오닉 9",
+       5
+      ],
+      [
+       "쉐보레 타호",
+       6
+      ],
+      [
+       "쉐보레 트래버스",
+       7
+      ],
+      [
+       "Ford Explorer",
+       8
+      ],
+      [
+       "볼보 XC90",
+       9
+      ],
+      [
+       "BMW X7",
+       10
+      ],
+      [
+       "Audi Q7",
+       11
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "Hyundai Palisade Hybrid",
+       1
+      ],
+      [
+       "Kia EV9",
+       2
+      ],
+      [
+       "현대 아이오닉 9",
+       3
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "현대 아이오닉 9",
+       2
+      ],
+      [
+       "쉐보레 트래버스",
+       3
+      ]
+     ],
+     "hits": [
+      "주차장",
+      "mm"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "폭스바겐 아틀라스",
+       2
+      ],
+      [
+       "제네시스 GV80",
+       3
+      ],
+      [
+       "기아 카니발",
+       4
+      ],
+      [
+       "그랜드 체로키 L",
+       5
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "제네시스 GV80",
+       2
+      ],
+      [
+       "현대 아이오닉 9",
+       3
+      ],
+      [
+       "Kia EV9",
+       4
+      ],
+      [
+       "쉐보레 트래버스",
+       5
+      ],
+      [
+       "싼타페 7인승",
+       6
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-20": {
+   "methodology_version": "7.2",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "기아 쏘렌토",
+       2
+      ],
+      [
+       "현대 싼타페",
+       3
+      ],
+      [
+       "기아 카니발",
+       4
+      ],
+      [
+       "Kia EV9",
+       5
+      ],
+      [
+       "현대 아이오닉 9",
+       6
+      ],
+      [
+       "BMW X7",
+       7
+      ],
+      [
+       "Audi Q7",
+       8
+      ],
+      [
+       "볼보 XC90",
+       9
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "기아 쏘렌토",
+       2
+      ],
+      [
+       "현대 싼타페",
+       3
+      ],
+      [
+       "Ford Explorer",
+       4
+      ],
+      [
+       "볼보 XC90",
+       5
+      ],
+      [
+       "Kia EV9",
+       6
+      ],
+      [
+       "현대 아이오닉 9",
+       7
+      ],
+      [
+       "기아 카니발",
+       8
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "Hyundai Palisade Hybrid",
+       1
+      ],
+      [
+       "Kia EV9",
+       2
+      ],
+      [
+       "볼보 XC90",
+       3
+      ],
+      [
+       "현대 아이오닉 9",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "폭스바겐 아틀라스",
+       2
+      ],
+      [
+       "Kia EV9",
+       3
+      ],
+      [
+       "현대 아이오닉 9",
+       4
+      ],
+      [
+       "BMW X7",
+       5
+      ],
+      [
+       "벤츠 GLS",
+       6
+      ],
+      [
+       "Audi Q7",
+       7
+      ],
+      [
+       "기아 카니발",
+       8
+      ]
+     ],
+     "hits": [
+      "전폭"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "2026 카니발 하이리무진 하이브리드",
+       1
+      ],
+      [
+       "시그니처 7인승",
+       2
+      ],
+      [
+       "하이루프 노블레스",
+       3
+      ]
+     ],
+     "hits": [
+      "mm",
+      "전고"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "포드 올 뉴 익스페디션",
+       1
+      ],
+      [
+       "쉐보레 트래버스",
+       2
+      ],
+      [
+       "Hyundai Palisade",
+       3
+      ],
+      [
+       "제네시스 GV80",
+       4
+      ],
+      [
+       "현대 싼타페",
+       5
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  }
+ }
+}

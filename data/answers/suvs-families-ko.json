@@ -1,0 +1,836 @@
+{
+ "slug": "suvs-families-ko",
+ "text": "가족용으로 좋은 SUV는?",
+ "weeks": {
+  "2026-11-29": {
+   "methodology_version": "4.3",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Microsoft Copilot",
+    "Google AI Mode",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "기아 쏘렌토",
+       2
+      ],
+      [
+       "기아 텔루라이드",
+       3
+      ],
+      [
+       "현대 싼타페",
+       4
+      ],
+      [
+       "현대 투싼",
+       5
+      ],
+      [
+       "도요타 RAV4",
+       6
+      ],
+      [
+       "Kia EV9",
+       7
+      ],
+      [
+       "볼보 XC90",
+       8
+      ],
+      [
+       "BMW X5",
+       9
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "기아 쏘렌토",
+       1
+      ],
+      [
+       "현대 싼타페",
+       2
+      ],
+      [
+       "Hyundai Palisade",
+       3
+      ],
+      [
+       "기아 카니발",
+       4
+      ],
+      [
+       "볼보 XC60",
+       5
+      ],
+      [
+       "볼보 XC90",
+       6
+      ],
+      [
+       "BMW X5",
+       7
+      ],
+      [
+       "BMW X7",
+       8
+      ],
+      [
+       "Kia EV9",
+       9
+      ],
+      [
+       "현대 아이오닉 9",
+       10
+      ],
+      [
+       "테슬라 Model Y",
+       11
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "기아 쏘렌토 하이브리드",
+       1
+      ],
+      [
+       "기아 스포티지 하이브리드",
+       2
+      ],
+      [
+       "Hyundai Palisade",
+       3
+      ],
+      [
+       "기아 카니발",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "entities": [
+      [
+       "현대 투싼 하이브리드",
+       1
+      ],
+      [
+       "기아 쏘렌토 하이브리드",
+       2
+      ],
+      [
+       "Hyundai Santa Fe Hybrid",
+       3
+      ],
+      [
+       "KGM 토레스 EVX",
+       4
+      ],
+      [
+       "GMC 아카디아",
+       5
+      ],
+      [
+       "Chevrolet Traverse",
+       6
+      ],
+      [
+       "GMC Yukon XL",
+       7
+      ],
+      [
+       "Hyundai Palisade",
+       8
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "entities": [
+      [
+       "기아 쏘렌토",
+       1
+      ],
+      [
+       "기아 스포티지",
+       2
+      ],
+      [
+       "르노 필랑트 (E-Tech 하이브리드)",
+       3
+      ],
+      [
+       "테슬라 Model Y",
+       4
+      ],
+      [
+       "BYD 씨라이언 7",
+       5
+      ],
+      [
+       "폴스타 4",
+       6
+      ]
+     ],
+     "hits": [
+      "mm"
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "기아 쏘렌토",
+       1
+      ],
+      [
+       "현대 싼타페",
+       2
+      ],
+      [
+       "Hyundai Palisade",
+       3
+      ],
+      [
+       "제네시스 GV80",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "기아 카니발",
+       1
+      ],
+      [
+       "현대 싼타페",
+       2
+      ],
+      [
+       "기아 쏘렌토",
+       3
+      ],
+      [
+       "벤츠 GLS",
+       4
+      ],
+      [
+       "X7",
+       5
+      ],
+      [
+       "제네시스 GV90",
+       6
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-06": {
+   "methodology_version": "7.0",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "기아 텔루라이드",
+       3
+      ],
+      [
+       "토요타 그랑하이랜더",
+       4
+      ],
+      [
+       "현대 투싼",
+       5
+      ],
+      [
+       "기아 스포티지",
+       7
+      ],
+      [
+       "혼다 CR-V 하이브리드",
+       8
+      ],
+      [
+       "Kia EV9",
+       9
+      ],
+      [
+       "현대 아이오닉 5",
+       10
+      ],
+      [
+       "볼보 XC90",
+       11
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "기아 쏘렌토",
+       1
+      ],
+      [
+       "현대 싼타페",
+       2
+      ],
+      [
+       "Hyundai Palisade",
+       3
+      ],
+      [
+       "Kia EV9",
+       4
+      ],
+      [
+       "현대 아이오닉 9",
+       5
+      ],
+      [
+       "기아 카니발",
+       6
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "쏘렌토 하이브리드",
+       1
+      ],
+      [
+       "Hyundai Santa Fe Hybrid",
+       2
+      ],
+      [
+       "현대 투싼",
+       3
+      ],
+      [
+       "기아 스포티지",
+       4
+      ],
+      [
+       "Hyundai Palisade",
+       5
+      ],
+      [
+       "기아 카니발",
+       6
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "기아 쏘렌토",
+       1
+      ],
+      [
+       "현대 싼타페",
+       2
+      ],
+      [
+       "Hyundai Palisade",
+       3
+      ],
+      [
+       "Kia EV9",
+       4
+      ],
+      [
+       "테슬라 Model Y",
+       5
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "기아 카니발",
+       1
+      ],
+      [
+       "쏘렌토 하이브리드",
+       2
+      ],
+      [
+       "기아 스포티지 하이브리드",
+       3
+      ],
+      [
+       "현대 싼타페",
+       4
+      ],
+      [
+       "신형 투싼",
+       5
+      ],
+      [
+       "Hyundai Palisade",
+       6
+      ]
+     ],
+     "hits": [
+      "전폭"
+     ]
+    }
+   ]
+  },
+  "2026-12-13": {
+   "methodology_version": "7.1",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "기아 쏘렌토",
+       2
+      ],
+      [
+       "현대 싼타페",
+       3
+      ],
+      [
+       "Kia EV9",
+       4
+      ],
+      [
+       "토요타 그랑하이랜더",
+       5
+      ],
+      [
+       "기아 텔루라이드",
+       6
+      ],
+      [
+       "Hyundai Palisade Hybrid",
+       7
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "기아 카니발",
+       2
+      ],
+      [
+       "기아 쏘렌토",
+       3
+      ],
+      [
+       "현대 싼타페",
+       4
+      ],
+      [
+       "Kia EV9",
+       5
+      ],
+      [
+       "현대 아이오닉 9",
+       6
+      ],
+      [
+       "기아 스포티지",
+       7
+      ],
+      [
+       "현대 투싼",
+       8
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "기아 쏘렌토 하이브리드",
+       1
+      ],
+      [
+       "현대 싼타페",
+       2
+      ],
+      [
+       "Hyundai Palisade",
+       3
+      ],
+      [
+       "기아 스포티지",
+       4
+      ],
+      [
+       "현대 투싼",
+       5
+      ]
+     ],
+     "hits": [
+      "mm"
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "기아 쏘렌토",
+       1
+      ],
+      [
+       "현대 싼타페",
+       2
+      ],
+      [
+       "Hyundai Palisade",
+       3
+      ],
+      [
+       "기아 셀토스",
+       4
+      ],
+      [
+       "기아 EV3",
+       5
+      ],
+      [
+       "티볼리 에어",
+       6
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "기아 쏘렌토 하이브리드",
+       1
+      ],
+      [
+       "Hyundai Santa Fe Hybrid",
+       2
+      ],
+      [
+       "기아 스포티지 하이브리드",
+       3
+      ],
+      [
+       "Hyundai Palisade",
+       4
+      ],
+      [
+       "기아 카니발",
+       5
+      ],
+      [
+       "기아 셀토스",
+       6
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "기아 쏘렌토",
+       1
+      ],
+      [
+       "기아 스포티지",
+       2
+      ],
+      [
+       "쏘렌토 (7인승)",
+       3
+      ],
+      [
+       "기아 카니발",
+       4
+      ],
+      [
+       "현대 싼타페",
+       5
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-20": {
+   "methodology_version": "7.2",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1
+      ],
+      [
+       "기아 텔루라이드",
+       2
+      ],
+      [
+       "토요타 그랑하이랜더",
+       3
+      ],
+      [
+       "혼다 파일럿",
+       4
+      ],
+      [
+       "쉐보레 트래버스",
+       5
+      ],
+      [
+       "포드 익스페디션",
+       6
+      ],
+      [
+       "쉐보레 서버번",
+       7
+      ],
+      [
+       "현대 투싼",
+       8
+      ],
+      [
+       "혼다 CR-V 하이브리드",
+       9
+      ],
+      [
+       "현대 아이오닉 5",
+       10
+      ],
+      [
+       "Kia EV9",
+       11
+      ],
+      [
+       "토요타 그랜드 하이랜더 하이브리드",
+       12
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "기아 쏘렌토",
+       1
+      ],
+      [
+       "현대 싼타페",
+       2
+      ],
+      [
+       "Hyundai Palisade",
+       3
+      ],
+      [
+       "볼보 XC60",
+       4
+      ],
+      [
+       "볼보 XC90",
+       5
+      ],
+      [
+       "기아 카니발",
+       6
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "쏘렌토 하이브리드",
+       1
+      ],
+      [
+       "현대 싼타페",
+       2
+      ],
+      [
+       "Hyundai Palisade",
+       3
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "쏘렌토 하이브리드",
+       1
+      ],
+      [
+       "Hyundai Santa Fe Hybrid",
+       2
+      ],
+      [
+       "Hyundai Palisade",
+       3
+      ],
+      [
+       "테슬라 Model Y",
+       4
+      ],
+      [
+       "제네시스 GV80",
+       5
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "기아 쏘렌토",
+       1
+      ],
+      [
+       "현대 싼타페",
+       2
+      ],
+      [
+       "기아 스포티지",
+       3
+      ],
+      [
+       "투싼 하이브리드",
+       4
+      ],
+      [
+       "기아 스포티지 하이브리드",
+       5
+      ],
+      [
+       "EV5 스탠다드 에어",
+       6
+      ],
+      [
+       "폭스바겐 아틀라스",
+       7
+      ],
+      [
+       "씨라이언 6",
+       8
+      ]
+     ],
+     "hits": [
+      "mm"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "현대 싼타페",
+       1
+      ],
+      [
+       "기아 쏘렌토",
+       2
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  }
+ }
+}

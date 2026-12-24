@@ -14,8 +14,13 @@ const STD = {
 };
 /* 원자료에서 그대로 옮긴 답변 문장 */
 const QUOTES = {
-  'vehicles-ev-best-general-4|현대 캐스퍼 일렉트릭': '구글 AI 개요는 “기계식 주차장 진입이 수월”하다고 답했어요.',
+  '2026-12-20|vehicles-ev-best-general-4|현대 캐스퍼 일렉트릭': '구글 AI 개요는 “기계식 주차장 진입이 수월”하다고 답했어요.',
 };
+const quote = (week, slug, car) => QUOTES[`${week}|${slug}|${car}`] || ''; // 그 문장이 나온 주에만 보여 준다
+const weekName = w => { const [y, m, d] = w.split('-').map(Number); return `${y}년 ${m}월 ${d}일 주`; };
+const genrank = slug => `https://www.genrank.com/ko-kr/q/${slug}`;
+/* 지난주 추천과 견줘 새로 나온 차와 빠진 차 */
+const changes = q => { const has = (l, n) => l.some(c => c.name === n); return { added: q.cars_latest.filter(c => !has(q.cars_prev, c.name)), gone: q.cars_prev.filter(c => !has(q.cars_latest, c.name)) }; };
 const DIMS = [
   { k: 'height', ko: '높이', spot: '천장', u: 'mm' },
   { k: 'width',  ko: '너비', spot: '옆', u: 'mm' },
@@ -94,5 +99,5 @@ function shape(m) {
     `<rect x="-260" y="${plateY}" width="520" height="112" rx="16" style="fill:var(--plate)"/>` };
 }
 
-globalThis.PARKING_CORE = { fmt, shortName, STD, QUOTES, DIMS, judge, words, shape };
+globalThis.PARKING_CORE = { fmt, shortName, STD, quote, weekName, genrank, changes, DIMS, judge, words, shape };
 })();

@@ -1,0 +1,1009 @@
+{
+ "slug": "vehicles-ev-best-general-3",
+ "text": "수입 전기차 추천해 줘",
+ "weeks": {
+  "2026-11-29": {
+   "methodology_version": "4.3",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Microsoft Copilot",
+    "Google AI Mode",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "Tesla Model 3",
+       1
+      ],
+      [
+       "Audi Q4 e-tron",
+       2
+      ],
+      [
+       "메르세데스-벤츠 EQS",
+       3
+      ],
+      [
+       "BMW iX",
+       4
+      ],
+      [
+       "BMW iX3",
+       5
+      ],
+      [
+       "테슬라 Model Y",
+       6
+      ],
+      [
+       "폴스타 4",
+       7
+      ],
+      [
+       "볼보 EX30",
+       8
+      ],
+      [
+       "BMW i5",
+       9
+      ],
+      [
+       "Porsche Taycan",
+       10
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "Tesla Model Y RWD",
+       1
+      ],
+      [
+       "Tesla Model 3",
+       2
+      ],
+      [
+       "BMW i4",
+       3
+      ],
+      [
+       "폴스타 4",
+       4
+      ],
+      [
+       "볼보 EX30",
+       5
+      ],
+      [
+       "볼보 C40 리차지",
+       6
+      ],
+      [
+       "볼보 XC40 리차지",
+       7
+      ],
+      [
+       "메르세데스-벤츠 EQE",
+       8
+      ],
+      [
+       "BMW iX",
+       9
+      ],
+      [
+       "BMW iX3",
+       10
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "테슬라 모델 Y 프리미엄 RWD",
+       1
+      ],
+      [
+       "BMW iX3 50 xDrive",
+       2
+      ],
+      [
+       "폴스타 4",
+       3
+      ],
+      [
+       "볼보 EX30",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "entities": [
+      [
+       "Tesla Model 3",
+       1
+      ],
+      [
+       "테슬라 Model Y",
+       2
+      ],
+      [
+       "BMW iX3",
+       3
+      ],
+      [
+       "메르세데스-벤츠 EQE",
+       4
+      ],
+      [
+       "폭스바겐 ID.4",
+       5
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "entities": [
+      [
+       "테슬라 Model Y",
+       1
+      ],
+      [
+       "Tesla Model 3",
+       2
+      ],
+      [
+       "메르세데스-벤츠 EQE",
+       3
+      ],
+      [
+       "BMW iX3",
+       4
+      ],
+      [
+       "BMW i4",
+       5
+      ],
+      [
+       "BMW iX",
+       6
+      ],
+      [
+       "볼보 EX30",
+       7
+      ],
+      [
+       "BYD Dolphin",
+       8
+      ],
+      [
+       "BYD 씨라이언 7",
+       9
+      ]
+     ],
+     "hits": [
+      "mm"
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "Tesla Model Y RWD",
+       1
+      ],
+      [
+       "볼보 EX30",
+       2
+      ],
+      [
+       "BMW i4",
+       3
+      ],
+      [
+       "BYD 씨라이언 7",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "Tesla Model Y Juniper",
+       1
+      ],
+      [
+       "BMW iX3",
+       2
+      ],
+      [
+       "BMW i5",
+       3
+      ],
+      [
+       "Audi Q4 e-tron",
+       4
+      ],
+      [
+       "Porsche Taycan",
+       5
+      ],
+      [
+       "테슬라 모델3 하이랜드",
+       6
+      ],
+      [
+       "미니 에이스맨 SE",
+       7
+      ],
+      [
+       "폴스타2",
+       8
+      ],
+      [
+       "포르쉐 타이칸4S",
+       9
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "테슬라 모델X 플레이드",
+       1
+      ],
+      [
+       "볼보 EX30",
+       2
+      ],
+      [
+       "폭스바겐 ID.5",
+       3
+      ],
+      [
+       "지커 7X",
+       4
+      ],
+      [
+       "테슬라 모델 Y L",
+       5
+      ],
+      [
+       "Volvo ES90",
+       6
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-06": {
+   "methodology_version": "7.0",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "테슬라 Model Y",
+       1
+      ],
+      [
+       "Tesla Model 3",
+       2
+      ],
+      [
+       "BYD 씨라이언 7",
+       3
+      ],
+      [
+       "폭스바겐 ID.4",
+       4
+      ],
+      [
+       "BMW iX3",
+       5
+      ],
+      [
+       "메르세데스-벤츠 EQS (EQS 450+)",
+       6
+      ],
+      [
+       "BMW i5",
+       7
+      ],
+      [
+       "폴스타 4",
+       8
+      ],
+      [
+       "Volvo ES90",
+       9
+      ],
+      [
+       "볼보 EX90",
+       10
+      ],
+      [
+       "BYD Dolphin",
+       11
+      ],
+      [
+       "현대 아이오닉 5",
+       12
+      ],
+      [
+       "현대 아이오닉 6",
+       13
+      ],
+      [
+       "기아 EV3",
+       14
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "Tesla",
+       1
+      ],
+      [
+       "테슬라 Model Y",
+       2
+      ],
+      [
+       "Tesla Model 3",
+       3
+      ],
+      [
+       "BMW",
+       4
+      ],
+      [
+       "BMW i4",
+       5
+      ],
+      [
+       "BMW iX3",
+       6
+      ],
+      [
+       "볼보",
+       7
+      ],
+      [
+       "볼보 EX30",
+       8
+      ],
+      [
+       "볼보 C40 리차지",
+       9
+      ],
+      [
+       "폴스타 (Polestar)",
+       10
+      ],
+      [
+       "폴스타 4",
+       11
+      ],
+      [
+       "BYD",
+       12
+      ],
+      [
+       "BYD Dolphin",
+       13
+      ],
+      [
+       "BYD 씨라이언 7",
+       14
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "테슬라 Model Y",
+       1
+      ],
+      [
+       "테슬라 Model 3 RWD",
+       2
+      ],
+      [
+       "BMW iX1",
+       3
+      ],
+      [
+       "폴스타 4",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "BYD Dolphin",
+       1
+      ],
+      [
+       "볼보 EX30",
+       2
+      ],
+      [
+       "Tesla Model Y RWD",
+       3
+      ],
+      [
+       "BYD 씨라이언 7",
+       4
+      ],
+      [
+       "테슬라 Model 3 RWD",
+       5
+      ],
+      [
+       "BMW i4",
+       6
+      ],
+      [
+       "폴스타2",
+       7
+      ],
+      [
+       "테슬라 Model Y",
+       8
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "테슬라 Model Y",
+       1
+      ],
+      [
+       "폴스타2",
+       2
+      ],
+      [
+       "폭스바겐 ID.5",
+       3
+      ],
+      [
+       "볼보 EX30",
+       4
+      ],
+      [
+       "테슬라 모델X 플레이드",
+       5
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-13": {
+   "methodology_version": "7.1",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "Tesla Model 3",
+       1
+      ],
+      [
+       "테슬라 Model Y",
+       2
+      ],
+      [
+       "BYD 아토 3",
+       3
+      ],
+      [
+       "BYD 씨라이언 7",
+       4
+      ],
+      [
+       "BYD Dolphin",
+       5
+      ],
+      [
+       "BMW iX3",
+       6
+      ],
+      [
+       "메르세데스-벤츠 EQS (EQS 450+)",
+       7
+      ],
+      [
+       "BMW i5",
+       8
+      ],
+      [
+       "메르세데스-벤츠 EQE",
+       9
+      ],
+      [
+       "폭스바겐 ID.4",
+       10
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "테슬라 Model Y",
+       1
+      ],
+      [
+       "Tesla Model 3",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ],
+      [
+       "BYD 씨라이언 7",
+       4
+      ],
+      [
+       "BMW i4",
+       5
+      ],
+      [
+       "BMW iX3",
+       6
+      ],
+      [
+       "볼보 EX30",
+       7
+      ],
+      [
+       "폴스타 4",
+       8
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "테슬라 모델 Y 프리미엄 RWD",
+       1
+      ],
+      [
+       "테슬라 Model 3 RWD",
+       2
+      ],
+      [
+       "폭스바겐 ID.4",
+       3
+      ],
+      [
+       "BMW iX1 eDrive20",
+       4
+      ],
+      [
+       "폴스타 4 싱글모터",
+       5
+      ],
+      [
+       "BYD 아토 3 플러스",
+       6
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "테슬라 Model Y",
+       1
+      ],
+      [
+       "Tesla Model 3",
+       2
+      ],
+      [
+       "볼보 EX30",
+       3
+      ],
+      [
+       "BYD Dolphin",
+       4
+      ],
+      [
+       "BYD 씨라이언 7",
+       5
+      ],
+      [
+       "테슬라 모델 Y L",
+       6
+      ],
+      [
+       "BMW iX3",
+       7
+      ],
+      [
+       "폴스타 4",
+       8
+      ],
+      [
+       "BMW i4",
+       9
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "Tesla Model Y Juniper",
+       1
+      ],
+      [
+       "BMW i5",
+       2
+      ],
+      [
+       "BMW iX",
+       3
+      ],
+      [
+       "이안카",
+       4
+      ],
+      [
+       "F1렌트카",
+       5
+      ],
+      [
+       "포르쉐 마칸 EV",
+       6
+      ],
+      [
+       "Porsche Taycan",
+       7
+      ],
+      [
+       "BMW iX3",
+       8
+      ],
+      [
+       "Audi Q4 e-tron",
+       9
+      ],
+      [
+       "폴스타2",
+       10
+      ],
+      [
+       "돌핀",
+       11
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "테슬라 모델X 플레이드",
+       1
+      ],
+      [
+       "볼보 EX30",
+       2
+      ],
+      [
+       "테슬라 Model Y",
+       3
+      ],
+      [
+       "아우디 Q4 45 e-트론",
+       4
+      ],
+      [
+       "메르세데스-벤츠 EQA 250",
+       5
+      ],
+      [
+       "Tesla Model 3",
+       6
+      ],
+      [
+       "BMW iX3",
+       7
+      ],
+      [
+       "폴스타 4",
+       8
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-20": {
+   "methodology_version": "7.2",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "테슬라 Model Y",
+       1
+      ],
+      [
+       "Tesla Model 3",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       4
+      ],
+      [
+       "BYD 씨라이언 7",
+       5
+      ],
+      [
+       "볼보 EX30",
+       6
+      ],
+      [
+       "BMW iX3",
+       7
+      ],
+      [
+       "폴스타 4",
+       8
+      ],
+      [
+       "BMW i5",
+       9
+      ],
+      [
+       "폭스바겐 ID.4",
+       10
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "Tesla Model 3",
+       1
+      ],
+      [
+       "테슬라 Model Y",
+       2
+      ],
+      [
+       "테슬라 모델 Y L",
+       3
+      ],
+      [
+       "BMW iX3",
+       4
+      ],
+      [
+       "폴스타 4",
+       5
+      ],
+      [
+       "볼보 EX30",
+       6
+      ],
+      [
+       "벤츠 EQE 세단",
+       7
+      ],
+      [
+       "메르세데스-벤츠 EQE SUV",
+       8
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "테슬라 모델 Y 프리미엄 RWD",
+       1
+      ],
+      [
+       "테슬라 Model 3 RWD",
+       2
+      ],
+      [
+       "폭스바겐 ID.4 Pro Lite",
+       3
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "테슬라 Model Y",
+       1
+      ],
+      [
+       "테슬라 모델 Y L",
+       2
+      ],
+      [
+       "Tesla Model Y RWD",
+       3
+      ],
+      [
+       "Tesla Model 3",
+       4
+      ],
+      [
+       "BYD Dolphin",
+       5
+      ],
+      [
+       "볼보 EX30",
+       6
+      ],
+      [
+       "BMW iX3",
+       7
+      ],
+      [
+       "폴스타 4",
+       8
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "테슬라 Model Y",
+       1
+      ],
+      [
+       "BMW iX3",
+       2
+      ],
+      [
+       "Porsche Taycan",
+       3
+      ],
+      [
+       "Tesla Model Y Juniper",
+       4
+      ],
+      [
+       "테슬라 모델 Y 주니퍼 2026년형 프리미엄 RWD",
+       5
+      ],
+      [
+       "포르쉐 타이칸 2026년형 베이스 2WD",
+       7
+      ],
+      [
+       "BMW i5 eDrive40",
+       8
+      ],
+      [
+       "BMW i5 eDrive40 M 스포츠",
+       9
+      ],
+      [
+       "Audi Q4 e-tron",
+       10
+      ],
+      [
+       "아우디 Q4 45 e-트론",
+       11
+      ],
+      [
+       "테슬라 모델 Y 주니퍼 렌트 화이트 26년식 5인승",
+       12
+      ],
+      [
+       "포르쉐 타이칸4S",
+       13
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "볼보 EX30",
+       1
+      ],
+      [
+       "테슬라 Model Y",
+       2
+      ],
+      [
+       "아우디 Q4 45 e-트론",
+       3
+      ],
+      [
+       "테슬라 모델X 플레이드",
+       4
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  }
+ }
+}

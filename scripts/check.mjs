@@ -21,8 +21,19 @@ try {
   // 대안 한 번 누르기
   await ev('alt.click()'); await wait(2200); t = await ev(T); console.log(t); await shot('03-alt');
   ok('대안은 들어감', t.led !== '입차불가');
-  await go(); ok('취지 숫자가 번들과 같음', await ev(`(()=>{const m=PARKING_BUNDLE.meta,w=why.textContent;return w.includes(m.total_ok_responses+'편')&&w.includes((m.kw_hits['기계식']/m.total_ok_responses*100).toFixed(1)+'%')&&w.includes(m.fail_rates_4w.legacy_medium+'%')&&evNote.textContent.includes('2,496번 중 1,814번')})()`), await ev('why.textContent'));
+  await go(); ok('취지 숫자가 번들과 같음', await ev(`(()=>{const m=PARKING_BUNDLE.meta,w=why.textContent;return w.includes(m.total_ok_responses+'편')&&w.includes((m.kw_hits['기계식']/m.total_ok_responses*100).toFixed(1)+'%')&&w.includes(m.fail_rates_4w.legacy_medium+'%')&&evNote.textContent.includes(m.fail_counts_4w.legacy_medium.split('/').reverse().map(n=>(+n).toLocaleString('ko-KR')).join('번 중 ')+'번')})()`), await ev('why.textContent'));
   ok('방법론 링크', await ev(`!!document.querySelector('a[href="https://www.genrank.com/ko-kr/methodology"]')`));
+  // 출처, 후보, 내 주차타워
+  ok('첫 화면 출처와 측정 주', await ev(`/^출처: GenRank\\.com .*\\d+년 \\d+월 \\d+일 주 측정$/.test(src.textContent)&&src.querySelector('a').href.endsWith('/q/vehicles-ev-best-general-4')&&src.getBoundingClientRect().bottom<844`), await ev('src.textContent'));
+  await ev('keep.click()'); await ev('alt.click()'); await wait(1800); await ev('keep.click()'); await wait(100);
+  ok('후보 두 대', await ev('mineList.children.length===2&&why.textContent.includes("내 후보 2대 중 1대")'), await ev('why.textContent')); await shot('21-mine', true);
+  await ev('standard.value="legacy_large_rv";standard.onchange()'); await wait(200);
+  await c.goto('about:blank'); await go(); ok('다시 열면 내 주차타워와 후보가 남음', await ev('standard.value==="legacy_large_rv"&&mineList.children.length===2&&why.textContent.includes("2대 중 2대")'), await ev('why.textContent')); await shot('22-return');
+  ok('후보가 있어도 844 안', await ev('document.querySelector(".app").getBoundingClientRect().bottom<=844'));
+  await c.goto('about:blank'); await go(H('vehicles-cars-best-general', '기아 레이', 'legacy_medium')); ok('받은 링크의 주차타워가 먼저', await ev('standard.value') === 'legacy_medium');
+  await ev('localStorage.setItem("mine",JSON.stringify({...JSON.parse(localStorage.mine),week:"2020-01-05"}))'); await c.goto('about:blank'); await go(); ok('새 주 알림', (await ev('why.textContent')).includes('추천이 새로 나왔어요'));
+  await ev('mineList.querySelector(".go").click()'); await wait(1500); ok('후보를 누르면 그 차로', (await ev('who.textContent')).includes('캐스퍼 일렉트릭'));
+  await ev('mineList.querySelector(".drop").click();mineList.querySelector(".drop").click()'); ok('빼면 처음 문구로', await ev('mineList.children.length===0&&why.textContent.includes("기계식")')); await ev('localStorage.removeItem("mine")'); await c.goto('about:blank');
   // 손가락으로 밀기
   await go(H('vehicles-cars-best-general', '기아 레이', 'legacy_medium'));
   await ev('cars.querySelector("[data-car=\'기아 레이\']").click()'); await wait(150);
@@ -56,11 +67,11 @@ try {
   if (!part || part === 'shots') {
   await media('light');
   const V = [['06-width', H('vehicles-cars-best-general-3', '제네시스 G80', 'legacy_medium')], ['07-weight', H('vehicles-ev-best-general-2', '기아 EV6', 'legacy_medium')], ['08-length', H('vehicles-cars-best-general-3', 'BMW 5시리즈', 'legacy_medium')], ['09-tight', H('vehicles-cars-best-general-3', '메르세데스-벤츠 E클래스', 'legacy_medium')], ['10-multi', H('vehicles-suvs-best-general-4', '현대 팰리세이드', 'legacy_medium')], ['11-rv', H('vehicles-suvs-best-general-4', '기아 카니발', 'legacy_large_rv')], ['12-custom', H('vehicles-cars-best-general', '기아 모닝', 'custom', '&dim=5000x1700x1500x1500')]];
-  for (const [n, h] of V) { await go(h); ok('폭 ' + n, (await ev(W)).startsWith('390,390,390'), await ev(W)); console.log(n, await ev(T)); await shot(n); }
+  for (const [n, h] of V) { await go(h); ok('폭 ' + n, (await ev(W)).startsWith('390,390,390'), await ev(W)); ok('판정 글자와 책갈피가 안 겹침 ' + n, await ev('(()=>{const r=document.createRange();r.selectNodeContents(big);return r.getBoundingClientRect().right<=keep.getBoundingClientRect().left&&r.getClientRects().length===1})()')); console.log(n, await ev(T)); await shot(n); }
   await ev('standard.value="edit";standard.onchange()'); await wait(200); await ev('custom.querySelector("[name=width]").value="19";custom.querySelector("form").requestSubmit()'); await wait(150); ok('잘못된 폭 안내', (await ev('customError.textContent')).includes('너비')); await shot('13-dialog');
   await media('dark'); await go(); ok('규격 이름이 안 잘림', await ev(`(()=>{const c=document.createElement('canvas').getContext('2d'),s=getComputedStyle(standard);c.font='500 16px '+s.fontFamily;c.letterSpacing=s.letterSpacing;const room=standard.clientWidth-parseFloat(s.paddingRight);return [...standard.options].every(o=>c.measureText(o.text).width<=room)})()`)); ok('폭 dark', (await ev(W)).startsWith('390,390,390')); await shot('14-dark', true);
   await media('light'); await size(375, 667); await go(); await shot('15-se'); ok('작은 화면에서 밀기 버튼이 보임', await ev('slide.getBoundingClientRect().bottom<=667'), await ev('[slide,document.querySelector(".app")].map(e=>e.getBoundingClientRect().bottom).join()'));
-  await size(1280, 860, false); await go(); await shot('16-desktop', true); ok('데스크톱 가로 넘침 없음', await ev('document.documentElement.scrollWidth<=innerWidth'));
+  await size(1280, 860, false); await go(); await shot('16-desktop', true); ok('데스크톱 판정과 책갈피', await ev('(()=>{const r=document.createRange();r.selectNodeContents(big);return r.getBoundingClientRect().right<=keep.getBoundingClientRect().left})()')); ok('데스크톱 가로 넘침 없음', await ev('document.documentElement.scrollWidth<=innerWidth'));
   }
   if (!part || part === 'states' || part === 'pages') {
     const dir = path.join(root, 'docs'), types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain' };
@@ -108,6 +119,10 @@ try {
           for (const [, l] of h.matchAll(/(?:href|src)="([^"#]*?)(?:#[^"]*)?"/g)) if (l && !/^(https?:|data:)/.test(l)) { let t = path.join(path.dirname(f), l); if (l.endsWith('/')) t = path.join(t, 'index.html'); if (!fs.existsSync(t)) bad.push(p + ' 끊긴 링크 ' + l); }
           if (/undefined|NaN|\[object/.test(h.replace(/<script.*?<\/script>/gs, ''))) bad.push(p + ' 빈 값');
         }
+        const first = list.find(x => !x.p).h.replace(/<script.*?<\/script>/gs, ''), wk = b.meta.latest_week.split('-').map(Number), week = `${wk[0]}년 ${wk[1]}월 ${wk[2]}일 주`;
+        ok('첫 HTML 에 출처, 측정 주, 판정', first.includes('출처: <a href="https://www.genrank.com/ko-kr/q/') && first.includes(week + ' 측정') && first.includes(b.meta.fail_rates_4w.legacy_medium + '%') && (first.match(/<td/g) || []).length > 20);
+        ok('질문 20개 원문 링크', b.questions.every(q => first.includes(`href="https://www.genrank.com/ko-kr/q/${q.slug}"`)));
+        ok('모든 페이지에 출처와 측정 주', list.every(x => /출처: (<a [^>]*>)?GenRank\.com/.test(x.h) && x.h.includes(week)));
         ok('메타, JSON-LD, 공유 그림, 내부 링크', !bad.length, bad.slice(0, 5).join(' / '));
         const locs = [...fs.readFileSync(path.join(dir, 'sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(x => x[1]);
         ok('sitemap 이 페이지와 같음', locs.length === 77 && list.every(x => locs.includes(site + x.p)));
@@ -123,7 +138,7 @@ try {
         await c.goto(base + 'q/vehicles-ev-best-general-4/'); await shot('19-question', true);
         await media('dark'); await c.goto(base + 'car/kia-ev6/'); await shot('20-car-dark', true); await media('light');
         await ev('document.querySelector(".cta").click()'); await wait(2400); t = await ev(T); ok('정적 페이지에서 앱으로 이어짐', t.who.includes('EV6') && t.led === '입차불가', t.call);
-        await c.goto(base); await wait(2100); ok('배포본 첫 화면', (await ev(T)).led === '입차불가' && await ev('document.querySelectorAll(".links a").length') === 76);
+        await c.goto(base); await wait(2100); ok('배포본 첫 화면', (await ev(T)).led === '입차불가' && await ev('document.querySelectorAll(".links a").length') === 96);
       }
     } finally { srv.close(); srv.closeAllConnections(); }
   }

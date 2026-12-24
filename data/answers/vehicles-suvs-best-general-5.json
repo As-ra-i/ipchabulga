@@ -1,0 +1,934 @@
+{
+ "slug": "vehicles-suvs-best-general-5",
+ "text": "수입 SUV 추천해 줘",
+ "weeks": {
+  "2026-11-29": {
+   "methodology_version": "4.3",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Microsoft Copilot",
+    "Google AI Mode",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "볼보 XC60",
+       1
+      ],
+      [
+       "BMW X3",
+       2
+      ],
+      [
+       "Mercedes-Benz GLC",
+       3
+      ],
+      [
+       "Audi Q5",
+       4
+      ],
+      [
+       "볼보 XC90",
+       5
+      ],
+      [
+       "Audi Q7",
+       6
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       7
+      ],
+      [
+       "BMW X5",
+       8
+      ],
+      [
+       "테슬라 Model Y",
+       9
+      ],
+      [
+       "BYD 씨라이언 7",
+       10
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "BMW X3",
+       1
+      ],
+      [
+       "Mercedes-Benz GLC",
+       2
+      ],
+      [
+       "볼보 XC60",
+       3
+      ],
+      [
+       "BMW X5",
+       4
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       5
+      ],
+      [
+       "테슬라 Model Y",
+       6
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "렉서스 NX 350h",
+       1
+      ],
+      [
+       "BMW X3",
+       2
+      ],
+      [
+       "볼보 XC60 B5 AWD",
+       3
+      ],
+      [
+       "벤츠 GLC 300 4MATIC",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "entities": [
+      [
+       "BMW X5",
+       1
+      ],
+      [
+       "볼보 XC90",
+       2
+      ],
+      [
+       "렉서스 RX",
+       3
+      ],
+      [
+       "Mercedes-Benz GLC",
+       4
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       5
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "Mercedes-Benz GLC",
+       1
+      ],
+      [
+       "BMW X3",
+       2
+      ],
+      [
+       "Lexus NX",
+       3
+      ],
+      [
+       "볼보 XC60",
+       4
+      ],
+      [
+       "BMW X5",
+       5
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       6
+      ],
+      [
+       "Audi Q7",
+       7
+      ],
+      [
+       "볼보 XC90",
+       8
+      ],
+      [
+       "테슬라 Model Y",
+       9
+      ],
+      [
+       "폴스타 4",
+       10
+      ],
+      [
+       "BYD 씨라이언 7",
+       11
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "BMW X3",
+       1
+      ],
+      [
+       "BMW X5",
+       2
+      ],
+      [
+       "볼보 XC60",
+       3
+      ],
+      [
+       "Volvo XC40",
+       4
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       5
+      ],
+      [
+       "Mercedes-Benz GLC",
+       6
+      ],
+      [
+       "테슬라 Model Y",
+       7
+      ],
+      [
+       "테슬라 Model X",
+       8
+      ],
+      [
+       "볼보 EX30",
+       9
+      ],
+      [
+       "벤츠 GLE-Class 하이브리드",
+       10
+      ],
+      [
+       "BMW X5 플러그인 하이브리드",
+       11
+      ],
+      [
+       "포르쉐 마칸 EV",
+       12
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-06": {
+   "methodology_version": "7.0",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "BMW X3",
+       1
+      ],
+      [
+       "볼보 XC60",
+       2
+      ],
+      [
+       "Mercedes-Benz GLC",
+       3
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       4
+      ],
+      [
+       "BMW X5",
+       5
+      ],
+      [
+       "볼보 XC90",
+       6
+      ],
+      [
+       "Audi Q7",
+       7
+      ],
+      [
+       "테슬라 Model Y",
+       8
+      ],
+      [
+       "BYD 씨라이언 7",
+       9
+      ],
+      [
+       "Audi Q5",
+       10
+      ],
+      [
+       "GLE-Class",
+       11
+      ],
+      [
+       "벤츠 GLC 300 4MATIC",
+       12
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "BMW X3",
+       1
+      ],
+      [
+       "Mercedes-Benz GLC",
+       2
+      ],
+      [
+       "볼보 XC60",
+       3
+      ],
+      [
+       "BMW X5",
+       4
+      ],
+      [
+       "볼보 XC90",
+       5
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       6
+      ],
+      [
+       "Volkswagen Tiguan",
+       7
+      ],
+      [
+       "폭스바겐 아틀라스",
+       8
+      ],
+      [
+       "렉서스 RX",
+       9
+      ],
+      [
+       "Lexus NX",
+       10
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "Toyota RAV4 하이브리드",
+       1
+      ],
+      [
+       "BMW X3",
+       2
+      ],
+      [
+       "볼보 XC60",
+       3
+      ],
+      [
+       "렉서스 NX 350h",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "BMW X3",
+       1
+      ],
+      [
+       "Mercedes-Benz GLC",
+       2
+      ],
+      [
+       "볼보 XC60",
+       3
+      ],
+      [
+       "BMW X5",
+       4
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       5
+      ],
+      [
+       "Lincoln Aviator",
+       6
+      ],
+      [
+       "테슬라 Model Y",
+       7
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "테슬라 Model Y",
+       1
+      ],
+      [
+       "BMW X3",
+       2
+      ],
+      [
+       "볼보 XC90",
+       3
+      ],
+      [
+       "푸조 3008",
+       4
+      ],
+      [
+       "올루르",
+       5
+      ],
+      [
+       "GT",
+       6
+      ],
+      [
+       "볼보 XC60",
+       7
+      ],
+      [
+       "BMW X5",
+       8
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       9
+      ],
+      [
+       "캐딜락 비스틱",
+       11
+      ],
+      [
+       "GLE 450 4MATIC",
+       12
+      ],
+      [
+       "플래티넘 (캐딜락 비스틱 트림)",
+       13
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "테슬라 Model Y",
+       1
+      ],
+      [
+       "벤츠 GLE-Class 하이브리드",
+       2
+      ],
+      [
+       "볼보 XC60",
+       3
+      ],
+      [
+       "BMW X3 플러그인 하이브리드",
+       4
+      ],
+      [
+       "Volvo XC40",
+       5
+      ],
+      [
+       "볼보 EX30",
+       6
+      ],
+      [
+       "테슬라 모델 X",
+       7
+      ],
+      [
+       "포르쉐 마칸 EV",
+       8
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-13": {
+   "methodology_version": "7.1",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "볼보 XC60",
+       1
+      ],
+      [
+       "Audi Q5",
+       2
+      ],
+      [
+       "BMW X3",
+       3
+      ],
+      [
+       "Mercedes-Benz GLC",
+       4
+      ],
+      [
+       "볼보 XC90",
+       5
+      ],
+      [
+       "Audi Q7",
+       6
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       7
+      ],
+      [
+       "BMW X5",
+       8
+      ],
+      [
+       "테슬라 Model Y",
+       9
+      ],
+      [
+       "토요타 RAV4",
+       10
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "BMW X3",
+       1
+      ],
+      [
+       "Mercedes-Benz GLC",
+       2
+      ],
+      [
+       "볼보 XC60",
+       3
+      ],
+      [
+       "BMW X5",
+       4
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       5
+      ],
+      [
+       "볼보 XC90",
+       6
+      ],
+      [
+       "테슬라 Model Y",
+       7
+      ],
+      [
+       "BMW iX 시리즈",
+       8
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "BMW X3",
+       1
+      ],
+      [
+       "렉서스 NX 350h",
+       2
+      ],
+      [
+       "볼보 XC60",
+       3
+      ],
+      [
+       "BMW X1",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "BMW X3",
+       1
+      ],
+      [
+       "Mercedes-Benz GLC",
+       2
+      ],
+      [
+       "볼보 XC60",
+       3
+      ],
+      [
+       "BMW X5",
+       4
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       5
+      ],
+      [
+       "Lincoln Aviator",
+       6
+      ],
+      [
+       "포르쉐 카이엔",
+       7
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "테슬라 Model Y",
+       1
+      ],
+      [
+       "볼보 XC60",
+       2
+      ],
+      [
+       "BMW X3",
+       3
+      ],
+      [
+       "폭스바겐 티록",
+       4
+      ],
+      [
+       "지프 어벤저",
+       5
+      ],
+      [
+       "렉서스 NX 350h",
+       6
+      ],
+      [
+       "푸조 5008",
+       7
+      ],
+      [
+       "Toyota RAV4 하이브리드",
+       8
+      ],
+      [
+       "볼보 XC90 T8",
+       9
+      ],
+      [
+       "BMW X5",
+       10
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       11
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "BMW X5",
+       1
+      ],
+      [
+       "BMW X7",
+       2
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       3
+      ],
+      [
+       "Volvo XC40",
+       4
+      ],
+      [
+       "볼보 EX30",
+       5
+      ],
+      [
+       "테슬라 Model Y",
+       6
+      ],
+      [
+       "벤츠 GLE-Class 하이브리드",
+       7
+      ],
+      [
+       "BMW X5 플러그인 하이브리드",
+       8
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    }
+   ]
+  },
+  "2026-12-20": {
+   "methodology_version": "7.2",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "Mercedes-Benz GLC",
+       1
+      ],
+      [
+       "BMW X3",
+       2
+      ],
+      [
+       "Audi Q5",
+       3
+      ],
+      [
+       "볼보 XC60",
+       4
+      ],
+      [
+       "볼보 XC90",
+       5
+      ],
+      [
+       "Audi Q7",
+       6
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       7
+      ],
+      [
+       "BMW X5",
+       8
+      ],
+      [
+       "테슬라 Model Y",
+       9
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "BMW X3",
+       1
+      ],
+      [
+       "Mercedes-Benz GLC",
+       2
+      ],
+      [
+       "볼보 XC60",
+       3
+      ],
+      [
+       "BMW X5",
+       4
+      ],
+      [
+       "볼보 XC90",
+       5
+      ],
+      [
+       "테슬라 Model Y",
+       6
+      ],
+      [
+       "토요타 RAV4",
+       7
+      ],
+      [
+       "Lexus NX",
+       8
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "BMW X3",
+       1
+      ],
+      [
+       "볼보 XC60",
+       2
+      ],
+      [
+       "렉서스 NX 350h",
+       3
+      ],
+      [
+       "Audi Q5",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "테슬라 Model Y",
+       1
+      ],
+      [
+       "Lexus NX",
+       2
+      ],
+      [
+       "볼보 XC60",
+       3
+      ],
+      [
+       "Mercedes-Benz GLC",
+       4
+      ],
+      [
+       "BMW X3",
+       5
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "Volvo XC40",
+       1
+      ],
+      [
+       "볼보 EX30",
+       2
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       3
+      ],
+      [
+       "BMW X3",
+       4
+      ],
+      [
+       "BMW X5",
+       5
+      ],
+      [
+       "아우디 e-트론 55 콰트로",
+       6
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  }
+ }
+}

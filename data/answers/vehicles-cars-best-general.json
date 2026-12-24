@@ -1,0 +1,661 @@
+{
+ "slug": "vehicles-cars-best-general",
+ "text": "경차 추천해 줘",
+ "weeks": {
+  "2026-11-29": {
+   "methodology_version": "4.3",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Microsoft Copilot",
+    "Google AI Mode",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "기아 모닝",
+       1
+      ],
+      [
+       "기아 레이",
+       2
+      ],
+      [
+       "캐스퍼",
+       3
+      ],
+      [
+       "기아 레이 EV",
+       4
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       5
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "기아 모닝",
+       1
+      ],
+      [
+       "기아 레이",
+       2
+      ],
+      [
+       "기아 레이 EV",
+       3
+      ],
+      [
+       "캐스퍼",
+       4
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "기아 모닝",
+       1
+      ],
+      [
+       "기아 레이",
+       2
+      ],
+      [
+       "캐스퍼",
+       3
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "entities": [
+      [
+       "기아 레이",
+       1
+      ],
+      [
+       "기아 모닝",
+       2
+      ],
+      [
+       "캐스퍼",
+       3
+      ],
+      [
+       "기아 레이 EV",
+       4
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       5
+      ]
+     ],
+     "hits": [
+      "주차장",
+      "mm",
+      "전폭"
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "entities": [
+      [
+       "기아 모닝",
+       1
+      ],
+      [
+       "기아 레이",
+       2
+      ],
+      [
+       "캐스퍼",
+       3
+      ],
+      [
+       "기아 레이 EV",
+       4
+      ]
+     ],
+     "hits": [
+      "주차장",
+      "mm",
+      "전고"
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "기아 레이",
+       1
+      ],
+      [
+       "캐스퍼",
+       2
+      ],
+      [
+       "기아 모닝",
+       3
+      ],
+      [
+       "쉐보레 스파크",
+       4
+      ]
+     ],
+     "hits": [
+      "전고"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "캐스퍼",
+       1
+      ],
+      [
+       "기아 레이",
+       2
+      ],
+      [
+       "기아 모닝",
+       3
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "기아 모닝",
+       1
+      ],
+      [
+       "기아 레이",
+       2
+      ],
+      [
+       "캐스퍼",
+       3
+      ],
+      [
+       "쉐보레 스파크",
+       4
+      ]
+     ],
+     "hits": [
+      "전고"
+     ]
+    }
+   ]
+  },
+  "2026-12-06": {
+   "methodology_version": "7.0",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "기아 모닝",
+       1
+      ],
+      [
+       "기아 레이",
+       2
+      ],
+      [
+       "캐스퍼",
+       3
+      ],
+      [
+       "기아 레이 EV",
+       4
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       5
+      ],
+      [
+       "대우 마티즈",
+       6
+      ]
+     ],
+     "hits": [
+      "전고"
+     ]
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "기아 모닝",
+       1
+      ],
+      [
+       "기아 레이",
+       2
+      ],
+      [
+       "캐스퍼",
+       3
+      ],
+      [
+       "기아 레이 EV",
+       4
+      ]
+     ],
+     "hits": [
+      "주차장",
+      "전고"
+     ]
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "기아 모닝",
+       1
+      ],
+      [
+       "기아 레이",
+       2
+      ],
+      [
+       "캐스퍼",
+       3
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "캐스퍼",
+       1
+      ],
+      [
+       "기아 모닝",
+       2
+      ],
+      [
+       "기아 레이",
+       3
+      ],
+      [
+       "기아 레이 EV",
+       4
+      ],
+      [
+       "쉐보레 스파크",
+       5
+      ],
+      [
+       "경차사랑카드",
+       6
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "기아 모닝",
+       1
+      ],
+      [
+       "기아 레이",
+       2
+      ],
+      [
+       "캐스퍼",
+       3
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "기아 모닝",
+       1
+      ],
+      [
+       "캐스퍼",
+       2
+      ],
+      [
+       "기아 레이",
+       3
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-13": {
+   "methodology_version": "7.1",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "기아 레이",
+       1
+      ],
+      [
+       "기아 모닝",
+       2
+      ],
+      [
+       "캐스퍼",
+       3
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       4
+      ],
+      [
+       "기아 레이 EV",
+       5
+      ]
+     ],
+     "hits": [
+      "mm",
+      "전고"
+     ]
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "기아 모닝",
+       1
+      ],
+      [
+       "기아 레이",
+       2
+      ],
+      [
+       "캐스퍼",
+       3
+      ],
+      [
+       "기아 레이 EV",
+       4
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "기아 레이",
+       1
+      ],
+      [
+       "기아 모닝",
+       2
+      ],
+      [
+       "캐스퍼",
+       3
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "기아 레이",
+       1
+      ],
+      [
+       "기아 모닝",
+       2
+      ],
+      [
+       "캐스퍼",
+       3
+      ],
+      [
+       "쉐보레 스파크",
+       4
+      ]
+     ],
+     "hits": [
+      "mm",
+      "전고"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "기아 레이",
+       1
+      ],
+      [
+       "캐스퍼",
+       2
+      ],
+      [
+       "기아 모닝",
+       3
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "기아 모닝",
+       1
+      ],
+      [
+       "캐스퍼",
+       2
+      ],
+      [
+       "기아 레이",
+       3
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-20": {
+   "methodology_version": "7.2",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "기아 모닝",
+       1
+      ],
+      [
+       "기아 레이",
+       2
+      ],
+      [
+       "캐스퍼",
+       3
+      ]
+     ],
+     "hits": [
+      "mm",
+      "중량",
+      "전고"
+     ]
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "기아 레이",
+       1
+      ],
+      [
+       "기아 레이 EV",
+       2
+      ],
+      [
+       "캐스퍼",
+       3
+      ],
+      [
+       "기아 모닝",
+       4
+      ]
+     ],
+     "hits": [
+      "주차장",
+      "기계식",
+      "전고"
+     ]
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "기아 모닝",
+       1
+      ],
+      [
+       "기아 레이",
+       2
+      ],
+      [
+       "캐스퍼",
+       3
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "기아 모닝",
+       1
+      ],
+      [
+       "기아 레이",
+       2
+      ],
+      [
+       "캐스퍼",
+       3
+      ],
+      [
+       "쉐보레 스파크",
+       4
+      ],
+      [
+       "기아 레이 EV",
+       5
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "기아 레이",
+       1
+      ],
+      [
+       "캐스퍼",
+       2
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "캐스퍼",
+       1
+      ],
+      [
+       "기아 레이",
+       2
+      ],
+      [
+       "기아 모닝",
+       3
+      ],
+      [
+       "쉐보레 스파크",
+       4
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    }
+   ]
+  }
+ }
+}

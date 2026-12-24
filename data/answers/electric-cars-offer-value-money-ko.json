@@ -1,0 +1,852 @@
+{
+ "slug": "electric-cars-offer-value-money-ko",
+ "text": "가성비 좋은 전기차는?",
+ "weeks": {
+  "2026-11-29": {
+   "methodology_version": "4.3",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Microsoft Copilot",
+    "Google AI Mode",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "기아 레이 EV",
+       1
+      ],
+      [
+       "BYD Dolphin",
+       2
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       3
+      ],
+      [
+       "기아 EV3",
+       4
+      ],
+      [
+       "현대 아이오닉 6",
+       5
+      ],
+      [
+       "Tesla Model Y RWD",
+       6
+      ],
+      [
+       "KGM 토레스 EVX",
+       7
+      ],
+      [
+       "기아 EV6",
+       8
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 레이 EV",
+       2
+      ],
+      [
+       "기아 EV3",
+       3
+      ],
+      [
+       "기아 EV5",
+       4
+      ],
+      [
+       "테슬라 Model 3 RWD",
+       5
+      ],
+      [
+       "Tesla Model Y RWD",
+       6
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "EV3 스탠다드",
+       1
+      ],
+      [
+       "기아 EV3 스탠다드 에어",
+       2
+      ],
+      [
+       "기아 레이 EV",
+       3
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "entities": [
+      [
+       "BYD Dolphin",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "기아 EV5",
+       3
+      ],
+      [
+       "볼보 EX30",
+       4
+      ],
+      [
+       "KGM 무쏘EV",
+       5
+      ],
+      [
+       "BYD 씨라이언 7",
+       6
+      ],
+      [
+       "Tesla Model Y RWD",
+       7
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 EV3",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ],
+      [
+       "기아 EV5",
+       4
+      ],
+      [
+       "Tesla Model Y RWD",
+       5
+      ]
+     ],
+     "hits": [
+      "주차장",
+      "mm",
+      "kg"
+     ]
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 레이 EV",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ],
+      [
+       "기아 EV5",
+       4
+      ],
+      [
+       "Tesla Model Y RWD",
+       5
+      ],
+      [
+       "KGM 무쏘EV",
+       6
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "BYD Dolphin",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "기아 EV3",
+       3
+      ],
+      [
+       "현대 아이오닉 5",
+       4
+      ],
+      [
+       "테슬라 Model Y",
+       5
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "BYD Dolphin",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "기아 EV3",
+       3
+      ],
+      [
+       "현대 코나 일렉트릭",
+       4
+      ],
+      [
+       "Tesla Model 3",
+       5
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-06": {
+   "methodology_version": "7.0",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "기아 레이 EV",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "기아 EV3",
+       3
+      ],
+      [
+       "기아 EV4",
+       4
+      ],
+      [
+       "BYD Dolphin",
+       5
+      ],
+      [
+       "현대 아이오닉 6",
+       6
+      ],
+      [
+       "KGM 토레스 EVX",
+       7
+      ],
+      [
+       "Tesla Model Y RWD",
+       8
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "기아 레이 EV",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "기아 EV3",
+       3
+      ],
+      [
+       "KGM 토레스 EVX",
+       4
+      ],
+      [
+       "Tesla Model Y RWD",
+       5
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "기아 EV3",
+       1
+      ],
+      [
+       "BYD Dolphin",
+       2
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       3
+      ],
+      [
+       "기아 레이 EV",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "BYD Dolphin",
+       2
+      ],
+      [
+       "기아 EV5",
+       3
+      ],
+      [
+       "Tesla Model Y RWD",
+       4
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "BYD Dolphin",
+       2
+      ],
+      [
+       "기아 레이 EV",
+       3
+      ],
+      [
+       "기아 EV3",
+       4
+      ],
+      [
+       "KGM 무쏘EV",
+       5
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "BYD Dolphin",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "기아 EV3",
+       3
+      ],
+      [
+       "기아 EV5",
+       4
+      ],
+      [
+       "볼보 EX30",
+       5
+      ],
+      [
+       "기아 EV4",
+       6
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-13": {
+   "methodology_version": "7.1",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "기아 레이 EV",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "기아 EV3",
+       3
+      ],
+      [
+       "현대 아이오닉 6",
+       4
+      ],
+      [
+       "KGM 토레스 EVX",
+       5
+      ],
+      [
+       "KGM 무쏘EV",
+       6
+      ],
+      [
+       "기아 EV6",
+       7
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 레이 EV",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ],
+      [
+       "기아 EV3",
+       4
+      ],
+      [
+       "기아 EV5",
+       5
+      ],
+      [
+       "현대 코나 일렉트릭",
+       6
+      ],
+      [
+       "Tesla Model Y RWD",
+       7
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "기아 EV3",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "기아 레이 EV",
+       3
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "기아 레이 EV",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ],
+      [
+       "기아 EV3",
+       4
+      ],
+      [
+       "기아 EV5",
+       5
+      ],
+      [
+       "Tesla Model Y RWD",
+       6
+      ],
+      [
+       "KGM 무쏘EV",
+       7
+      ],
+      [
+       "BYD 아토 3",
+       8
+      ],
+      [
+       "기아 니로 EV",
+       9
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "BYD Dolphin",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "기아 EV3",
+       3
+      ],
+      [
+       "테슬라 Model Y",
+       4
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "BYD Dolphin",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "기아 EV3",
+       3
+      ],
+      [
+       "기아 EV5",
+       4
+      ],
+      [
+       "Tesla Model Y RWD",
+       5
+      ],
+      [
+       "폴스타2",
+       6
+      ],
+      [
+       "폭스바겐 ID.4 Pro",
+       7
+      ],
+      [
+       "볼보 EX30",
+       8
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  },
+  "2026-12-20": {
+   "methodology_version": "7.2",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "기아 레이 EV",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "기아 EV3",
+       3
+      ],
+      [
+       "BYD Dolphin",
+       4
+      ],
+      [
+       "KGM 토레스 EVX",
+       5
+      ],
+      [
+       "현대 아이오닉 6",
+       6
+      ],
+      [
+       "Tesla Model Y RWD",
+       7
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "현대 캐스퍼 일렉트릭",
+       1
+      ],
+      [
+       "기아 레이 EV",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ],
+      [
+       "기아 EV3",
+       4
+      ],
+      [
+       "기아 EV4",
+       5
+      ],
+      [
+       "KGM 토레스 EVX",
+       6
+      ],
+      [
+       "테슬라 Model 3 RWD",
+       7
+      ],
+      [
+       "Tesla Model Y RWD",
+       8
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "기아 EV3",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "BYD Dolphin",
+       3
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "기아 레이 EV",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "기아 EV3",
+       3
+      ],
+      [
+       "기아 EV5",
+       4
+      ],
+      [
+       "KGM 토레스 EVX",
+       5
+      ],
+      [
+       "Tesla Model Y RWD",
+       6
+      ]
+     ],
+     "hits": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "BYD Dolphin",
+       1
+      ],
+      [
+       "기아 레이 EV",
+       2
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       3
+      ],
+      [
+       "기아 EV3",
+       4
+      ],
+      [
+       "Tesla Model Y RWD",
+       5
+      ]
+     ],
+     "hits": [
+      "주차장"
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "BYD Dolphin",
+       1
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       2
+      ],
+      [
+       "기아 EV3",
+       3
+      ],
+      [
+       "테슬라 Model Y",
+       4
+      ],
+      [
+       "아이오닉 (전기차)",
+       5
+      ],
+      [
+       "코나 (전기차)",
+       6
+      ],
+      [
+       "기아 니로 EV",
+       7
+      ]
+     ],
+     "hits": []
+    }
+   ]
+  }
+ }
+}
