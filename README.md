@@ -36,10 +36,10 @@ GenRank의 자동차 추천 질문 20개를 4주 동안 모은 AI 답변 518편�
 
 ## GenRank.com API를 어떻게 썼나요
 
-화면의 추천 차, 추천 횟수, 비율은 모두 API 응답에서 계산해요. 호출하는 코드는 [`scripts/collect.py`](scripts/collect.py)에 있어요.
+화면의 추천 차, 추천 횟수, 비율은 모두 API 응답에서 계산해요. 호출하는 코드는 [`src/genrank-api.mjs`](src/genrank-api.mjs)이고, [`src/collect.mjs`](src/collect.mjs)가 그 응답을 `data/answers/`에 저장해요.
 
-- `GET https://www.genrank.com/api/v2/runs?language=ko&weeks=8`: 측정이 끝난 최근 4주를 찾아요.
-- `GET https://www.genrank.com/api/v2/questions/{slug}/results?language=ko&week=YYYY-MM-DD`: 질문 20개의 주간 응답을 받아요.
+- `fetchRuns()`: `GET https://www.genrank.com/api/v2/runs?language=ko&weeks=8`. 측정이 끝난 최근 4주를 찾아요.
+- `fetchQuestionResults()`: `GET https://www.genrank.com/api/v2/questions/{slug}/results?language=ko&week=YYYY-MM-DD`. 질문 20개의 주간 응답을 받아요.
 
 | 응답에서 쓰는 값 | 화면에서 하는 일 |
 | --- | --- |
@@ -66,7 +66,7 @@ GENRANK_API_KEY=... bash scripts/refresh.sh
 `web/index.html`을 열면 바로 움직여요. 설치할 패키지는 없어요. 검사와 공유 그림에는 Python 3, Node.js 22, Chrome이 필요해요.
 
 ```sh
-python3 scripts/collect.py        # GenRank.com API에서 없는 주만 받기 (키 필요)
+node src/collect.mjs        # GenRank.com API에서 없는 주만 받기 (키 필요)
 python3 scripts/build_bundle.py   # 저장한 응답으로 숫자와 앱 자료 만들기
 node scripts/build_pages.mjs      # docs/ 정적 사이트 77쪽과 공유 그림
 bash scripts/check.sh             # 집계, 사이트, 화면 검사 전부
@@ -86,7 +86,8 @@ python3 scripts/single.py out.html  # HTML 한 파일로 합치기
 
 | 폴더 | 내용 |
 | --- | --- |
+| `src/` | GenRank.com API 호출과 수집 |
 | `web/` | 웹앱. `core.js`의 판정 코드를 앱, 정적 페이지, 검사가 함께 써요 |
 | `data/` | API 응답(`answers/`), 제원, 집계 |
 | `docs/` | GitHub Pages에 올릴 정적 사이트 |
-| `scripts/` | API 수집, 집계, 빌드, 검사 |
+| `scripts/` | 집계, 빌드, 검사 |
