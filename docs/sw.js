@@ -1,5 +1,5 @@
 /* 한 번 열면 신호가 약한 주차장 앞에서도 열리게 받은 파일을 이 브라우저에 남긴다. 판 번호는 scripts/build_pages.mjs 가 채운다 */
-const V = 'cba376e187', C = 'ipchabulga-' + V, CORE = ['./', ...['styles.css', 'core.js', 'app.js', 'data/bundle.js'].map(f => `${f}?v=${V}`)];
+const V = 'b1569c3699', C = 'ipchabulga-' + V, CORE = ['./', ...['styles.css', 'core.js', 'app.js', 'data/bundle.js'].map(f => `${f}?v=${V}`)];
 addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('ipchabulga-') && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 addEventListener('fetch', e => {
