@@ -15,13 +15,18 @@ async function latestWeeks() {
   return [...new Set(runs.filter(r => r.scope === 'national' && r.language === 'ko' && r.status === 'completed').map(r => r.week_start))].sort().slice(-WEEKS);
 }
 
-// 판정에 쓰는 것만 남긴다. 답변 원문은 저장하지 않고 GenRank.com 으로 연결한다.
+// '주차'가 들어간 문장(표는 한 줄)만 골라 꾸밈 기호와 주소를 뺀다
+const parking = t => t.split(/\n+|(?<=[.!?])\s+/).filter(s => s.includes('주차'))
+  .map(s => s.replace(/\[([^\]]*)\]\(\S*?\)+/g, '$1').replace(/\[\d+\]/g, '').replace(/\*\*|`/g, '').replace(/^[\s#>*•-]+/, '').replace(/\s+/g, ' ').trim());
+
+// 판정에 쓰는 것만 남긴다. 답변은 '주차'가 들어간 문장만 남기고, 전문은 GenRank.com 으로 연결한다.
 function reduce(body, slug, week) {
   if (body.question.slug !== slug || body.week_start !== week) throw new Error(`${slug} ${week}: 다른 응답이 왔어요.`);
   const responses = body.responses.filter(r => r.status === 'ok').map(r => ({
     model_id: r.model_id,
-    entities: r.entities.filter(e => e.role === 'answer').sort((a, b) => a.rank - b.rank || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)).map(e => [e.name, e.rank]),
+    entities: r.entities.filter(e => e.role === 'answer').sort((a, b) => a.rank - b.rank || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0)).map(e => [e.name, e.rank, e.id]),
     hits: WORDS.filter(w => r.response_text.includes(w)),
+    parking: parking(r.response_text),
   }));
   if (!responses.length) throw new Error(`${slug} ${week}: 답변이 비어 있어요. 기존 자료를 그대로 둬요.`);
   return { methodology_version: body.methodology_version, models: body.models.map(m => m.name), responses };

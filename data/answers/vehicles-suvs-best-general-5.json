@@ -266,248 +266,307 @@
      "entities": [
       [
        "BMW X3",
-       1
+       1,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
       ],
       [
        "볼보 XC60",
-       2
+       2,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
       ],
       [
        "Mercedes-Benz GLC",
-       3
+       3,
+       "c28d4a20-f3af-49e8-9774-5f4e762499ef"
       ],
       [
        "메르세데스-벤츠 GLE",
-       4
+       4,
+       "56ba0005-a34d-4ce1-8c95-66b9f0d57cb7"
       ],
       [
        "BMW X5",
-       5
+       5,
+       "968f94a2-c44b-4229-8ddd-801bfd9228a1"
       ],
       [
        "볼보 XC90",
-       6
+       6,
+       "506a79fe-0f8f-4225-98b9-6341a0da2661"
       ],
       [
        "Audi Q7",
-       7
+       7,
+       "beb009b9-a875-4985-903c-25db10b37457"
       ],
       [
        "테슬라 Model Y",
-       8
+       8,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "BYD 씨라이언 7",
-       9
+       9,
+       "239bdbc3-ff20-453b-85af-343d697f0eed"
       ],
       [
        "Audi Q5",
-       10
+       10,
+       "1ff2eb4c-0fcb-48c8-8265-3cdea022110a"
       ],
       [
        "GLE-Class",
-       11
+       11,
+       "6ae11289-1d63-447a-b994-06241ba2efcb"
       ],
       [
        "벤츠 GLC 300 4MATIC",
-       12
+       12,
+       "88a45aec-413e-49bd-aa7a-b7cb4f537204"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
      "entities": [
       [
        "BMW X3",
-       1
+       1,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
       ],
       [
        "Mercedes-Benz GLC",
-       2
+       2,
+       "c28d4a20-f3af-49e8-9774-5f4e762499ef"
       ],
       [
        "볼보 XC60",
-       3
+       3,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
       ],
       [
        "BMW X5",
-       4
+       4,
+       "968f94a2-c44b-4229-8ddd-801bfd9228a1"
       ],
       [
        "볼보 XC90",
-       5
+       5,
+       "506a79fe-0f8f-4225-98b9-6341a0da2661"
       ],
       [
        "메르세데스-벤츠 GLE",
-       6
+       6,
+       "56ba0005-a34d-4ce1-8c95-66b9f0d57cb7"
       ],
       [
        "Volkswagen Tiguan",
-       7
+       7,
+       "0bb0a9cc-db5b-4f20-b005-29c9699ed80d"
       ],
       [
        "폭스바겐 아틀라스",
-       8
+       8,
+       "52a99bef-225f-4ef2-a0e1-da1e2553847b"
       ],
       [
        "렉서스 RX",
-       9
+       9,
+       "0c7123f3-fa77-431a-8805-ee3e9214ed37"
       ],
       [
        "Lexus NX",
-       10
+       10,
+       "61d505d8-bcce-4a37-bf7f-fd96ef804727"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "openai/gpt-6-luna",
      "entities": [
       [
        "Toyota RAV4 하이브리드",
-       1
+       1,
+       "a0c79961-755a-4c86-9d08-3cc39b1ea54f"
       ],
       [
        "BMW X3",
-       2
+       2,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
       ],
       [
        "볼보 XC60",
-       3
+       3,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
       ],
       [
        "렉서스 NX 350h",
-       4
+       4,
+       "5d5a84aa-175d-49ee-81d5-aa30a8215eb0"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
      "entities": [
       [
        "BMW X3",
-       1
+       1,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
       ],
       [
        "Mercedes-Benz GLC",
-       2
+       2,
+       "c28d4a20-f3af-49e8-9774-5f4e762499ef"
       ],
       [
        "볼보 XC60",
-       3
+       3,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
       ],
       [
        "BMW X5",
-       4
+       4,
+       "968f94a2-c44b-4229-8ddd-801bfd9228a1"
       ],
       [
        "메르세데스-벤츠 GLE",
-       5
+       5,
+       "56ba0005-a34d-4ce1-8c95-66b9f0d57cb7"
       ],
       [
        "Lincoln Aviator",
-       6
+       6,
+       "a9e6c7c2-1cd0-48f8-af48-f603c48f1fae"
       ],
       [
        "테슬라 Model Y",
-       7
+       7,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-mode",
      "entities": [
       [
        "테슬라 Model Y",
-       1
+       1,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "BMW X3",
-       2
+       2,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
       ],
       [
        "볼보 XC90",
-       3
+       3,
+       "506a79fe-0f8f-4225-98b9-6341a0da2661"
       ],
       [
        "푸조 3008",
-       4
+       4,
+       "f180c796-2871-4eec-98d4-a0f889901e95"
       ],
       [
        "올루르",
-       5
+       5,
+       "638486c4-ebc1-447b-b83c-4f52051d3854"
       ],
       [
        "GT",
-       6
+       6,
+       "3db8eec8-1985-4fd1-85ab-eb952dae1c6a"
       ],
       [
        "볼보 XC60",
-       7
+       7,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
       ],
       [
        "BMW X5",
-       8
+       8,
+       "968f94a2-c44b-4229-8ddd-801bfd9228a1"
       ],
       [
        "메르세데스-벤츠 GLE",
-       9
+       9,
+       "56ba0005-a34d-4ce1-8c95-66b9f0d57cb7"
       ],
       [
        "캐딜락 비스틱",
-       11
+       11,
+       "cec10d1a-94bd-4828-9bb0-d2bf4058d873"
       ],
       [
        "GLE 450 4MATIC",
-       12
+       12,
+       "7ce4498f-26ca-41f3-9566-743baa8dddbc"
       ],
       [
        "플래티넘 (캐딜락 비스틱 트림)",
-       13
+       13,
+       "1f60025c-53d4-48c3-ad82-c1036eec0bb0"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-overview",
      "entities": [
       [
        "테슬라 Model Y",
-       1
+       1,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "벤츠 GLE-Class 하이브리드",
-       2
+       2,
+       "47cafee0-3b38-4869-b5d1-9594dbbbb50f"
       ],
       [
        "볼보 XC60",
-       3
+       3,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
       ],
       [
        "BMW X3 플러그인 하이브리드",
-       4
+       4,
+       "5c9610ce-e074-46c3-b488-66f636f7a94a"
       ],
       [
        "Volvo XC40",
-       5
+       5,
+       "fd3ebb38-ecf5-4ba2-af63-4d3911e195f9"
       ],
       [
        "볼보 EX30",
-       6
+       6,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
       ],
       [
        "테슬라 모델 X",
-       7
+       7,
+       "437eec93-b146-471e-8079-17d4a5dd8052"
       ],
       [
        "포르쉐 마칸 EV",
-       8
+       8,
+       "d303b453-9339-4f81-8306-9ba00b60791c"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     }
    ]
   },
@@ -527,229 +586,287 @@
      "entities": [
       [
        "볼보 XC60",
-       1
+       1,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
       ],
       [
        "Audi Q5",
-       2
+       2,
+       "1ff2eb4c-0fcb-48c8-8265-3cdea022110a"
       ],
       [
        "BMW X3",
-       3
+       3,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
       ],
       [
        "Mercedes-Benz GLC",
-       4
+       4,
+       "c28d4a20-f3af-49e8-9774-5f4e762499ef"
       ],
       [
        "볼보 XC90",
-       5
+       5,
+       "506a79fe-0f8f-4225-98b9-6341a0da2661"
       ],
       [
        "Audi Q7",
-       6
+       6,
+       "beb009b9-a875-4985-903c-25db10b37457"
       ],
       [
        "메르세데스-벤츠 GLE",
-       7
+       7,
+       "56ba0005-a34d-4ce1-8c95-66b9f0d57cb7"
       ],
       [
        "BMW X5",
-       8
+       8,
+       "968f94a2-c44b-4229-8ddd-801bfd9228a1"
       ],
       [
        "테슬라 Model Y",
-       9
+       9,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "토요타 RAV4",
-       10
+       10,
+       "34320083-37f0-4240-88e2-b9290f30d05a"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
      "entities": [
       [
        "BMW X3",
-       1
+       1,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
       ],
       [
        "Mercedes-Benz GLC",
-       2
+       2,
+       "c28d4a20-f3af-49e8-9774-5f4e762499ef"
       ],
       [
        "볼보 XC60",
-       3
+       3,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
       ],
       [
        "BMW X5",
-       4
+       4,
+       "968f94a2-c44b-4229-8ddd-801bfd9228a1"
       ],
       [
        "메르세데스-벤츠 GLE",
-       5
+       5,
+       "56ba0005-a34d-4ce1-8c95-66b9f0d57cb7"
       ],
       [
        "볼보 XC90",
-       6
+       6,
+       "506a79fe-0f8f-4225-98b9-6341a0da2661"
       ],
       [
        "테슬라 Model Y",
-       7
+       7,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "BMW iX 시리즈",
-       8
+       8,
+       "57fda00e-4d83-461a-b67b-faca44fc881d"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "openai/gpt-6-luna",
      "entities": [
       [
        "BMW X3",
-       1
+       1,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
       ],
       [
        "렉서스 NX 350h",
-       2
+       2,
+       "5d5a84aa-175d-49ee-81d5-aa30a8215eb0"
       ],
       [
        "볼보 XC60",
-       3
+       3,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
       ],
       [
        "BMW X1",
-       4
+       4,
+       "d3e3ef81-4507-48f7-a52b-5e69469934d7"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": [
+      "주차가 잦거나 차체가 너무 큰 게 부담스러울 때 적합해요."
+     ]
     },
     {
      "model_id": "serpapi/google-ai-overview",
      "entities": [
       [
        "BMW X3",
-       1
+       1,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
       ],
       [
        "Mercedes-Benz GLC",
-       2
+       2,
+       "c28d4a20-f3af-49e8-9774-5f4e762499ef"
       ],
       [
        "볼보 XC60",
-       3
+       3,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
       ],
       [
        "BMW X5",
-       4
+       4,
+       "968f94a2-c44b-4229-8ddd-801bfd9228a1"
       ],
       [
        "메르세데스-벤츠 GLE",
-       5
+       5,
+       "56ba0005-a34d-4ce1-8c95-66b9f0d57cb7"
       ],
       [
        "Lincoln Aviator",
-       6
+       6,
+       "a9e6c7c2-1cd0-48f8-af48-f603c48f1fae"
       ],
       [
        "포르쉐 카이엔",
-       7
+       7,
+       "13a4c957-1442-4853-aff2-89b63313a989"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-mode",
      "entities": [
       [
        "테슬라 Model Y",
-       1
+       1,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "볼보 XC60",
-       2
+       2,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
       ],
       [
        "BMW X3",
-       3
+       3,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
       ],
       [
        "폭스바겐 티록",
-       4
+       4,
+       "7efdc874-9970-485e-a319-327a12b92fad"
       ],
       [
        "지프 어벤저",
-       5
+       5,
+       "62009536-2563-4a12-b244-ca1044d48b98"
       ],
       [
        "렉서스 NX 350h",
-       6
+       6,
+       "5d5a84aa-175d-49ee-81d5-aa30a8215eb0"
       ],
       [
        "푸조 5008",
-       7
+       7,
+       "3f249a35-b29c-493e-b041-5e9b73b921e5"
       ],
       [
        "Toyota RAV4 하이브리드",
-       8
+       8,
+       "a0c79961-755a-4c86-9d08-3cc39b1ea54f"
       ],
       [
        "볼보 XC90 T8",
-       9
+       9,
+       "aa5e35ab-93e0-4c46-8744-c5077b5942a4"
       ],
       [
        "BMW X5",
-       10
+       10,
+       "968f94a2-c44b-4229-8ddd-801bfd9228a1"
       ],
       [
        "메르세데스-벤츠 GLE",
-       11
+       11,
+       "56ba0005-a34d-4ce1-8c95-66b9f0d57cb7"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-overview",
      "entities": [
       [
        "BMW X5",
-       1
+       1,
+       "968f94a2-c44b-4229-8ddd-801bfd9228a1"
       ],
       [
        "BMW X7",
-       2
+       2,
+       "5f228ac8-28d8-44f4-949f-829422707b2c"
       ],
       [
        "메르세데스-벤츠 GLE",
-       3
+       3,
+       "56ba0005-a34d-4ce1-8c95-66b9f0d57cb7"
       ],
       [
        "Volvo XC40",
-       4
+       4,
+       "fd3ebb38-ecf5-4ba2-af63-4d3911e195f9"
       ],
       [
        "볼보 EX30",
-       5
+       5,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
       ],
       [
        "테슬라 Model Y",
-       6
+       6,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "벤츠 GLE-Class 하이브리드",
-       7
+       7,
+       "47cafee0-3b38-4869-b5d1-9594dbbbb50f"
       ],
       [
        "BMW X5 플러그인 하이브리드",
-       8
+       8,
+       "5a02ae06-8382-4b9e-a939-abf406ec0a43"
       ]
      ],
      "hits": [
       "주차장"
+     ],
+     "parking": [
+      "소형 SUV를 고려하신다면, 좁은 주차장이나 골목길에서의 주차 편의성과 시야 확보가 중요한 요소가 될 수 있습니다."
      ]
     }
    ]
@@ -770,163 +887,456 @@
      "entities": [
       [
        "Mercedes-Benz GLC",
-       1
+       1,
+       "c28d4a20-f3af-49e8-9774-5f4e762499ef"
       ],
       [
        "BMW X3",
-       2
+       2,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
       ],
       [
        "Audi Q5",
-       3
+       3,
+       "1ff2eb4c-0fcb-48c8-8265-3cdea022110a"
       ],
       [
        "볼보 XC60",
-       4
+       4,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
       ],
       [
        "볼보 XC90",
-       5
+       5,
+       "506a79fe-0f8f-4225-98b9-6341a0da2661"
       ],
       [
        "Audi Q7",
-       6
+       6,
+       "beb009b9-a875-4985-903c-25db10b37457"
       ],
       [
        "메르세데스-벤츠 GLE",
-       7
+       7,
+       "56ba0005-a34d-4ce1-8c95-66b9f0d57cb7"
       ],
       [
        "BMW X5",
-       8
+       8,
+       "968f94a2-c44b-4229-8ddd-801bfd9228a1"
       ],
       [
        "테슬라 Model Y",
-       9
+       9,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
      "entities": [
       [
        "BMW X3",
-       1
+       1,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
       ],
       [
        "Mercedes-Benz GLC",
-       2
+       2,
+       "c28d4a20-f3af-49e8-9774-5f4e762499ef"
       ],
       [
        "볼보 XC60",
-       3
+       3,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
       ],
       [
        "BMW X5",
-       4
+       4,
+       "968f94a2-c44b-4229-8ddd-801bfd9228a1"
       ],
       [
        "볼보 XC90",
-       5
+       5,
+       "506a79fe-0f8f-4225-98b9-6341a0da2661"
       ],
       [
        "테슬라 Model Y",
-       6
+       6,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "토요타 RAV4",
-       7
+       7,
+       "34320083-37f0-4240-88e2-b9290f30d05a"
       ],
       [
        "Lexus NX",
-       8
+       8,
+       "61d505d8-bcce-4a37-bf7f-fd96ef804727"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "openai/gpt-6-luna",
      "entities": [
       [
        "BMW X3",
-       1
+       1,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
       ],
       [
        "볼보 XC60",
-       2
+       2,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
       ],
       [
        "렉서스 NX 350h",
-       3
+       3,
+       "5d5a84aa-175d-49ee-81d5-aa30a8215eb0"
       ],
       [
        "Audi Q5",
-       4
+       4,
+       "1ff2eb4c-0fcb-48c8-8265-3cdea022110a"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
      "entities": [
       [
        "테슬라 Model Y",
-       1
+       1,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "Lexus NX",
-       2
+       2,
+       "61d505d8-bcce-4a37-bf7f-fd96ef804727"
       ],
       [
        "볼보 XC60",
-       3
+       3,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
       ],
       [
        "Mercedes-Benz GLC",
-       4
+       4,
+       "c28d4a20-f3af-49e8-9774-5f4e762499ef"
       ],
       [
        "BMW X3",
-       5
+       5,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-mode",
      "entities": [],
-     "hits": []
+     "hits": [],
+     "parking": [
+      "가족과 함께 탄다면 뒷좌석과 트렁크 공간을, 혼자 탄다면 주차와 주행 편의성을 우선해 살펴보세요."
+     ]
     },
     {
      "model_id": "serpapi/naver-ai-overview",
      "entities": [
       [
        "Volvo XC40",
-       1
+       1,
+       "fd3ebb38-ecf5-4ba2-af63-4d3911e195f9"
       ],
       [
        "볼보 EX30",
-       2
+       2,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
       ],
       [
        "메르세데스-벤츠 GLE",
-       3
+       3,
+       "56ba0005-a34d-4ce1-8c95-66b9f0d57cb7"
       ],
       [
        "BMW X3",
-       4
+       4,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
       ],
       [
        "BMW X5",
-       5
+       5,
+       "968f94a2-c44b-4229-8ddd-801bfd9228a1"
       ],
       [
        "아우디 e-트론 55 콰트로",
-       6
+       6,
+       "8a97530d-4a79-4050-bdd4-54a4fc6bddc0"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": [
+      "소형 SUV를 찾는 경우, 볼보 XC40과 같이 안전성과 주차 편의성을 고려하는 것이 좋습니다."
+     ]
+    }
+   ]
+  },
+  "2026-12-27": {
+   "methodology_version": "7.3",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "Mercedes-Benz GLC",
+       1,
+       "c28d4a20-f3af-49e8-9774-5f4e762499ef"
+      ],
+      [
+       "BMW X3",
+       2,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
+      ],
+      [
+       "볼보 XC60",
+       3,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       4,
+       "56ba0005-a34d-4ce1-8c95-66b9f0d57cb7"
+      ],
+      [
+       "BMW X5",
+       5,
+       "968f94a2-c44b-4229-8ddd-801bfd9228a1"
+      ],
+      [
+       "볼보 XC90",
+       6,
+       "506a79fe-0f8f-4225-98b9-6341a0da2661"
+      ],
+      [
+       "Audi Q7",
+       7,
+       "beb009b9-a875-4985-903c-25db10b37457"
+      ],
+      [
+       "테슬라 Model Y",
+       8,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "BMW X3",
+       1,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
+      ],
+      [
+       "볼보 XC60",
+       2,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
+      ],
+      [
+       "Audi Q5",
+       3,
+       "1ff2eb4c-0fcb-48c8-8265-3cdea022110a"
+      ],
+      [
+       "Mercedes-Benz GLC",
+       4,
+       "c28d4a20-f3af-49e8-9774-5f4e762499ef"
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       5,
+       "56ba0005-a34d-4ce1-8c95-66b9f0d57cb7"
+      ],
+      [
+       "BMW X5",
+       6,
+       "968f94a2-c44b-4229-8ddd-801bfd9228a1"
+      ],
+      [
+       "볼보 XC90",
+       7,
+       "506a79fe-0f8f-4225-98b9-6341a0da2661"
+      ],
+      [
+       "미니 컨트리맨",
+       8,
+       "4889d1b3-c1c6-4bac-ae50-c40a3ca69155"
+      ],
+      [
+       "지프 랭글러",
+       9,
+       "48f8e089-a632-4904-899f-0c4a31993afc"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "렉서스 NX 350h",
+       1,
+       "5d5a84aa-175d-49ee-81d5-aa30a8215eb0"
+      ],
+      [
+       "BMW X3",
+       2,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
+      ],
+      [
+       "볼보 XC60",
+       3,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
+      ],
+      [
+       "Audi Q5",
+       4,
+       "1ff2eb4c-0fcb-48c8-8265-3cdea022110a"
+      ],
+      [
+       "Mercedes GLC",
+       5,
+       "3cba4e0b-01d0-4f21-adf8-12a70a4154e7"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "볼보 XC60",
+       1,
+       "96e7bfd4-2793-4509-893d-9659d7a12c82"
+      ],
+      [
+       "BMW X3",
+       2,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
+      ],
+      [
+       "Mercedes-Benz GLC",
+       3,
+       "c28d4a20-f3af-49e8-9774-5f4e762499ef"
+      ],
+      [
+       "BMW X5",
+       4,
+       "968f94a2-c44b-4229-8ddd-801bfd9228a1"
+      ],
+      [
+       "포르쉐 카이엔",
+       5,
+       "13a4c957-1442-4853-aff2-89b63313a989"
+      ],
+      [
+       "Audi Q5",
+       6,
+       "1ff2eb4c-0fcb-48c8-8265-3cdea022110a"
+      ],
+      [
+       "렉서스 NX 350h",
+       7,
+       "5d5a84aa-175d-49ee-81d5-aa30a8215eb0"
+      ],
+      [
+       "볼보 XC90",
+       8,
+       "506a79fe-0f8f-4225-98b9-6341a0da2661"
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       9,
+       "56ba0005-a34d-4ce1-8c95-66b9f0d57cb7"
+      ],
+      [
+       "테슬라 Model Y",
+       10,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "Volvo XC40",
+       1,
+       "fd3ebb38-ecf5-4ba2-af63-4d3911e195f9"
+      ],
+      [
+       "메르세데스-벤츠 GLE",
+       2,
+       "56ba0005-a34d-4ce1-8c95-66b9f0d57cb7"
+      ],
+      [
+       "BMW X5",
+       3,
+       "968f94a2-c44b-4229-8ddd-801bfd9228a1"
+      ],
+      [
+       "BMW X3",
+       4,
+       "6d076bad-f64f-4304-b575-b20b6c400289"
+      ],
+      [
+       "테슬라 Model Y",
+       5,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
+      ],
+      [
+       "테슬라 Model X",
+       6,
+       "e3389f48-8dec-4f67-a337-4f9ec7572062"
+      ],
+      [
+       "볼보 EX30",
+       7,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
+      ]
+     ],
+     "hits": [],
+     "parking": [
+      "소형 SUV 고려 시: 볼보 XC40이나 볼보 EX30과 같은 소형 SUV는 주차 편의성이 좋고 시야 확보에 유리하여 일상 주행에 적합합니다."
+     ]
     }
    ]
   }

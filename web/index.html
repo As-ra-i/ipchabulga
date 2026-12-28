@@ -114,6 +114,25 @@
     <div class="buttons"><button type="button" id="customCancel">취소</button><button type="submit" class="strong">적용</button></div>
   </form>
 </dialog>
+<dialog id="easy" aria-labelledby="easyTitle">
+  <h2 id="easyTitle"></h2>
+  <p class="note" id="easyNote"></p>
+  <ul class="quotes" id="easyList"></ul>
+  <p class="note" id="easySrc"></p>
+  <div class="buttons"><button type="button" class="strong" data-close>닫기</button></div>
+</dialog>
+<dialog id="real" aria-labelledby="realTitle">
+  <h2 id="realTitle"></h2>
+  <p class="note" id="realNote"></p>
+  <svg id="realDraw" role="img" aria-labelledby="realTitle"></svg>
+  <button type="button" class="fit" id="fitOpen">자와 안 맞으면 신용카드로 맞추기</button>
+  <div class="fitBox" id="fitBox" hidden>
+    <p class="note">화면에 신용카드를 세로로 대고, 테두리가 카드 너비와 같아지게 밀어 주세요.</p>
+    <div class="card" id="fitCard"></div>
+    <input type="range" id="fitRange" min="3" max="9" step="0.02" aria-label="카드 너비 맞추기">
+  </div>
+  <div class="buttons"><button type="button" class="strong" data-close>닫기</button></div>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 <noscript>이 도구는 자바스크립트를 켜야 움직여요.</noscript>
 <script src="core.js"></script>

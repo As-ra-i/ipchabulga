@@ -311,215 +311,266 @@
      "entities": [
       [
        "테슬라 Model Y",
-       1
+       1,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "Tesla Model 3",
-       2
+       2,
+       "105ace52-bd17-4232-9aec-8a9fbfd99c45"
       ],
       [
        "BYD 씨라이언 7",
-       3
+       3,
+       "239bdbc3-ff20-453b-85af-343d697f0eed"
       ],
       [
        "폭스바겐 ID.4",
-       4
+       4,
+       "b3b27a47-5635-482f-9a9e-35c51f534290"
       ],
       [
        "BMW iX3",
-       5
+       5,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
       ],
       [
        "메르세데스-벤츠 EQS (EQS 450+)",
-       6
+       6,
+       "6319a27d-b9bc-47cb-9983-f2b1c5c380ad"
       ],
       [
        "BMW i5",
-       7
+       7,
+       "2b042269-c24f-4b73-96fb-e2da67a8f25e"
       ],
       [
        "폴스타 4",
-       8
+       8,
+       "d2c955b5-136c-4dcf-8bdf-dc55f0aef77a"
       ],
       [
        "Volvo ES90",
-       9
+       9,
+       "d2634b1a-3bd0-43ca-9bec-066a426bd922"
       ],
       [
        "볼보 EX90",
-       10
+       10,
+       "018bf386-bf98-47f5-9fca-8104234df36b"
       ],
       [
        "BYD Dolphin",
-       11
+       11,
+       "b9e74386-5a38-4e6c-ba3c-058b999f2320"
       ],
       [
        "현대 아이오닉 5",
-       12
+       12,
+       "2885fe11-d137-41b6-b942-0c5f6a0fc343"
       ],
       [
        "현대 아이오닉 6",
-       13
+       13,
+       "2a6523e9-0e89-48c8-84d5-a4b0c867bb47"
       ],
       [
        "기아 EV3",
-       14
+       14,
+       "05c17fc9-ddcc-4118-9ac2-45784c845103"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
      "entities": [
       [
        "Tesla",
-       1
+       1,
+       "68ce1729-ec9c-40e7-b40b-0abf8e55d700"
       ],
       [
        "테슬라 Model Y",
-       2
+       2,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "Tesla Model 3",
-       3
+       3,
+       "105ace52-bd17-4232-9aec-8a9fbfd99c45"
       ],
       [
        "BMW",
-       4
+       4,
+       "1d675524-aa2b-4115-b068-93fd89edb7bb"
       ],
       [
        "BMW i4",
-       5
+       5,
+       "6a2a0d8f-b126-4c41-a7cb-b75957f259f4"
       ],
       [
        "BMW iX3",
-       6
+       6,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
       ],
       [
        "볼보",
-       7
+       7,
+       "78945df7-f26d-4f3a-beb7-a99668800587"
       ],
       [
        "볼보 EX30",
-       8
+       8,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
       ],
       [
        "볼보 C40 리차지",
-       9
+       9,
+       "008ca347-3b5f-429b-90f3-46a78c7c4538"
       ],
       [
        "폴스타 (Polestar)",
-       10
+       10,
+       "a9002f44-846a-4386-8b2c-b2083c27e517"
       ],
       [
        "폴스타 4",
-       11
+       11,
+       "d2c955b5-136c-4dcf-8bdf-dc55f0aef77a"
       ],
       [
        "BYD",
-       12
+       12,
+       "5b226449-1708-436c-8a7b-1209a375bf52"
       ],
       [
        "BYD Dolphin",
-       13
+       13,
+       "b9e74386-5a38-4e6c-ba3c-058b999f2320"
       ],
       [
        "BYD 씨라이언 7",
-       14
+       14,
+       "239bdbc3-ff20-453b-85af-343d697f0eed"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "openai/gpt-6-luna",
      "entities": [
       [
        "테슬라 Model Y",
-       1
+       1,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "테슬라 Model 3 RWD",
-       2
+       2,
+       "5e90c863-232b-40cb-8816-00c0cc793bb8"
       ],
       [
        "BMW iX1",
-       3
+       3,
+       "9c5a7fc6-1d0e-49bf-9969-2e6c0554d9c8"
       ],
       [
        "폴스타 4",
-       4
+       4,
+       "d2c955b5-136c-4dcf-8bdf-dc55f0aef77a"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
      "entities": [
       [
        "BYD Dolphin",
-       1
+       1,
+       "b9e74386-5a38-4e6c-ba3c-058b999f2320"
       ],
       [
        "볼보 EX30",
-       2
+       2,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
       ],
       [
        "Tesla Model Y RWD",
-       3
+       3,
+       "1da31467-1336-432b-8204-7cfe8d6d38c7"
       ],
       [
        "BYD 씨라이언 7",
-       4
+       4,
+       "239bdbc3-ff20-453b-85af-343d697f0eed"
       ],
       [
        "테슬라 Model 3 RWD",
-       5
+       5,
+       "5e90c863-232b-40cb-8816-00c0cc793bb8"
       ],
       [
        "BMW i4",
-       6
+       6,
+       "6a2a0d8f-b126-4c41-a7cb-b75957f259f4"
       ],
       [
        "폴스타2",
-       7
+       7,
+       "2cda6ebf-f013-4b71-a1fc-b71f17721f70"
       ],
       [
        "테슬라 Model Y",
-       8
+       8,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-mode",
      "entities": [],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-overview",
      "entities": [
       [
        "테슬라 Model Y",
-       1
+       1,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "폴스타2",
-       2
+       2,
+       "2cda6ebf-f013-4b71-a1fc-b71f17721f70"
       ],
       [
        "폭스바겐 ID.5",
-       3
+       3,
+       "814a4cf7-4f59-4a67-ab13-fc9491b52a6a"
       ],
       [
        "볼보 EX30",
-       4
+       4,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
       ],
       [
        "테슬라 모델X 플레이드",
-       5
+       5,
+       "a6211abb-8557-41b3-8f6d-7da879477772"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     }
    ]
   },
@@ -539,244 +590,302 @@
      "entities": [
       [
        "Tesla Model 3",
-       1
+       1,
+       "105ace52-bd17-4232-9aec-8a9fbfd99c45"
       ],
       [
        "테슬라 Model Y",
-       2
+       2,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "BYD 아토 3",
-       3
+       3,
+       "0f86e93d-f2af-456a-af35-8de125d1a05d"
       ],
       [
        "BYD 씨라이언 7",
-       4
+       4,
+       "239bdbc3-ff20-453b-85af-343d697f0eed"
       ],
       [
        "BYD Dolphin",
-       5
+       5,
+       "b9e74386-5a38-4e6c-ba3c-058b999f2320"
       ],
       [
        "BMW iX3",
-       6
+       6,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
       ],
       [
        "메르세데스-벤츠 EQS (EQS 450+)",
-       7
+       7,
+       "6319a27d-b9bc-47cb-9983-f2b1c5c380ad"
       ],
       [
        "BMW i5",
-       8
+       8,
+       "2b042269-c24f-4b73-96fb-e2da67a8f25e"
       ],
       [
        "메르세데스-벤츠 EQE",
-       9
+       9,
+       "a8aa6feb-5d3a-446a-861b-b2eff28e7d22"
       ],
       [
        "폭스바겐 ID.4",
-       10
+       10,
+       "b3b27a47-5635-482f-9a9e-35c51f534290"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
      "entities": [
       [
        "테슬라 Model Y",
-       1
+       1,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "Tesla Model 3",
-       2
+       2,
+       "105ace52-bd17-4232-9aec-8a9fbfd99c45"
       ],
       [
        "BYD Dolphin",
-       3
+       3,
+       "b9e74386-5a38-4e6c-ba3c-058b999f2320"
       ],
       [
        "BYD 씨라이언 7",
-       4
+       4,
+       "239bdbc3-ff20-453b-85af-343d697f0eed"
       ],
       [
        "BMW i4",
-       5
+       5,
+       "6a2a0d8f-b126-4c41-a7cb-b75957f259f4"
       ],
       [
        "BMW iX3",
-       6
+       6,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
       ],
       [
        "볼보 EX30",
-       7
+       7,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
       ],
       [
        "폴스타 4",
-       8
+       8,
+       "d2c955b5-136c-4dcf-8bdf-dc55f0aef77a"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "openai/gpt-6-luna",
      "entities": [
       [
        "테슬라 모델 Y 프리미엄 RWD",
-       1
+       1,
+       "bfbc4c26-9ce6-413b-a544-187b0fe15eb0"
       ],
       [
        "테슬라 Model 3 RWD",
-       2
+       2,
+       "5e90c863-232b-40cb-8816-00c0cc793bb8"
       ],
       [
        "폭스바겐 ID.4",
-       3
+       3,
+       "b3b27a47-5635-482f-9a9e-35c51f534290"
       ],
       [
        "BMW iX1 eDrive20",
-       4
+       4,
+       "c9c3587b-6294-4055-a98e-b2587f74a7e9"
       ],
       [
        "폴스타 4 싱글모터",
-       5
+       5,
+       "fe668456-cbbb-446f-ade1-5f37d245c489"
       ],
       [
        "BYD 아토 3 플러스",
-       6
+       6,
+       "101dd82f-8dc3-46b8-b48a-9a917e085f61"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
      "entities": [
       [
        "테슬라 Model Y",
-       1
+       1,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "Tesla Model 3",
-       2
+       2,
+       "105ace52-bd17-4232-9aec-8a9fbfd99c45"
       ],
       [
        "볼보 EX30",
-       3
+       3,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
       ],
       [
        "BYD Dolphin",
-       4
+       4,
+       "b9e74386-5a38-4e6c-ba3c-058b999f2320"
       ],
       [
        "BYD 씨라이언 7",
-       5
+       5,
+       "239bdbc3-ff20-453b-85af-343d697f0eed"
       ],
       [
        "테슬라 모델 Y L",
-       6
+       6,
+       "45c14202-68f4-426d-b789-b2c75ac843c8"
       ],
       [
        "BMW iX3",
-       7
+       7,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
       ],
       [
        "폴스타 4",
-       8
+       8,
+       "d2c955b5-136c-4dcf-8bdf-dc55f0aef77a"
       ],
       [
        "BMW i4",
-       9
+       9,
+       "6a2a0d8f-b126-4c41-a7cb-b75957f259f4"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-mode",
      "entities": [
       [
        "Tesla Model Y Juniper",
-       1
+       1,
+       "9159023d-ae02-4559-8d55-f32a3c0ade13"
       ],
       [
        "BMW i5",
-       2
+       2,
+       "2b042269-c24f-4b73-96fb-e2da67a8f25e"
       ],
       [
        "BMW iX",
-       3
+       3,
+       "5d04e84b-01ea-41e5-9f80-4b1b36fc0c79"
       ],
       [
        "이안카",
-       4
+       4,
+       "7af17a48-a207-411c-8a92-15104dcadea3"
       ],
       [
        "F1렌트카",
-       5
+       5,
+       "1616a7b5-16bd-4a41-92d4-b5412b48357a"
       ],
       [
        "포르쉐 마칸 EV",
-       6
+       6,
+       "d303b453-9339-4f81-8306-9ba00b60791c"
       ],
       [
        "Porsche Taycan",
-       7
+       7,
+       "46fac8da-e963-41e8-9f62-f621c7ba0278"
       ],
       [
        "BMW iX3",
-       8
+       8,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
       ],
       [
        "Audi Q4 e-tron",
-       9
+       9,
+       "f9f11807-9643-4aa5-a0bc-8ba290a26872"
       ],
       [
        "폴스타2",
-       10
+       10,
+       "2cda6ebf-f013-4b71-a1fc-b71f17721f70"
       ],
       [
        "돌핀",
-       11
+       11,
+       "2e3cf957-dc98-4b59-9eab-db6fd638e4e6"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-overview",
      "entities": [
       [
        "테슬라 모델X 플레이드",
-       1
+       1,
+       "a6211abb-8557-41b3-8f6d-7da879477772"
       ],
       [
        "볼보 EX30",
-       2
+       2,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
       ],
       [
        "테슬라 Model Y",
-       3
+       3,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "아우디 Q4 45 e-트론",
-       4
+       4,
+       "e85a799a-998a-421d-8f9b-99bb5e041a5d"
       ],
       [
        "메르세데스-벤츠 EQA 250",
-       5
+       5,
+       "389f0643-2059-48ab-b495-f00616be7f65"
       ],
       [
        "Tesla Model 3",
-       6
+       6,
+       "105ace52-bd17-4232-9aec-8a9fbfd99c45"
       ],
       [
        "BMW iX3",
-       7
+       7,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
       ],
       [
        "폴스타 4",
-       8
+       8,
+       "d2c955b5-136c-4dcf-8bdf-dc55f0aef77a"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     }
    ]
   },
@@ -796,212 +905,517 @@
      "entities": [
       [
        "테슬라 Model Y",
-       1
+       1,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "Tesla Model 3",
-       2
+       2,
+       "105ace52-bd17-4232-9aec-8a9fbfd99c45"
       ],
       [
        "BYD Dolphin",
-       4
+       4,
+       "b9e74386-5a38-4e6c-ba3c-058b999f2320"
       ],
       [
        "BYD 씨라이언 7",
-       5
+       5,
+       "239bdbc3-ff20-453b-85af-343d697f0eed"
       ],
       [
        "볼보 EX30",
-       6
+       6,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
       ],
       [
        "BMW iX3",
-       7
+       7,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
       ],
       [
        "폴스타 4",
-       8
+       8,
+       "d2c955b5-136c-4dcf-8bdf-dc55f0aef77a"
       ],
       [
        "BMW i5",
-       9
+       9,
+       "2b042269-c24f-4b73-96fb-e2da67a8f25e"
       ],
       [
        "폭스바겐 ID.4",
-       10
+       10,
+       "b3b27a47-5635-482f-9a9e-35c51f534290"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
      "entities": [
       [
        "Tesla Model 3",
-       1
+       1,
+       "105ace52-bd17-4232-9aec-8a9fbfd99c45"
       ],
       [
        "테슬라 Model Y",
-       2
+       2,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "테슬라 모델 Y L",
-       3
+       3,
+       "45c14202-68f4-426d-b789-b2c75ac843c8"
       ],
       [
        "BMW iX3",
-       4
+       4,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
       ],
       [
        "폴스타 4",
-       5
+       5,
+       "d2c955b5-136c-4dcf-8bdf-dc55f0aef77a"
       ],
       [
        "볼보 EX30",
-       6
+       6,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
       ],
       [
        "벤츠 EQE 세단",
-       7
+       7,
+       "a542855b-47dd-4bf9-ac89-0b03316cc254"
       ],
       [
        "메르세데스-벤츠 EQE SUV",
-       8
+       8,
+       "3bb63d85-4d73-45a3-9a0b-ad8f2d6a321b"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "openai/gpt-6-luna",
      "entities": [
       [
        "테슬라 모델 Y 프리미엄 RWD",
-       1
+       1,
+       "bfbc4c26-9ce6-413b-a544-187b0fe15eb0"
       ],
       [
        "테슬라 Model 3 RWD",
-       2
+       2,
+       "5e90c863-232b-40cb-8816-00c0cc793bb8"
       ],
       [
        "폭스바겐 ID.4 Pro Lite",
-       3
+       3,
+       "ea35d52d-123b-4f45-ac67-be0b349fa621"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
      "entities": [
       [
        "테슬라 Model Y",
-       1
+       1,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "테슬라 모델 Y L",
-       2
+       2,
+       "45c14202-68f4-426d-b789-b2c75ac843c8"
       ],
       [
        "Tesla Model Y RWD",
-       3
+       3,
+       "1da31467-1336-432b-8204-7cfe8d6d38c7"
       ],
       [
        "Tesla Model 3",
-       4
+       4,
+       "105ace52-bd17-4232-9aec-8a9fbfd99c45"
       ],
       [
        "BYD Dolphin",
-       5
+       5,
+       "b9e74386-5a38-4e6c-ba3c-058b999f2320"
       ],
       [
        "볼보 EX30",
-       6
+       6,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
       ],
       [
        "BMW iX3",
-       7
+       7,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
       ],
       [
        "폴스타 4",
-       8
+       8,
+       "d2c955b5-136c-4dcf-8bdf-dc55f0aef77a"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-mode",
      "entities": [
       [
        "테슬라 Model Y",
-       1
+       1,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "BMW iX3",
-       2
+       2,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
       ],
       [
        "Porsche Taycan",
-       3
+       3,
+       "46fac8da-e963-41e8-9f62-f621c7ba0278"
       ],
       [
        "Tesla Model Y Juniper",
-       4
+       4,
+       "9159023d-ae02-4559-8d55-f32a3c0ade13"
       ],
       [
        "테슬라 모델 Y 주니퍼 2026년형 프리미엄 RWD",
-       5
+       5,
+       "838757ed-03ee-4e0a-be9e-31c5f8fd391a"
       ],
       [
        "포르쉐 타이칸 2026년형 베이스 2WD",
-       7
+       7,
+       "fc7f8095-50f8-4868-b6a6-26176c3c0b38"
       ],
       [
        "BMW i5 eDrive40",
-       8
+       8,
+       "da35a055-c4d9-4fbd-9e3f-0c8f25984521"
       ],
       [
        "BMW i5 eDrive40 M 스포츠",
-       9
+       9,
+       "b6952bf7-32a8-4b01-9c5e-e4fcbbd78baf"
       ],
       [
        "Audi Q4 e-tron",
-       10
+       10,
+       "f9f11807-9643-4aa5-a0bc-8ba290a26872"
       ],
       [
        "아우디 Q4 45 e-트론",
-       11
+       11,
+       "e85a799a-998a-421d-8f9b-99bb5e041a5d"
       ],
       [
        "테슬라 모델 Y 주니퍼 렌트 화이트 26년식 5인승",
-       12
+       12,
+       "4de1fc68-7027-4ec6-95ae-eb62c4aaccfd"
       ],
       [
        "포르쉐 타이칸4S",
-       13
+       13,
+       "824cc85b-f900-46ae-8307-749aa0ab8278"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-overview",
      "entities": [
       [
        "볼보 EX30",
-       1
+       1,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
       ],
       [
        "테슬라 Model Y",
-       2
+       2,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "아우디 Q4 45 e-트론",
-       3
+       3,
+       "e85a799a-998a-421d-8f9b-99bb5e041a5d"
       ],
       [
        "테슬라 모델X 플레이드",
-       4
+       4,
+       "a6211abb-8557-41b3-8f6d-7da879477772"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
+    }
+   ]
+  },
+  "2026-12-27": {
+   "methodology_version": "7.3",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "테슬라 Model Y",
+       1,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
+      ],
+      [
+       "Tesla Model 3",
+       2,
+       "105ace52-bd17-4232-9aec-8a9fbfd99c45"
+      ],
+      [
+       "BYD Dolphin",
+       3,
+       "b9e74386-5a38-4e6c-ba3c-058b999f2320"
+      ],
+      [
+       "BYD 씨라이언 7",
+       4,
+       "239bdbc3-ff20-453b-85af-343d697f0eed"
+      ],
+      [
+       "BMW iX3",
+       5,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
+      ],
+      [
+       "볼보 EX30",
+       6,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
+      ],
+      [
+       "메르세데스-벤츠 EQS",
+       7,
+       "68e6716e-bb20-4174-820f-ad3e913fd2a0"
+      ],
+      [
+       "BMW iX",
+       8,
+       "5d04e84b-01ea-41e5-9f80-4b1b36fc0c79"
+      ],
+      [
+       "Audi Q4 e-tron",
+       9,
+       "f9f11807-9643-4aa5-a0bc-8ba290a26872"
+      ],
+      [
+       "벤츠 EQC",
+       10,
+       "2772d8f2-379b-4d07-98bc-2cc2b325dc91"
+      ],
+      [
+       "현대 코나 일렉트릭",
+       11,
+       "1a6b873c-8074-4030-b3e8-7d8118e72459"
+      ],
+      [
+       "현대 캐스퍼 일렉트릭",
+       12,
+       "0d8d4d71-65b7-4fd6-a1cd-751e59fafd36"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "테슬라 Model Y",
+       1,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
+      ],
+      [
+       "Tesla Model 3",
+       2,
+       "105ace52-bd17-4232-9aec-8a9fbfd99c45"
+      ],
+      [
+       "폴스타 4",
+       3,
+       "d2c955b5-136c-4dcf-8bdf-dc55f0aef77a"
+      ],
+      [
+       "볼보 EX30",
+       4,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
+      ],
+      [
+       "BMW i4",
+       5,
+       "6a2a0d8f-b126-4c41-a7cb-b75957f259f4"
+      ],
+      [
+       "BMW i5",
+       6,
+       "2b042269-c24f-4b73-96fb-e2da67a8f25e"
+      ],
+      [
+       "폭스바겐 ID.4",
+       7,
+       "b3b27a47-5635-482f-9a9e-35c51f534290"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "테슬라 Model Y",
+       1,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
+      ],
+      [
+       "볼보 EX30",
+       2,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
+      ],
+      [
+       "BYD 씨라이언 7",
+       3,
+       "239bdbc3-ff20-453b-85af-343d697f0eed"
+      ],
+      [
+       "BMW iX1 eDrive20",
+       4,
+       "c9c3587b-6294-4055-a98e-b2587f74a7e9"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "테슬라 Model Y",
+       1,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
+      ],
+      [
+       "볼보 EX30",
+       2,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
+      ],
+      [
+       "BMW i4",
+       3,
+       "6a2a0d8f-b126-4c41-a7cb-b75957f259f4"
+      ],
+      [
+       "BYD Dolphin",
+       4,
+       "b9e74386-5a38-4e6c-ba3c-058b999f2320"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "볼보 EX30",
+       1,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
+      ],
+      [
+       "테슬라 Model Y",
+       2,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
+      ],
+      [
+       "BMW iX3",
+       3,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
+      ],
+      [
+       "Audi Q4 e-tron",
+       4,
+       "f9f11807-9643-4aa5-a0bc-8ba290a26872"
+      ],
+      [
+       "Tesla Model 3",
+       5,
+       "105ace52-bd17-4232-9aec-8a9fbfd99c45"
+      ],
+      [
+       "BMW i5",
+       6,
+       "2b042269-c24f-4b73-96fb-e2da67a8f25e"
+      ],
+      [
+       "Porsche Taycan",
+       7,
+       "46fac8da-e963-41e8-9f62-f621c7ba0278"
+      ],
+      [
+       "BMW iX",
+       8,
+       "5d04e84b-01ea-41e5-9f80-4b1b36fc0c79"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "테슬라 Model Y",
+       1,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
+      ],
+      [
+       "볼보 EX30",
+       2,
+       "514ca868-3b4c-44a1-a3fc-782b612f79ad"
+      ],
+      [
+       "BMW iX3",
+       3,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
+      ],
+      [
+       "아우디 Q4 45 e-트론",
+       4,
+       "e85a799a-998a-421d-8f9b-99bb5e041a5d"
+      ],
+      [
+       "테슬라 모델X 플레이드",
+       5,
+       "a6211abb-8557-41b3-8f6d-7da879477772"
+      ]
+     ],
+     "hits": [],
+     "parking": []
     }
    ]
   }

@@ -12,12 +12,10 @@ const STD = {
   legacy_large_rv:      { name: '구축 대형 RV', law: '2026년 3월 31일 전 시행규칙의 대형 기준이에요. 지금은 무게가 2,650kg까지 늘었어요.' },
   new_2025_medium:      { name: '2026 신축 중형', law: '2025년 9월 30일 공포, 2026년 3월 31일 시행된 현행 중형 기준이에요.' },
 };
-/* 원자료에서 그대로 옮긴 답변 문장 */
-const QUOTES = {
-  '2026-12-20|vehicles-ev-best-general-4|현대 캐스퍼 일렉트릭': '구글 AI 개요는 “기계식 주차장 진입이 수월”하다고 답했어요.',
-};
-const quote = (week, slug, car) => QUOTES[`${week}|${slug}|${car}`] || ''; // 그 문장이 나온 주에만 보여 준다
 const weekName = w => { const [y, m, d] = w.split('-').map(Number); return `${y}년 ${m}월 ${d}일 주`; };
+/* 표에서 옮긴 줄은 칸 구분을 쉼표로 읽기 좋게 */
+const said = t => t.replace(/^\|\s*|\s*\|$/g, '').replace(/\s*\|\s*/g, ', ').replace(/\\~/g, '~').replace(/\$\\rightarrow\$/g, '→');
+const genrankCar = m => m.entity ? `https://www.genrank.com/ko-kr/e/${m.entity}` : '';
 const genrank = slug => `https://www.genrank.com/ko-kr/q/${slug}`;
 /* 지난주 추천과 견줘 새로 나온 차와 빠진 차 */
 const changes = q => { const has = (l, n) => l.some(c => c.name === n); return { added: q.cars_latest.filter(c => !has(q.cars_prev, c.name)), gone: q.cars_prev.filter(c => !has(q.cars_latest, c.name)) }; };
@@ -99,5 +97,5 @@ function shape(m) {
     `<rect x="-260" y="${plateY}" width="520" height="112" rx="16" style="fill:var(--plate)"/>` };
 }
 
-globalThis.PARKING_CORE = { fmt, shortName, STD, quote, weekName, genrank, changes, DIMS, judge, words, shape };
+globalThis.PARKING_CORE = { fmt, shortName, STD, weekName, genrank, genrankCar, said, changes, DIMS, judge, words, shape };
 })();

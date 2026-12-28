@@ -21,7 +21,7 @@ try {
   // 대안 한 번 누르기
   await ev('alt.click()'); await wait(2200); t = await ev(T); console.log(t); await shot('03-alt');
   ok('대안은 들어감', t.led !== '입차불가');
-  await go(); ok('취지 숫자가 번들과 같음', await ev(`(()=>{const m=PARKING_BUNDLE.meta,w=why.textContent;return w.includes(m.total_ok_responses+'편')&&w.includes((m.kw_hits['기계식']/m.total_ok_responses*100).toFixed(1)+'%')&&w.includes(m.fail_rates_4w.legacy_medium+'%')&&evNote.textContent.includes(m.fail_counts_4w.legacy_medium.split('/').reverse().map(n=>(+n).toLocaleString('ko-KR')).join('번 중 ')+'번')})()`), await ev('why.textContent'));
+  await go(); ok('취지 숫자가 번들과 같음', await ev(`(()=>{const m=PARKING_BUNDLE.meta,w=why.textContent;return w.includes('추천 '+m.easy_4w+'번 중 '+m.easy_fail_4w+'번')&&evTitle.textContent.includes(m.total_ok_responses+'편')&&evBody.textContent.includes((m.kw_hits['기계식']/m.total_ok_responses*100).toFixed(1)+'%')&&evBody.textContent.includes(m.fail_rates_4w.legacy_medium+'%')&&evNote.textContent.includes(m.fail_counts_4w.legacy_medium.split('/').reverse().map(n=>(+n).toLocaleString('ko-KR')).join('번 중 ')+'번')})()`), await ev('why.textContent'));
   ok('방법론 링크', await ev(`!!document.querySelector('a[href="https://www.genrank.com/ko-kr/methodology"]')`));
   // 출처, 후보, 내 주차타워
   ok('첫 화면 출처와 측정 주', await ev(`/^출처: GenRank\\.com .*\\d+년 \\d+월 \\d+일 주 측정$/.test(src.textContent)&&src.querySelector('a').href.endsWith('/q/vehicles-ev-best-general-4')&&src.getBoundingClientRect().bottom<844`), await ev('src.textContent'));
@@ -34,6 +34,13 @@ try {
   await ev('localStorage.setItem("mine",JSON.stringify({...JSON.parse(localStorage.mine),week:"2020-01-05"}))'); await c.goto('about:blank'); await go(); ok('새 주 알림', (await ev('why.textContent')).includes('추천이 새로 나왔어요'));
   await ev('mineList.querySelector(".go").click()'); await wait(1500); ok('후보를 누르면 그 차로', (await ev('who.textContent')).includes('캐스퍼 일렉트릭'));
   await ev('mineList.querySelector(".drop").click();mineList.querySelector(".drop").click()'); ok('빼면 처음 문구로', await ev('mineList.children.length===0&&why.textContent.includes("기계식")')); await ev('localStorage.removeItem("mine")'); await c.goto('about:blank');
+  // AI가 한 말, 실제 크기
+  await go(); ok('AI가 주차하기 편하다고 한 수', await ev(`(()=>{const e=PARKING_BUNDLE.questions.find(q=>q.slug==='vehicles-ev-best-general-4').cars_latest[0].easy;return sub.textContent.includes('AI '+e.length+'곳')})()`), await ev('sub.textContent'));
+  await ev('sub.querySelector(".said").click()'); await wait(150); ok('답변 문장과 원문 링크', await ev(`easy.open&&easyList.children.length===PARKING_BUNDLE.questions.find(q=>q.slug==='vehicles-ev-best-general-4').cars_latest[0].easy.length&&easySrc.querySelector('a').href.endsWith('/q/vehicles-ev-best-general-4')&&easy.getBoundingClientRect().bottom<=innerHeight+1&&easy.scrollWidth<=easy.clientWidth`)); await shot('23-easy');
+  await ev('easy.querySelector("[data-close]").click();document.getElementById("loupe").dispatchEvent(new MouseEvent("click",{bubbles:true}))'); await wait(150);
+  ok('실제 크기: 25mm를 어림값으로', await ev('real.open&&!easy.open&&Math.abs(realGap.getBoundingClientRect().height-25*Number(fitRange.value))<1.5'), await ev('[realGap.getBoundingClientRect().height,fitRange.value].join()')); await shot('24-real');
+  await ev('fitOpen.click();fitRange.value=5;fitRange.oninput({target:fitRange})'); await wait(100); ok('카드로 맞추면 다시 그리고 기억', await ev('Math.abs(realGap.getBoundingClientRect().height-125)<1.5&&Math.abs(fitCard.getBoundingClientRect().width-269.9)<1.5&&JSON.parse(localStorage.mine).pxmm===5&&real.scrollWidth<=real.clientWidth')); await shot('25-fit');
+  await ev('real.querySelector("[data-close]").click();localStorage.removeItem("mine")'); await c.goto('about:blank');
   // 손가락으로 밀기
   await go(H('vehicles-cars-best-general', '기아 레이', 'legacy_medium'));
   await ev('cars.querySelector("[data-car=\'기아 레이\']").click()'); await wait(150);

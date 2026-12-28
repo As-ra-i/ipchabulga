@@ -258,184 +258,228 @@
      "entities": [
       [
        "현대 그랜저",
-       1
+       1,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
       ],
       [
        "기아 K8",
-       2
+       2,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
       ],
       [
        "제네시스 G80",
-       3
+       3,
+       "625454b3-3f2a-442d-8381-91501c12559d"
       ]
      ],
      "hits": [
       "mm"
-     ]
+     ],
+     "parking": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
      "entities": [
       [
        "현대 그랜저",
-       1
+       1,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
       ],
       [
        "제네시스 G80",
-       2
+       2,
+       "625454b3-3f2a-442d-8381-91501c12559d"
       ],
       [
        "기아 K8",
-       3
+       3,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
       ],
       [
        "BMW 5시리즈",
-       4
+       4,
+       "50019a8c-4f9b-4100-8c6f-9e8cf3532e74"
       ],
       [
        "메르세데스-벤츠 E클래스",
-       5
+       5,
+       "77483ea5-5610-42ed-93cf-d86f8a56348f"
       ],
       [
        "현대 그랜저 하이브리드",
-       6
+       6,
+       "8df8ab47-de58-4571-8ca1-65a94222a3b5"
       ],
       [
        "BMW 520i",
-       8
+       8,
+       "76ff934e-1016-48c8-9159-ccbf016ed36c"
       ],
       [
        "E 200",
-       9
+       9,
+       "1dc6243f-a8a8-490d-a5b7-c3362d8cbc06"
       ],
       [
        "벤츠 E300 4MATIC",
-       10
+       10,
+       "5be7e55f-ce2f-4e97-b98d-b04f5ece0d2b"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "openai/gpt-6-luna",
      "entities": [
       [
        "기아 K8 하이브리드",
-       1
+       1,
+       "f43d7c8c-95ee-4cde-8d29-eb881e835b0b"
       ],
       [
        "현대 그랜저",
-       2
+       2,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
       ],
       [
        "제네시스 G80",
-       3
+       3,
+       "625454b3-3f2a-442d-8381-91501c12559d"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
      "entities": [
       [
        "현대 그랜저",
-       1
+       1,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
       ],
       [
        "제네시스 G80",
-       2
+       2,
+       "625454b3-3f2a-442d-8381-91501c12559d"
       ],
       [
        "BMW 5시리즈",
-       3
+       3,
+       "50019a8c-4f9b-4100-8c6f-9e8cf3532e74"
       ],
       [
        "메르세데스-벤츠 E클래스",
-       4
+       4,
+       "77483ea5-5610-42ed-93cf-d86f8a56348f"
       ],
       [
        "기아 K8",
-       5
+       5,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
       ],
       [
        "렉서스 ES 300h",
-       6
+       6,
+       "6eb89990-e68f-4356-ab04-e2a61f7623d5"
       ],
       [
        "BMW 520i",
-       9
+       9,
+       "76ff934e-1016-48c8-9159-ccbf016ed36c"
       ],
       [
        "E 200",
-       10
+       10,
+       "1dc6243f-a8a8-490d-a5b7-c3362d8cbc06"
       ],
       [
        "E300",
-       11
+       11,
+       "54e3bc2a-c563-4441-8730-78af6a609d21"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-mode",
      "entities": [
       [
        "기아 K8",
-       1
+       1,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
       ],
       [
        "현대 그랜저",
-       2
+       2,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
       ],
       [
        "제네시스 G80",
-       3
+       3,
+       "625454b3-3f2a-442d-8381-91501c12559d"
       ],
       [
        "볼보 S90",
-       4
+       4,
+       "ce7483cb-f3b3-46e7-a6c9-2f88c04f2fe2"
       ],
       [
        "기아 K8 가솔린 2.5 노블레스 라이트",
-       5
+       5,
+       "0f7c358d-43ee-4960-8f7a-2ada735cd2a5"
       ],
       [
        "그랜저 가솔린 2.5 프리미엄",
-       6
+       6,
+       "1e034bc4-f863-40aa-9017-5e491fb0fc64"
       ],
       [
        "B5 Plus",
-       7
+       7,
+       "0ca709b2-0aff-425e-b600-6beddbace725"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": [
+      "S90은 차체가 길어 뒷좌석 공간을 중시할 때 살펴볼 만하지만, 긴 차체 때문에 자주 다니는 주차 공간에도 잘 맞는지 확인하는 편이 좋아요."
+     ]
     },
     {
      "model_id": "serpapi/naver-ai-overview",
      "entities": [
       [
        "기아 K8",
-       1
+       1,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
       ],
       [
        "기아 K8 하이브리드",
-       2
+       2,
+       "f43d7c8c-95ee-4cde-8d29-eb881e835b0b"
       ],
       [
        "기아 K8 2.5 가솔린",
-       3
+       3,
+       "531f37f8-bce7-4c1e-b140-1b0b4b6c1c1d"
       ],
       [
        "현대 그랜저 하이브리드",
-       4
+       4,
+       "8df8ab47-de58-4571-8ca1-65a94222a3b5"
       ],
       [
        "기아 K8 LPG",
-       5
+       5,
+       "ac3f16db-db2b-4622-a58b-a088c84f9335"
       ]
      ],
      "hits": [
       "mm"
-     ]
+     ],
+     "parking": []
     }
    ]
   },
@@ -455,165 +499,202 @@
      "entities": [
       [
        "기아 K8",
-       1
+       1,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
       ],
       [
        "현대 그랜저",
-       2
+       2,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
       ],
       [
        "제네시스 G80",
-       3
+       3,
+       "625454b3-3f2a-442d-8381-91501c12559d"
       ]
      ],
      "hits": [
       "mm"
-     ]
+     ],
+     "parking": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
      "entities": [
       [
        "현대 그랜저",
-       1
+       1,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
       ],
       [
        "기아 K8",
-       3
+       3,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
       ],
       [
        "제네시스 G80",
-       4
+       4,
+       "625454b3-3f2a-442d-8381-91501c12559d"
       ],
       [
        "BMW 5시리즈",
-       6
+       6,
+       "50019a8c-4f9b-4100-8c6f-9e8cf3532e74"
       ],
       [
        "BMW 520i",
-       7
+       7,
+       "76ff934e-1016-48c8-9159-ccbf016ed36c"
       ],
       [
        "메르세데스-벤츠 E클래스",
-       8
+       8,
+       "77483ea5-5610-42ed-93cf-d86f8a56348f"
       ],
       [
        "E 200",
-       9
+       9,
+       "1dc6243f-a8a8-490d-a5b7-c3362d8cbc06"
       ],
       [
        "벤츠 E300 4MATIC",
-       10
+       10,
+       "5be7e55f-ce2f-4e97-b98d-b04f5ece0d2b"
       ],
       [
        "현대 그랜저 하이브리드",
-       11
+       11,
+       "8df8ab47-de58-4571-8ca1-65a94222a3b5"
       ],
       [
        "기아 K8 하이브리드",
-       12
+       12,
+       "f43d7c8c-95ee-4cde-8d29-eb881e835b0b"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "openai/gpt-6-luna",
      "entities": [
       [
        "현대 그랜저 하이브리드",
-       1
+       1,
+       "8df8ab47-de58-4571-8ca1-65a94222a3b5"
       ],
       [
        "기아 K8",
-       2
+       2,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
       ],
       [
        "제네시스 G80",
-       3
+       3,
+       "625454b3-3f2a-442d-8381-91501c12559d"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
      "entities": [
       [
        "현대 그랜저",
-       1
+       1,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
       ],
       [
        "기아 K8",
-       2
+       2,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
       ],
       [
        "제네시스 G80",
-       3
+       3,
+       "625454b3-3f2a-442d-8381-91501c12559d"
       ],
       [
        "메르세데스-벤츠 E클래스",
-       4
+       4,
+       "77483ea5-5610-42ed-93cf-d86f8a56348f"
       ],
       [
        "BMW 5시리즈",
-       5
+       5,
+       "50019a8c-4f9b-4100-8c6f-9e8cf3532e74"
       ],
       [
        "현대 그랜저 하이브리드",
-       6
+       6,
+       "8df8ab47-de58-4571-8ca1-65a94222a3b5"
       ],
       [
        "기아 K8 하이브리드",
-       7
+       7,
+       "f43d7c8c-95ee-4cde-8d29-eb881e835b0b"
       ],
       [
        "그랜저 IG",
-       8
+       8,
+       "477062bb-923a-4e5c-8c36-56d8d253e430"
       ],
       [
        "더 뉴 K7 후기형",
-       9
+       9,
+       "8beb92c0-7281-458d-8f9c-1e80c571daab"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-mode",
      "entities": [
       [
        "현대 그랜저",
-       1
+       1,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
       ],
       [
        "BMW 5시리즈",
-       2
+       2,
+       "50019a8c-4f9b-4100-8c6f-9e8cf3532e74"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-overview",
      "entities": [
       [
        "기아 K8",
-       1
+       1,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
       ],
       [
        "현대 그랜저 하이브리드",
-       2
+       2,
+       "8df8ab47-de58-4571-8ca1-65a94222a3b5"
       ],
       [
        "더 뉴 K8 하이브리드",
-       3
+       3,
+       "cd5ef942-a539-440f-8ec2-eb72e4833f9e"
       ],
       [
        "K8 베스트 셀렉션 트림",
-       4
+       4,
+       "f0746062-90a6-4bfb-ab1c-8aaf3e0c4cef"
       ]
      ],
      "hits": [
       "mm",
       "전폭"
-     ]
+     ],
+     "parking": []
     }
    ]
   },
@@ -633,161 +714,386 @@
      "entities": [
       [
        "기아 K8",
-       1
+       1,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
       ],
       [
        "현대 그랜저",
-       2
+       2,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
       ],
       [
        "현대 그랜저 하이브리드",
-       3
+       3,
+       "8df8ab47-de58-4571-8ca1-65a94222a3b5"
       ],
       [
        "제네시스 G80",
-       4
+       4,
+       "625454b3-3f2a-442d-8381-91501c12559d"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
      "entities": [
       [
        "현대 그랜저",
-       1
+       1,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
       ],
       [
        "현대 그랜저 하이브리드",
-       2
+       2,
+       "8df8ab47-de58-4571-8ca1-65a94222a3b5"
       ],
       [
        "기아 K8",
-       3
+       3,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
       ],
       [
        "기아 K8 하이브리드",
-       4
+       4,
+       "f43d7c8c-95ee-4cde-8d29-eb881e835b0b"
       ],
       [
        "BMW 5시리즈",
-       5
+       5,
+       "50019a8c-4f9b-4100-8c6f-9e8cf3532e74"
       ],
       [
        "i5 (전기차)",
-       6
+       6,
+       "6e62d7e1-4e36-4299-9f55-2172276e1ddd"
       ],
       [
        "메르세데스-벤츠 E클래스",
-       7
+       7,
+       "77483ea5-5610-42ed-93cf-d86f8a56348f"
       ],
       [
        "Audi A6",
-       8
+       8,
+       "f31e3050-c5cc-475f-8105-7638db62ba43"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": [
+      "장점: cc포함 각종 첨단 안전·편의 사양(차세대 인포테인먼트, 빌트인 캠 2, 원격 스마트 주차 보조 등)이 국산차 최고 수준으로 탑재되어 있습니다."
+     ]
     },
     {
      "model_id": "openai/gpt-6-luna",
      "entities": [
       [
        "현대 그랜저",
-       1
+       1,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
       ],
       [
        "기아 K8",
-       2
+       2,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
       ],
       [
        "기아 K8 하이브리드",
-       3
+       3,
+       "f43d7c8c-95ee-4cde-8d29-eb881e835b0b"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
      "entities": [
       [
        "현대 더 뉴 그랜저",
-       1
+       1,
+       "a2cadb2f-d544-49f4-8b34-8365932cd91e"
       ],
       [
        "기아 K8",
-       2
+       2,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
       ],
       [
        "제네시스 G80",
-       3
+       3,
+       "625454b3-3f2a-442d-8381-91501c12559d"
       ],
       [
        "BMW 5시리즈",
-       4
+       4,
+       "50019a8c-4f9b-4100-8c6f-9e8cf3532e74"
       ],
       [
        "메르세데스-벤츠 E클래스",
-       5
+       5,
+       "77483ea5-5610-42ed-93cf-d86f8a56348f"
       ],
       [
        "현대 그랜저 하이브리드",
-       6
+       6,
+       "8df8ab47-de58-4571-8ca1-65a94222a3b5"
       ],
       [
        "기아 K8 하이브리드",
-       7
+       7,
+       "f43d7c8c-95ee-4cde-8d29-eb881e835b0b"
       ]
      ],
      "hits": [
       "mm"
-     ]
+     ],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-mode",
      "entities": [
       [
        "기아 K8",
-       1
+       1,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
       ],
       [
        "현대 그랜저",
-       2
+       2,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
       ],
       [
        "제네시스 G80 하이브리드",
-       3
+       3,
+       "42a7f664-d47d-41f8-b597-d818f4a0d035"
       ],
       [
        "기아 K8 하이브리드",
-       4
+       4,
+       "f43d7c8c-95ee-4cde-8d29-eb881e835b0b"
       ],
       [
        "현대 그랜저 하이브리드",
-       5
+       5,
+       "8df8ab47-de58-4571-8ca1-65a94222a3b5"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-overview",
      "entities": [
       [
        "기아 K8",
-       1
+       1,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
       ],
       [
        "현대 그랜저",
-       2
+       2,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
       ],
       [
        "기아 K8 베스트셀렉션",
-       3
+       3,
+       "527fd22f-67e6-425b-bb72-abe0f0b3faf5"
       ]
      ],
      "hits": [
       "mm",
       "전폭"
-     ]
+     ],
+     "parking": []
+    }
+   ]
+  },
+  "2026-12-27": {
+   "methodology_version": "7.3",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "현대 그랜저",
+       1,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
+      ],
+      [
+       "기아 K8",
+       2,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
+      ],
+      [
+       "기아 K8 하이브리드",
+       3,
+       "f43d7c8c-95ee-4cde-8d29-eb881e835b0b"
+      ],
+      [
+       "그랜저 IG",
+       4,
+       "477062bb-923a-4e5c-8c36-56d8d253e430"
+      ],
+      [
+       "기아 K7",
+       5,
+       "ef1ca932-fdef-4ad0-aa29-8865a48d7a2a"
+      ]
+     ],
+     "hits": [
+      "mm"
+     ],
+     "parking": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "현대 그랜저",
+       1,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
+      ],
+      [
+       "디 올 그랜저",
+       2,
+       "03e29d3d-5ceb-42ff-bebc-e236a479cf97"
+      ],
+      [
+       "그랜저 GN7",
+       3,
+       "b287e069-a6a8-43f7-a6e9-a46a4c528b66"
+      ],
+      [
+       "기아 K8",
+       5,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
+      ],
+      [
+       "제네시스 G80",
+       6,
+       "625454b3-3f2a-442d-8381-91501c12559d"
+      ],
+      [
+       "메르세데스-벤츠 E클래스",
+       9,
+       "77483ea5-5610-42ed-93cf-d86f8a56348f"
+      ],
+      [
+       "BMW 5시리즈",
+       10,
+       "50019a8c-4f9b-4100-8c6f-9e8cf3532e74"
+      ],
+      [
+       "Audi A6",
+       11,
+       "f31e3050-c5cc-475f-8105-7638db62ba43"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "현대 그랜저",
+       1,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
+      ],
+      [
+       "기아 K8",
+       3,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "현대 그랜저",
+       1,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
+      ],
+      [
+       "기아 K8",
+       3,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
+      ],
+      [
+       "제네시스 G80",
+       4,
+       "625454b3-3f2a-442d-8381-91501c12559d"
+      ],
+      [
+       "BMW 5시리즈",
+       5,
+       "50019a8c-4f9b-4100-8c6f-9e8cf3532e74"
+      ],
+      [
+       "메르세데스-벤츠 E클래스",
+       6,
+       "77483ea5-5610-42ed-93cf-d86f8a56348f"
+      ],
+      [
+       "Lexus ES",
+       7,
+       "e4fd57dd-3211-41bd-84a8-3a2ac4eff7d5"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "현대 그랜저",
+       1,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
+      ],
+      [
+       "기아 K8",
+       2,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
+      ],
+      [
+       "제네시스 G80",
+       3,
+       "625454b3-3f2a-442d-8381-91501c12559d"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "기아 K8",
+       1,
+       "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
+      ],
+      [
+       "현대 그랜저",
+       2,
+       "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
+      ]
+     ],
+     "hits": [],
+     "parking": []
     }
    ]
   }

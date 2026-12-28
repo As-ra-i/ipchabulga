@@ -249,183 +249,227 @@
      "entities": [
       [
        "Hyundai Palisade",
-       1
+       1,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
       ],
       [
        "기아 모하비",
-       2
+       2,
+       "9db9605e-627f-41dc-b50b-1ad74fc527b5"
       ],
       [
        "기아 카니발",
-       3
+       3,
+       "66e61a3f-45d5-4be2-8bc2-ae8cbf20ad09"
       ],
       [
        "현대 아이오닉 9",
-       4
+       4,
+       "89727cb5-48eb-4136-85f5-16ef3f45d6fd"
       ],
       [
        "Kia EV9",
-       5
+       5,
+       "dfe428b5-6983-4140-8a48-69393cdae58b"
       ],
       [
        "BMW X7",
-       6
+       6,
+       "5f228ac8-28d8-44f4-949f-829422707b2c"
       ],
       [
        "벤츠 GLS",
-       7
+       7,
+       "41393e62-fdeb-45d5-a39e-e4b1702f405d"
       ],
       [
        "Audi Q7",
-       8
+       8,
+       "beb009b9-a875-4985-903c-25db10b37457"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
      "entities": [
       [
        "Hyundai Palisade",
-       1
+       1,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
       ],
       [
        "기아 쏘렌토",
-       2
+       2,
+       "98503007-7068-4478-97e8-6a4a07d459d3"
       ],
       [
        "현대 싼타페",
-       3
+       3,
+       "6d1fb97a-cc76-4514-90e0-75e7b9f089c4"
       ],
       [
        "Ford Explorer",
-       4
+       4,
+       "ca25fd2d-75bc-40a9-a1c7-0968bd2f5d9c"
       ],
       [
        "쉐보레 트래버스",
-       5
+       5,
+       "a8959e38-b87d-483e-adcb-d85103089685"
       ],
       [
        "기아 카니발",
-       6
+       6,
+       "66e61a3f-45d5-4be2-8bc2-ae8cbf20ad09"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": [
+      "팰리세이드보다 차체 크기는 작지만, 도심 주행이나 주차가 훨씬 편리하고 특히 하이브리드 모델을 선택할 수 있어 압도적인 연비 효율을 자랑합니다."
+     ]
     },
     {
      "model_id": "openai/gpt-6-luna",
      "entities": [
       [
        "Hyundai Palisade Hybrid",
-       1
+       1,
+       "d6e43b9f-01cd-472c-8b2e-cc8d54368e55"
       ],
       [
        "Kia EV9",
-       2
+       2,
+       "dfe428b5-6983-4140-8a48-69393cdae58b"
       ],
       [
        "볼보 XC90",
-       3
+       3,
+       "506a79fe-0f8f-4225-98b9-6341a0da2661"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
      "entities": [
       [
        "Hyundai Palisade",
-       1
+       1,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
       ],
       [
        "현대 아이오닉 9",
-       2
+       2,
+       "89727cb5-48eb-4136-85f5-16ef3f45d6fd"
       ],
       [
        "Kia EV9",
-       3
+       3,
+       "dfe428b5-6983-4140-8a48-69393cdae58b"
       ],
       [
        "쉐보레 트래버스",
-       4
+       4,
+       "a8959e38-b87d-483e-adcb-d85103089685"
       ],
       [
        "혼다 파일럿",
-       5
+       5,
+       "99eb44b4-1c9a-491c-8f5d-1dfbbf022262"
       ],
       [
        "BMW X7",
-       6
+       6,
+       "5f228ac8-28d8-44f4-949f-829422707b2c"
       ],
       [
        "Audi Q7",
-       7
+       7,
+       "beb009b9-a875-4985-903c-25db10b37457"
       ]
      ],
      "hits": [
       "mm",
       "전폭"
-     ]
+     ],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-mode",
      "entities": [
       [
        "Hyundai Palisade",
-       1
+       1,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
       ],
       [
        "Kia EV9",
-       2
+       2,
+       "dfe428b5-6983-4140-8a48-69393cdae58b"
       ],
       [
        "볼보 XC90",
-       3
+       3,
+       "506a79fe-0f8f-4225-98b9-6341a0da2661"
       ],
       [
        "폭스바겐 아틀라스",
-       4
+       4,
+       "52a99bef-225f-4ef2-a0e1-da1e2553847b"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-overview",
      "entities": [
       [
        "Hyundai Palisade",
-       1
+       1,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
       ],
       [
        "기아 쏘렌토",
-       2
+       2,
+       "98503007-7068-4478-97e8-6a4a07d459d3"
       ],
       [
        "현대 아이오닉 9",
-       3
+       3,
+       "89727cb5-48eb-4136-85f5-16ef3f45d6fd"
       ],
       [
        "Kia EV9",
-       4
+       4,
+       "dfe428b5-6983-4140-8a48-69393cdae58b"
       ],
       [
        "쉐보레 트래버스",
-       5
+       5,
+       "a8959e38-b87d-483e-adcb-d85103089685"
       ],
       [
        "현대 싼타페",
-       6
+       6,
+       "6d1fb97a-cc76-4514-90e0-75e7b9f089c4"
       ],
       [
        "볼보 XC90",
-       7
+       7,
+       "506a79fe-0f8f-4225-98b9-6341a0da2661"
       ],
       [
        "제네시스 GV80",
-       8
+       8,
+       "7db4c081-aef1-458d-a1cc-d4457581c83c"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     }
    ]
   },
@@ -445,134 +489,169 @@
      "entities": [
       [
        "Hyundai Palisade",
-       1
+       1,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
       ],
       [
        "기아 모하비",
-       2
+       2,
+       "9db9605e-627f-41dc-b50b-1ad74fc527b5"
       ],
       [
        "Kia EV9",
-       3
+       3,
+       "dfe428b5-6983-4140-8a48-69393cdae58b"
       ],
       [
        "현대 아이오닉 9",
-       4
+       4,
+       "89727cb5-48eb-4136-85f5-16ef3f45d6fd"
       ],
       [
        "기아 카니발",
-       5
+       5,
+       "66e61a3f-45d5-4be2-8bc2-ae8cbf20ad09"
       ],
       [
        "기아 쏘렌토",
-       6
+       6,
+       "98503007-7068-4478-97e8-6a4a07d459d3"
       ],
       [
        "현대 싼타페",
-       7
+       7,
+       "6d1fb97a-cc76-4514-90e0-75e7b9f089c4"
       ],
       [
        "Audi Q7",
-       8
+       8,
+       "beb009b9-a875-4985-903c-25db10b37457"
       ],
       [
        "BMW X7",
-       9
+       9,
+       "5f228ac8-28d8-44f4-949f-829422707b2c"
       ],
       [
        "벤츠 GLS",
-       10
+       10,
+       "41393e62-fdeb-45d5-a39e-e4b1702f405d"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": [
+      "필요에 따라 6인승·7인승 구성을 선택할 수 있으며, 팰리세이드보다 차체가 작아 주차와 유지비 부담이 적습니다."
+     ]
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
      "entities": [
       [
        "Hyundai Palisade",
-       1
+       1,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
       ],
       [
        "기아 쏘렌토",
-       2
+       2,
+       "98503007-7068-4478-97e8-6a4a07d459d3"
       ],
       [
        "현대 싼타페",
-       3
+       3,
+       "6d1fb97a-cc76-4514-90e0-75e7b9f089c4"
       ],
       [
        "Kia EV9",
-       4
+       4,
+       "dfe428b5-6983-4140-8a48-69393cdae58b"
       ],
       [
        "현대 아이오닉 9",
-       5
+       5,
+       "89727cb5-48eb-4136-85f5-16ef3f45d6fd"
       ],
       [
        "쉐보레 타호",
-       6
+       6,
+       "178b4996-9361-4fc1-8d9a-d2b4aae2c126"
       ],
       [
        "쉐보레 트래버스",
-       7
+       7,
+       "a8959e38-b87d-483e-adcb-d85103089685"
       ],
       [
        "Ford Explorer",
-       8
+       8,
+       "ca25fd2d-75bc-40a9-a1c7-0968bd2f5d9c"
       ],
       [
        "볼보 XC90",
-       9
+       9,
+       "506a79fe-0f8f-4225-98b9-6341a0da2661"
       ],
       [
        "BMW X7",
-       10
+       10,
+       "5f228ac8-28d8-44f4-949f-829422707b2c"
       ],
       [
        "Audi Q7",
-       11
+       11,
+       "beb009b9-a875-4985-903c-25db10b37457"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "openai/gpt-6-luna",
      "entities": [
       [
        "Hyundai Palisade Hybrid",
-       1
+       1,
+       "d6e43b9f-01cd-472c-8b2e-cc8d54368e55"
       ],
       [
        "Kia EV9",
-       2
+       2,
+       "dfe428b5-6983-4140-8a48-69393cdae58b"
       ],
       [
        "현대 아이오닉 9",
-       3
+       3,
+       "89727cb5-48eb-4136-85f5-16ef3f45d6fd"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
      "entities": [
       [
        "Hyundai Palisade",
-       1
+       1,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
       ],
       [
        "현대 아이오닉 9",
-       2
+       2,
+       "89727cb5-48eb-4136-85f5-16ef3f45d6fd"
       ],
       [
        "쉐보레 트래버스",
-       3
+       3,
+       "a8959e38-b87d-483e-adcb-d85103089685"
       ]
      ],
      "hits": [
       "주차장",
       "mm"
+     ],
+     "parking": [
+      "주차와 도심 기동성: 차체가 큰 만큼 아파트 주차장 폭과 좁은 골목길 운전 편의성도 함께 고려해야 합니다."
      ]
     },
     {
@@ -580,56 +659,69 @@
      "entities": [
       [
        "Hyundai Palisade",
-       1
+       1,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
       ],
       [
        "폭스바겐 아틀라스",
-       2
+       2,
+       "52a99bef-225f-4ef2-a0e1-da1e2553847b"
       ],
       [
        "제네시스 GV80",
-       3
+       3,
+       "7db4c081-aef1-458d-a1cc-d4457581c83c"
       ],
       [
        "기아 카니발",
-       4
+       4,
+       "66e61a3f-45d5-4be2-8bc2-ae8cbf20ad09"
       ],
       [
        "그랜드 체로키 L",
-       5
+       5,
+       "e39f73f0-08f0-4b31-8644-8283768b2c5b"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-overview",
      "entities": [
       [
        "Hyundai Palisade",
-       1
+       1,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
       ],
       [
        "제네시스 GV80",
-       2
+       2,
+       "7db4c081-aef1-458d-a1cc-d4457581c83c"
       ],
       [
        "현대 아이오닉 9",
-       3
+       3,
+       "89727cb5-48eb-4136-85f5-16ef3f45d6fd"
       ],
       [
        "Kia EV9",
-       4
+       4,
+       "dfe428b5-6983-4140-8a48-69393cdae58b"
       ],
       [
        "쉐보레 트래버스",
-       5
+       5,
+       "a8959e38-b87d-483e-adcb-d85103089685"
       ],
       [
        "싼타페 7인승",
-       6
+       6,
+       "83cebbaf-08b5-4795-a5d5-cee2b66fcf00"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     }
    ]
   },
@@ -649,189 +741,446 @@
      "entities": [
       [
        "Hyundai Palisade",
-       1
+       1,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
       ],
       [
        "기아 쏘렌토",
-       2
+       2,
+       "98503007-7068-4478-97e8-6a4a07d459d3"
       ],
       [
        "현대 싼타페",
-       3
+       3,
+       "6d1fb97a-cc76-4514-90e0-75e7b9f089c4"
       ],
       [
        "기아 카니발",
-       4
+       4,
+       "66e61a3f-45d5-4be2-8bc2-ae8cbf20ad09"
       ],
       [
        "Kia EV9",
-       5
+       5,
+       "dfe428b5-6983-4140-8a48-69393cdae58b"
       ],
       [
        "현대 아이오닉 9",
-       6
+       6,
+       "89727cb5-48eb-4136-85f5-16ef3f45d6fd"
       ],
       [
        "BMW X7",
-       7
+       7,
+       "5f228ac8-28d8-44f4-949f-829422707b2c"
       ],
       [
        "Audi Q7",
-       8
+       8,
+       "beb009b9-a875-4985-903c-25db10b37457"
       ],
       [
        "볼보 XC90",
-       9
+       9,
+       "506a79fe-0f8f-4225-98b9-6341a0da2661"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
      "entities": [
       [
        "Hyundai Palisade",
-       1
+       1,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
       ],
       [
        "기아 쏘렌토",
-       2
+       2,
+       "98503007-7068-4478-97e8-6a4a07d459d3"
       ],
       [
        "현대 싼타페",
-       3
+       3,
+       "6d1fb97a-cc76-4514-90e0-75e7b9f089c4"
       ],
       [
        "Ford Explorer",
-       4
+       4,
+       "ca25fd2d-75bc-40a9-a1c7-0968bd2f5d9c"
       ],
       [
        "볼보 XC90",
-       5
+       5,
+       "506a79fe-0f8f-4225-98b9-6341a0da2661"
       ],
       [
        "Kia EV9",
-       6
+       6,
+       "dfe428b5-6983-4140-8a48-69393cdae58b"
       ],
       [
        "현대 아이오닉 9",
-       7
+       7,
+       "89727cb5-48eb-4136-85f5-16ef3f45d6fd"
       ],
       [
        "기아 카니발",
-       8
+       8,
+       "66e61a3f-45d5-4be2-8bc2-ae8cbf20ad09"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "openai/gpt-6-luna",
      "entities": [
       [
        "Hyundai Palisade Hybrid",
-       1
+       1,
+       "d6e43b9f-01cd-472c-8b2e-cc8d54368e55"
       ],
       [
        "Kia EV9",
-       2
+       2,
+       "dfe428b5-6983-4140-8a48-69393cdae58b"
       ],
       [
        "볼보 XC90",
-       3
+       3,
+       "506a79fe-0f8f-4225-98b9-6341a0da2661"
       ],
       [
        "현대 아이오닉 9",
-       4
+       4,
+       "89727cb5-48eb-4136-85f5-16ef3f45d6fd"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
      "entities": [
       [
        "Hyundai Palisade",
-       1
+       1,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
       ],
       [
        "폭스바겐 아틀라스",
-       2
+       2,
+       "52a99bef-225f-4ef2-a0e1-da1e2553847b"
       ],
       [
        "Kia EV9",
-       3
+       3,
+       "dfe428b5-6983-4140-8a48-69393cdae58b"
       ],
       [
        "현대 아이오닉 9",
-       4
+       4,
+       "89727cb5-48eb-4136-85f5-16ef3f45d6fd"
       ],
       [
        "BMW X7",
-       5
+       5,
+       "5f228ac8-28d8-44f4-949f-829422707b2c"
       ],
       [
        "벤츠 GLS",
-       6
+       6,
+       "41393e62-fdeb-45d5-a39e-e4b1702f405d"
       ],
       [
        "Audi Q7",
-       7
+       7,
+       "beb009b9-a875-4985-903c-25db10b37457"
       ],
       [
        "기아 카니발",
-       8
+       8,
+       "66e61a3f-45d5-4be2-8bc2-ae8cbf20ad09"
       ]
      ],
      "hits": [
       "전폭"
-     ]
+     ],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-mode",
      "entities": [
       [
        "2026 카니발 하이리무진 하이브리드",
-       1
+       1,
+       "23953199-1868-46ab-ba3b-bf77da8a31b5"
       ],
       [
        "시그니처 7인승",
-       2
+       2,
+       "a2bc2697-1306-47c0-8620-3f0e3bc9074c"
       ],
       [
        "하이루프 노블레스",
-       3
+       3,
+       "14a44688-159a-4521-bf20-ac7e7f31a3bd"
       ]
      ],
      "hits": [
       "mm",
       "전고"
-     ]
+     ],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-overview",
      "entities": [
       [
        "포드 올 뉴 익스페디션",
-       1
+       1,
+       "110c1bee-8443-4ffb-a897-6f6fe5c40c03"
       ],
       [
        "쉐보레 트래버스",
-       2
+       2,
+       "a8959e38-b87d-483e-adcb-d85103089685"
       ],
       [
        "Hyundai Palisade",
-       3
+       3,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
       ],
       [
        "제네시스 GV80",
-       4
+       4,
+       "7db4c081-aef1-458d-a1cc-d4457581c83c"
       ],
       [
        "현대 싼타페",
-       5
+       5,
+       "6d1fb97a-cc76-4514-90e0-75e7b9f089c4"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": [
+      "차량 구매 시에는 주차 환경, 뒷문 열림 각도, 그리고 실제 적재 공간을 직접 확인하는 것이 중요합니다."
+     ]
+    }
+   ]
+  },
+  "2026-12-27": {
+   "methodology_version": "7.3",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
+      ],
+      [
+       "Kia EV9",
+       2,
+       "dfe428b5-6983-4140-8a48-69393cdae58b"
+      ],
+      [
+       "현대 아이오닉 9",
+       3,
+       "89727cb5-48eb-4136-85f5-16ef3f45d6fd"
+      ],
+      [
+       "기아 모하비",
+       4,
+       "9db9605e-627f-41dc-b50b-1ad74fc527b5"
+      ],
+      [
+       "기아 카니발",
+       5,
+       "66e61a3f-45d5-4be2-8bc2-ae8cbf20ad09"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
+      ],
+      [
+       "Kia EV9",
+       2,
+       "dfe428b5-6983-4140-8a48-69393cdae58b"
+      ],
+      [
+       "기아 카니발",
+       3,
+       "66e61a3f-45d5-4be2-8bc2-ae8cbf20ad09"
+      ],
+      [
+       "BMW X7",
+       4,
+       "5f228ac8-28d8-44f4-949f-829422707b2c"
+      ],
+      [
+       "벤츠 GLS",
+       5,
+       "41393e62-fdeb-45d5-a39e-e4b1702f405d"
+      ],
+      [
+       "볼보 XC90",
+       6,
+       "506a79fe-0f8f-4225-98b9-6341a0da2661"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
+      ],
+      [
+       "폭스바겐 아틀라스",
+       2,
+       "52a99bef-225f-4ef2-a0e1-da1e2553847b"
+      ],
+      [
+       "Toyota Highlander Hybrid",
+       3,
+       "c35f9d3b-af1a-41d0-ae04-c07f873c759a"
+      ],
+      [
+       "제네시스 GV80",
+       4,
+       "7db4c081-aef1-458d-a1cc-d4457581c83c"
+      ],
+      [
+       "BMW X5 7인승",
+       5,
+       "72252c67-3b5c-4560-8471-cabfe45e0881"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "Hyundai Palisade",
+       1,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
+      ],
+      [
+       "Kia EV9",
+       2,
+       "dfe428b5-6983-4140-8a48-69393cdae58b"
+      ],
+      [
+       "현대 아이오닉 9",
+       3,
+       "89727cb5-48eb-4136-85f5-16ef3f45d6fd"
+      ],
+      [
+       "폭스바겐 아틀라스",
+       4,
+       "52a99bef-225f-4ef2-a0e1-da1e2553847b"
+      ],
+      [
+       "Audi Q7",
+       5,
+       "beb009b9-a875-4985-903c-25db10b37457"
+      ],
+      [
+       "벤츠 GLS",
+       6,
+       "41393e62-fdeb-45d5-a39e-e4b1702f405d"
+      ],
+      [
+       "BMW X7",
+       7,
+       "5f228ac8-28d8-44f4-949f-829422707b2c"
+      ]
+     ],
+     "hits": [
+      "mm"
+     ],
+     "parking": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "2026 카니발 하이리무진 하이브리드",
+       1,
+       "23953199-1868-46ab-ba3b-bf77da8a31b5"
+      ]
+     ],
+     "hits": [
+      "mm",
+      "kg",
+      "중량",
+      "전고"
+     ],
+     "parking": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "포드 올 뉴 익스페디션",
+       1,
+       "110c1bee-8443-4ffb-a897-6f6fe5c40c03"
+      ],
+      [
+       "쉐보레 트래버스",
+       2,
+       "a8959e38-b87d-483e-adcb-d85103089685"
+      ],
+      [
+       "Hyundai Palisade",
+       3,
+       "7162e686-609d-428f-b7ee-0ec893c2fa9b"
+      ],
+      [
+       "기아 쏘렌토",
+       4,
+       "98503007-7068-4478-97e8-6a4a07d459d3"
+      ],
+      [
+       "제네시스 GV80",
+       5,
+       "7db4c081-aef1-458d-a1cc-d4457581c83c"
+      ],
+      [
+       "싼타페 7인승",
+       6,
+       "83cebbaf-08b5-4795-a5d5-cee2b66fcf00"
+      ]
+     ],
+     "hits": [],
+     "parking": []
     }
    ]
   }

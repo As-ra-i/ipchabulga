@@ -4,7 +4,7 @@
 // 배포 주소가 바뀌면 SITE_URL=https://... 을 앞에 붙인다.
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath, pathToFileURL } from 'node:url';
 import '../web/core.js'; import { openChrome } from './chrome.mjs';
-const { fmt, shortName, STD, quote: said, weekName, genrank, changes, DIMS, judge, words, shape } = globalThis.PARKING_CORE;
+const { fmt, shortName, STD, weekName, genrank, genrankCar, said, changes, DIMS, judge, words, shape } = globalThis.PARKING_CORE;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), OUT = path.join(ROOT, 'docs'), WEB = path.join(ROOT, 'web');
 const SITE = (process.env.SITE_URL || 'https://as-ra-i.github.io/ipchabulga/').replace(/\/?$/, '/');
 const B = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/bundle.json'), 'utf8')), M = B.meta, S = B.standards, BASE = 'legacy_medium';
@@ -65,6 +65,7 @@ ${body}
 `);
 }
 const srcLine = q => `<p class="src">출처: <a href="${genrank(q.slug)}">GenRank.com ‘${esc(q.text)}’</a>, ${weekName(M.latest_week)} 측정</p>`;
+const quotes = l => `<ul class="quotes">${l.map(x => `<li><b>${x.ai}, ${shortName(x.car)}</b> <b class="v-${x.v}">${LABEL[x.v]}</b><p>“${esc(said(x.text))}”</p></li>`).join('')}</ul>`;
 const dot = v => `<span class="dot ${v}"></span>`;
 const src = (q, extra = '') => `<h2>근거</h2><ul class="sources">${q ? `<li><a href="${genrank(q.slug)}">GenRank.com ‘${esc(q.text)}’ 원문</a><span>4주 답변 ${q.ok_4w}편 중 ‘기계식’을 언급한 답변은 ${q.mech_4w}편이에요.</span></li>` : ''}${extra}
 <li><a href="https://www.genrank.com/ko-kr/methodology">GenRank.com 측정 방법</a></li><li><a href="https://www.law.go.kr/법령/주차장법시행규칙">국토교통부 주차장법 시행규칙 제16조의2</a><span>${STD[BASE].name}: ${STD[BASE].law}</span></li></ul>`;
@@ -75,18 +76,19 @@ for (const q of B.questions) {
   const count = !pass.length ? `${n}대 모두 못 들어가요` : pass.length === n ? `${n}대 모두 들어가요` : `${n}대 중 ${pass.length}대만 들어가요`;
   const p = `q/${q.slug}/`, og = `q-${q.slug}`, title = `${q.text}: AI 추천 ${count} | 입차불가`;
   const desc = `‘${q.text}’에 AI ${q.ok_latest}곳이 추천한 차를 구축 중형 기계식주차장(높이 1,550mm, 너비 1,900mm, 1,850kg)과 대조했어요. 1위 ${shortName(top.name)}: ${w.call}.`;
-  const quote = said(M.latest_week, q.slug, top.name);
+  const kind = list.filter(c => c.easy), nope = kind.filter(c => c.j.v === 'no');
   ogs.push({ og, v: top.j.v, small: `‘${q.text}’`, big: `AI 추천 ${count}`, sub: `1위 ${shortName(top.name)}, ${w.big}`, car: top.name });
   page({ p, title, desc, og,
     graph: [{ '@type': 'WebPage', name: title, description: desc, url: SITE + p, inLanguage: 'ko', dateModified: M.collected_at, isBasedOn: genrank(q.slug) },
       { '@type': 'ItemList', name: `${q.text} AI 추천 차`, numberOfItems: n, itemListElement: list.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, url: `${SITE}car/${ID[c.name]}/` })) }, crumbs(['입차불가', ''], [q.text, p])],
     body: `<h1>‘${esc(q.text)}’<br>AI가 추천한 차, 주차타워에 들어갈까요?</h1>
-<p class="lead">구축 중형 주차타워에는 <b class="${pass.length ? '' : 'red'}">${count}.</b>${tight ? ` 그중 ${tight}대는 턱걸이예요.` : ''} 가장 많이 추천된 ${shortName(top.name)}의 판정은 ‘${w.big}’예요.${quote ? ` ${quote}` : ''}</p>
+<p class="lead">구축 중형 주차타워에는 <b class="${pass.length ? '' : 'red'}">${count}.</b>${tight ? ` 그중 ${tight}대는 턱걸이예요.` : ''} 가장 많이 추천된 ${shortName(top.name)}의 판정은 ‘${w.big}’예요.${top.easy ? ` 그런데 AI ${top.easy.length}곳은 이 차가 주차하기 편하다고 했어요.` : ''}</p>
 <figure>${drawing(top.name, 420, 330)}<figcaption class="v-${top.j.v}">${shortName(top.name)}, ${w.call}</figcaption></figure>
 <a class="cta" href="../../${esc(appHash(q.slug, top.name))}">${shortName(top.name)} 직접 밀어 넣어 보기</a>
 <h2>AI ${q.ok_latest}곳이 추천한 ${n}대</h2>${srcLine(q)}
 <table><thead><tr><th scope="col">차</th>${DIMS.map(d => `<th scope="col">${d.ko}</th>`).join('')}</tr></thead><tbody><tr><th scope="row"><b>제한</b></th>${DIMS.map(d => `<td><b>${fmt(S[BASE][d.k])}</b></td>`).join('')}</tr>
 ${list.map(c => `<tr><th scope="row">${dot(c.j.v)}<a href="../../car/${ID[c.name]}/">${shortName(c.name)}</a><small>${c.votes}곳, ${LABEL[c.j.v]}</small></th>${c.j.rows.map(r => `<td class="${r.v}">${fmt(r.val)}${r.v === 'no' ? `<small>+${fmt(r.over)}</small>` : r.heavy ? `<small>최대 ${fmt(c.j.m.weight_max)}</small>` : ''}</td>`).join('')}</tr>`).join('\n')}</tbody></table>
+${kind.length ? `<h2>주차하기 편하다고 한 답변</h2><p class="note">${kind.length}대가 이런 말을 들었고, 그중 ${nope.length}대는 구축 중형에 못 들어가요.</p>${quotes(kind.flatMap(c => c.easy.map(x => ({ ...x, car: c.name, v: c.j.v }))))}${srcLine(q)}` : ''}
 <h2>지난주와 달라진 추천</h2>${(() => { const ch = changes(q), row = (c, t) => { const x = J(c.name); return `<li><span>${dot(x.v)}<a href="../../car/${ID[c.name]}/">${shortName(c.name)}</a><small>${words(x).big}</small></span><b>${t}</b></li>`; };
       return `<p class="note">${weekName(M.prev_week)}와 ${weekName(M.latest_week)}의 답변을 견줬어요.${ch.added.length + ch.gone.length ? '' : ' 추천된 차가 같아요.'}</p><ul class="lines">${ch.added.map(c => row(c, '새로 추천')).join('')}${ch.gone.map(c => row(c, '빠짐')).join('')}</ul>`; })()}
 <h2>주차타워별로 들어가는 차</h2><ul class="lines">${Object.keys(S).map(k => { const c = list.filter(x => J(x.name, k).v !== 'no').length; return `<li><span>${STD[k].name}<small>높이 ${fmt(S[k].height)} 너비 ${fmt(S[k].width)}mm, ${fmt(S[k].weight)}kg</small></span><b>${n}대 중 ${c}대</b></li>`; }).join('')}</ul>
@@ -112,15 +114,16 @@ for (const n of cars) {
 <h2>규격별 판정</h2><ul class="lines">${Object.keys(S).map(k => { const x = J(n, k); return `<li><span>${dot(x.v)}${STD[k].name}<small>${words(x).call}</small></span><b class="v-${x.v}">${LABEL[x.v]}</b></li>`; }).join('')}</ul>
 <h2>${s}의 크기와 무게</h2><ul class="lines">${DIMS.map(d => `<li><span>${d.ko}</span><b>${fmt(m[d.k])}${d.k === 'weight' && m.weight_max > m.weight ? `~${fmt(m.weight_max)}` : ''}${d.u}</b></li>`).join('')}</ul>
 <h2>이 차를 추천한 질문</h2><p class="src">출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a>, ${weekName(M.latest_week)} 측정</p><ul class="lines">${asked.map(x => `<li><span><a href="../../q/${x.q.slug}/">${esc(x.q.text)}</a><small><a href="${genrank(x.q.slug)}">GenRank.com 원문</a></small></span><b>AI ${x.q.ok_latest}곳 중 ${x.votes}곳</b></li>`).join('')}</ul>
+${(() => { const l = asked.flatMap(x => (x.q.cars_latest.find(c => c.name === n).easy || []).map(e => ({ ...e, car: n, v: j.v }))); return l.length ? `<h2>AI는 이 차의 주차를 이렇게 말했어요</h2>${quotes(l)}<p class="src">출처: 위 질문들의 GenRank.com 답변, ${weekName(M.latest_week)} 측정</p>` : ''; })()}
 <h2>길이가 비슷하고 구축 중형에 들어가는 차</h2><ul class="tags">${near.map(x => `<li><a href="../${ID[x]}/">${esc(x)}</a></li>`).join('')}</ul>
-${src(asked[0]?.q)}` });
+${src(asked[0]?.q, m.entity ? `<li><a href="${genrankCar(m)}">GenRank.com의 ${esc(n)} 자료</a><span>이 차가 AI 답변에 얼마나 나오는지 볼 수 있어요.</span></li>` : '')}` });
 }
 
 /* ───────── 메인 ───────── */
 {
   let h = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
   const title = h.match(/<title>(.*?)<\/title>/)[1], desc = h.match(/name="description" content="(.*?)"/)[1];
-  ogs.push({ og: 'index', v: 'no', small: 'AI가 추천한 차,', big: '계약 전에 주차타워에 넣어 보세요', sub: `AI 답변 중 기계식 주차 언급은 ${pctMech}%, 추천 차의 ${rate}%는 구축 중형 입차불가`, car: '기아 레이', plain: true });
+  ogs.push({ og: 'index', v: 'no', small: 'AI가 추천한 차,', big: '계약 전에 주차타워에 넣어 보세요', sub: `AI가 주차하기 편하다고 한 추천 ${M.easy_4w}번 중 ${M.easy_fail_4w}번은 구축 중형 입차불가`, car: '기아 레이', plain: true });
   const graph = [{ '@type': 'WebApplication', name: '입차불가', url: SITE, description: desc, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any', inLanguage: 'ko', offers: { '@type': 'Offer', price: 0, priceCurrency: 'KRW' } },
     { '@type': 'Dataset', name: 'AI 추천 차의 기계식주차장 입차 판정', description: `자동차 추천 질문 ${M.total_questions}개의 AI 답변 ${M.total_ok_responses}편과 ${M.total_models}개 차종 제원을 기계식주차장 규격 5가지와 대조한 자료`, url: SITE, dateModified: M.collected_at, temporalCoverage: `${M.weeks[0]}/${M.latest_week}`, isBasedOn: 'https://www.genrank.com/ko-kr/methodology', distribution: { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: SITE + 'data/bundle.json' } }];
   const nav = `<nav class="links" aria-label="모든 판정"><h2>질문별 판정</h2><p class="note">AI 답변 출처: GenRank.com, ${weekName(M.latest_week)} 측정</p><ul class="lines">${B.questions.map(q => `<li><a href="q/${q.slug}/">${esc(q.text)}</a><a class="orig" href="${genrank(q.slug)}">GenRank.com 원문</a></li>`).join('')}</ul><h2>차종별 판정</h2><ul class="tags">${cars.map(n => `<li><a href="car/${ID[n]}/">${esc(n)}</a></li>`).join('')}</ul></nav>`;

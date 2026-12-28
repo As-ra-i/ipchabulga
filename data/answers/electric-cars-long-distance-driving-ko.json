@@ -307,168 +307,207 @@
      "entities": [
       [
        "현대 더 뉴 아이오닉6 롱레인지",
-       1
+       1,
+       "b520cea0-b3ff-4737-ae61-2f42bdd22651"
       ],
       [
        "기아 EV6 롱레인지",
-       2
+       2,
+       "af39ea96-a964-46e8-81b6-906c1016f342"
       ],
       [
        "테슬라 모델 Y Long Range",
-       3
+       3,
+       "99598cc8-5e96-4153-b387-c3f5f22c346f"
       ],
       [
        "BYD 씨라이언 7",
-       4
+       4,
+       "239bdbc3-ff20-453b-85af-343d697f0eed"
       ],
       [
        "Kia EV9",
-       5
+       5,
+       "dfe428b5-6983-4140-8a48-69393cdae58b"
       ],
       [
        "현대 아이오닉 9",
-       6
+       6,
+       "89727cb5-48eb-4136-85f5-16ef3f45d6fd"
       ],
       [
        "루시드 에어 그랜드 투어링",
-       7
+       7,
+       "c051e01d-ac3a-4f5a-98e7-6e523f3606d1"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
      "entities": [
       [
        "현대 아이오닉 6",
-       1
+       1,
+       "2a6523e9-0e89-48c8-84d5-a4b0c867bb47"
       ],
       [
        "기아 EV6",
-       2
+       2,
+       "baf80e29-e912-4c40-9b33-09c202440b16"
       ],
       [
        "현대 아이오닉 5",
-       3
+       3,
+       "2885fe11-d137-41b6-b942-0c5f6a0fc343"
       ],
       [
        "Tesla Model 3",
-       4
+       4,
+       "105ace52-bd17-4232-9aec-8a9fbfd99c45"
       ],
       [
        "테슬라 Model Y",
-       5
+       5,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "슈퍼차저",
-       6
+       6,
+       "1ee99b9c-ac05-4c14-b2c2-27bfffbaf0ed"
       ],
       [
        "BMW iX3",
-       7
+       7,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "openai/gpt-6-luna",
      "entities": [
       [
        "현대 아이오닉 6 롱레인지 2WD",
-       1
+       1,
+       "e346d891-e48a-4f05-b285-b0e662c12477"
       ],
       [
        "Tesla Model 3 Premium Long Range RWD",
-       2
+       2,
+       "291e36a7-59d0-4e07-94f8-38c5e8f061a4"
       ],
       [
        "기아 EV6 롱레인지 2WD",
-       3
+       3,
+       "bee58027-1e18-457f-bf69-0a5edca21dac"
       ],
       [
        "현대 아이오닉 9 항속형 2WD",
-       4
+       4,
+       "59a27256-a0ed-4422-94eb-5e79fba129f3"
       ],
       [
        "기아 EV9 롱레인지 2WD",
-       5
+       5,
+       "8a098ebf-cd73-450f-b3e0-b0b9488efe24"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
      "entities": [
       [
        "현대 더 뉴 아이오닉6 롱레인지",
-       1
+       1,
+       "b520cea0-b3ff-4737-ae61-2f42bdd22651"
       ],
       [
        "Kia EV4 Long Range",
-       2
+       2,
+       "3b01974b-2d40-4a02-a5b0-99a2c862ebfb"
       ],
       [
        "Tesla Model 3",
-       3
+       3,
+       "105ace52-bd17-4232-9aec-8a9fbfd99c45"
       ],
       [
        "기아 EV6",
-       4
+       4,
+       "baf80e29-e912-4c40-9b33-09c202440b16"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-mode",
      "entities": [
       [
        "현대 더 뉴 아이오닉6 롱레인지",
-       1
+       1,
+       "b520cea0-b3ff-4737-ae61-2f42bdd22651"
       ],
       [
        "캐딜락 에스컬레이드 IQ",
-       2
+       2,
+       "c7271874-a92b-481d-bd31-e14f198caf18"
       ],
       [
        "Tesla Model 3 Premium Long Range RWD",
-       3
+       3,
+       "291e36a7-59d0-4e07-94f8-38c5e8f061a4"
       ],
       [
        "기아 EV4 롱레인지 2WD·17인치",
-       4
+       4,
+       "1792915a-3e71-4eda-b92b-4e3388c794ae"
       ],
       [
        "기아 EV9 롱레인지 2WD",
-       5
+       5,
+       "8a098ebf-cd73-450f-b3e0-b0b9488efe24"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-overview",
      "entities": [
       [
        "캐딜락 에스컬레이드 IQ",
-       1
+       1,
+       "c7271874-a92b-481d-bd31-e14f198caf18"
       ],
       [
        "BMW iX3",
-       2
+       2,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
       ],
       [
        "현대 더 뉴 아이오닉6 롱레인지",
-       3
+       3,
+       "b520cea0-b3ff-4737-ae61-2f42bdd22651"
       ],
       [
        "테슬라 모델 Y L",
-       4
+       4,
+       "45c14202-68f4-426d-b789-b2c75ac843c8"
       ],
       [
        "Kia EV4 Long Range",
-       5
+       5,
+       "3b01974b-2d40-4a02-a5b0-99a2c862ebfb"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     }
    ]
   },
@@ -488,204 +527,252 @@
      "entities": [
       [
        "현대 아이오닉 6 롱레인지",
-       1
+       1,
+       "fdea284e-7342-423b-af35-6739509abd7b"
       ],
       [
        "기아 EV6 롱레인지",
-       2
+       2,
+       "af39ea96-a964-46e8-81b6-906c1016f342"
       ],
       [
        "테슬라 모델3 롱레인지",
-       3
+       3,
+       "118fddd8-cc83-44dd-a1ca-3ae42d77e2ad"
       ],
       [
        "테슬라 모델 Y Long Range",
-       4
+       4,
+       "99598cc8-5e96-4153-b387-c3f5f22c346f"
       ],
       [
        "루시드 에어",
-       5
+       5,
+       "6178533d-0539-4fb5-9ac0-b1a55f86f250"
       ],
       [
        "쉐보레 실버라도 EV (Max Range)",
-       6
+       6,
+       "1d33c282-e2ad-47f5-a2a5-1f0f272d3fb1"
       ],
       [
        "BMW iX3",
-       7
+       7,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
       ],
       [
        "기아 EV9 롱레인지 2WD",
-       8
+       8,
+       "8a098ebf-cd73-450f-b3e0-b0b9488efe24"
       ],
       [
        "루시드 에어 그랜드 투어링",
-       9
+       9,
+       "c051e01d-ac3a-4f5a-98e7-6e523f3606d1"
       ],
       [
        "쉐보레 실버라도 EV 맥스 레인지",
-       10
+       10,
+       "9276bf12-c021-4d59-980d-c31a75171942"
       ],
       [
        "리비안 R1T",
-       11
+       11,
+       "6cdcfc93-fc9b-47b4-8162-05f27499801a"
       ],
       [
        "리비안 R1S",
-       12
+       12,
+       "415f77b9-f510-4daa-b279-9e21f7d26747"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
      "entities": [
       [
        "현대 아이오닉 6 롱레인지",
-       1
+       1,
+       "fdea284e-7342-423b-af35-6739509abd7b"
       ],
       [
        "기아 EV6",
-       2
+       2,
+       "baf80e29-e912-4c40-9b33-09c202440b16"
       ],
       [
        "현대 아이오닉 5 롱레인지",
-       3
+       3,
+       "b63cc75d-a35f-4109-9fb9-f8903485da9b"
       ],
       [
        "테슬라 모델 S (롱레인지)",
-       4
+       4,
+       "8bfdd3b9-cfc5-414e-8f96-0312207ac236"
       ],
       [
        "테슬라 모델3 롱레인지",
-       5
+       5,
+       "118fddd8-cc83-44dd-a1ca-3ae42d77e2ad"
       ],
       [
        "메르세데스-벤츠 EQS",
-       6
+       6,
+       "68e6716e-bb20-4174-820f-ad3e913fd2a0"
       ],
       [
        "루시드 에어",
-       7
+       7,
+       "6178533d-0539-4fb5-9ac0-b1a55f86f250"
       ],
       [
        "슈퍼차저",
-       8
+       8,
+       "1ee99b9c-ac05-4c14-b2c2-27bfffbaf0ed"
       ],
       [
        "E-pit 충전소",
-       9
+       9,
+       "a5affa9e-94ad-412f-9220-695db4759e5d"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "openai/gpt-6-luna",
      "entities": [
       [
        "현대 아이오닉 6 롱레인지, 2WD, 18인치",
-       1
+       1,
+       "272856cc-f382-4354-8320-87e6a0dee950"
       ],
       [
        "기아 EV6 롱레인지 2WD 19인치",
-       2
+       2,
+       "86a2fc8b-bb4e-4251-b16f-99815c711a00"
       ],
       [
        "테슬라 모델 3 롱레인지 RWD",
-       3
+       3,
+       "11fcf28c-4479-4e16-81cd-0624f0a1c789"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
      "entities": [
       [
        "현대 더 뉴 아이오닉6 롱레인지",
-       1
+       1,
+       "b520cea0-b3ff-4737-ae61-2f42bdd22651"
       ],
       [
        "기아 EV6",
-       2
+       2,
+       "baf80e29-e912-4c40-9b33-09c202440b16"
       ],
       [
        "테슬라 모델3 롱레인지",
-       3
+       3,
+       "118fddd8-cc83-44dd-a1ca-3ae42d77e2ad"
       ],
       [
        "기아 EV4",
-       4
+       4,
+       "5e4bc658-4117-4fea-bded-7e65e0fa94b5"
       ],
       [
        "폴스타 2 롱레인지",
-       5
+       5,
+       "5471c5fb-4b51-468a-940e-8a850c143673"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-mode",
      "entities": [
       [
        "Kia EV3 Long Range",
-       1
+       1,
+       "11236d86-3379-4b2d-b585-13f466132fea"
       ],
       [
        "테슬라 모델3 롱레인지",
-       2
+       2,
+       "118fddd8-cc83-44dd-a1ca-3ae42d77e2ad"
       ],
       [
        "현대 아이오닉 6",
-       3
+       3,
+       "2a6523e9-0e89-48c8-84d5-a4b0c867bb47"
       ],
       [
        "테슬라 Model Y",
-       4
+       4,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "EV3 롱레인지 에어",
-       5
+       5,
+       "e56fecfc-431a-4693-9ef5-7bf54131b16b"
       ],
       [
        "테슬라 모델 Y 프리미엄 롱레인지",
-       6
+       6,
+       "19dcfe8a-4509-4c41-bdd9-56b284378d40"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-overview",
      "entities": [
       [
        "현대 더 뉴 아이오닉6 롱레인지",
-       1
+       1,
+       "b520cea0-b3ff-4737-ae61-2f42bdd22651"
       ],
       [
        "테슬라 모델 Y L",
-       2
+       2,
+       "45c14202-68f4-426d-b789-b2c75ac843c8"
       ],
       [
        "캐딜락 에스컬레이드 IQ",
-       3
+       3,
+       "c7271874-a92b-481d-bd31-e14f198caf18"
       ],
       [
        "현대 아이오닉 9",
-       4
+       4,
+       "89727cb5-48eb-4136-85f5-16ef3f45d6fd"
       ],
       [
        "현대 아이오닉 5",
-       5
+       5,
+       "2885fe11-d137-41b6-b942-0c5f6a0fc343"
       ],
       [
        "BYD Dolphin",
-       6
+       6,
+       "b9e74386-5a38-4e6c-ba3c-058b999f2320"
       ],
       [
        "현대 캐스퍼 일렉트릭",
-       7
+       7,
+       "0d8d4d71-65b7-4fd6-a1cd-751e59fafd36"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     }
    ]
   },
@@ -705,212 +792,519 @@
      "entities": [
       [
        "현대 더 뉴 아이오닉6 롱레인지",
-       1
+       1,
+       "b520cea0-b3ff-4737-ae61-2f42bdd22651"
       ],
       [
        "테슬라 모델 Y L",
-       2
+       2,
+       "45c14202-68f4-426d-b789-b2c75ac843c8"
       ],
       [
        "Model 3 롱레인지",
-       3
+       3,
+       "782d8fcd-f7d4-4714-9247-190bf79f5ae1"
       ],
       [
        "현대 더 뉴 아이오닉 6 롱레인지 2WD·18인치",
-       4
+       4,
+       "6a8978a5-b3e9-450a-84bb-4aa4a4286f78"
       ],
       [
        "테슬라 모델 Y L Premium",
-       5
+       5,
+       "fc9ab8a4-bd90-4bdd-bc1c-348b4e831220"
       ],
       [
        "Tesla Model 3 Premium Long Range RWD",
-       6
+       6,
+       "291e36a7-59d0-4e07-94f8-38c5e8f061a4"
       ],
       [
        "기아 EV4 롱레인지 2WD·17인치",
-       7
+       7,
+       "1792915a-3e71-4eda-b92b-4e3388c794ae"
       ],
       [
        "현대 아이오닉 9 2WD 19인치",
-       8
+       8,
+       "3a8e3af4-17c3-443d-975e-5d3317fdf691"
       ],
       [
        "기아 EV9 롱레인지 후륜구동 19인치",
-       9
+       9,
+       "34129318-df9a-4df7-9638-f566e2639aee"
       ],
       [
        "기아 EV3 롱레인지 17인치",
-       10
+       10,
+       "70e34876-409d-4a0c-a03a-dcb8a282bd62"
       ],
       [
        "기아 더 뉴 EV6 롱레인지 2WD 19인치",
-       11
+       11,
+       "c9834256-3dac-4bcb-a6ce-0834571c4ea5"
       ],
       [
        "루시드 에어 그랜드 투어링",
-       12
+       12,
+       "c051e01d-ac3a-4f5a-98e7-6e523f3606d1"
       ],
       [
        "쉐보레 실버라도 EV (Max Range)",
-       13
+       13,
+       "1d33c282-e2ad-47f5-a2a5-1f0f272d3fb1"
       ],
       [
        "슈퍼차저",
-       14
+       14,
+       "1ee99b9c-ac05-4c14-b2c2-27bfffbaf0ed"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "google/gemini-3.5-flash-lite",
      "entities": [
       [
        "현대 아이오닉 6 롱레인지 2WD",
-       1
+       1,
+       "e346d891-e48a-4f05-b285-b0e662c12477"
       ],
       [
        "Tesla Model 3",
-       2
+       2,
+       "105ace52-bd17-4232-9aec-8a9fbfd99c45"
       ],
       [
        "테슬라 Model Y",
-       3
+       3,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
       ],
       [
        "BMW iX3",
-       4
+       4,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
       ],
       [
        "BMW i4",
-       5
+       5,
+       "6a2a0d8f-b126-4c41-a7cb-b75957f259f4"
       ],
       [
        "현대 아이오닉 5",
-       6
+       6,
+       "2885fe11-d137-41b6-b942-0c5f6a0fc343"
       ],
       [
        "기아 EV6",
-       7
+       7,
+       "baf80e29-e912-4c40-9b33-09c202440b16"
       ],
       [
        "메르세데스-벤츠 EQS",
-       8
+       8,
+       "68e6716e-bb20-4174-820f-ad3e913fd2a0"
       ],
       [
        "메르세데스-벤츠 EQE",
-       9
+       9,
+       "a8aa6feb-5d3a-446a-861b-b2eff28e7d22"
       ],
       [
        "캐딜락 에스컬레이드 IQ",
-       10
+       10,
+       "c7271874-a92b-481d-bd31-e14f198caf18"
       ],
       [
        "슈퍼차저",
-       11
+       11,
+       "1ee99b9c-ac05-4c14-b2c2-27bfffbaf0ed"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "openai/gpt-6-luna",
      "entities": [
       [
        "현대 더 뉴 아이오닉6 롱레인지",
-       1
+       1,
+       "b520cea0-b3ff-4737-ae61-2f42bdd22651"
       ],
       [
        "Tesla Model 3 Premium Long Range RWD",
-       2
+       2,
+       "291e36a7-59d0-4e07-94f8-38c5e8f061a4"
       ],
       [
        "기아 EV4 롱레인지 2WD",
-       3
+       3,
+       "08a315df-46f2-43bb-99d2-be47f9569852"
       ],
       [
        "테슬라 모델 Y L",
-       4
+       4,
+       "45c14202-68f4-426d-b789-b2c75ac843c8"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/google-ai-overview",
      "entities": [
       [
        "현대 더 뉴 아이오닉6 롱레인지",
-       1
+       1,
+       "b520cea0-b3ff-4737-ae61-2f42bdd22651"
       ],
       [
        "기아 EV4 (롱레인지 에어)",
-       2
+       2,
+       "c8fbbaf4-5f3f-4de0-babd-401ef68bd233"
       ],
       [
        "테슬라 모델 Y (롱레인지 / L AWD)",
-       3
+       3,
+       "bcba620a-41e0-4ce5-87dc-5d2ace9654e3"
       ],
       [
        "기아 EV6 롱레인지",
-       4
+       4,
+       "af39ea96-a964-46e8-81b6-906c1016f342"
       ],
       [
        "BMW iX xDrive50",
-       5
+       5,
+       "3161f2c6-2b22-4f6a-bb34-b0702a37bfc3"
       ],
       [
        "캐딜락 에스컬레이드 IQ",
-       6
+       6,
+       "c7271874-a92b-481d-bd31-e14f198caf18"
       ],
       [
        "BMW iX xDrive50 SE",
-       7
+       7,
+       "fa125c1a-6db5-42de-ba57-a535d3dc398f"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-mode",
      "entities": [
       [
        "Genesis Electrified G80",
-       1
+       1,
+       "664bce2a-ce0d-486e-a726-097ecf1f8e1c"
       ],
       [
        "코나 일렉트릭",
-       2
+       2,
+       "dd07e914-ce94-42b1-b564-ba0ca5776ba1"
       ],
       [
        "기아 레이 EV",
-       3
+       3,
+       "85458760-6f5b-4201-b979-76d3b6e7df5e"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
     },
     {
      "model_id": "serpapi/naver-ai-overview",
      "entities": [
       [
        "캐딜락 에스컬레이드 IQ",
-       1
+       1,
+       "c7271874-a92b-481d-bd31-e14f198caf18"
       ],
       [
        "BMW iX3",
-       2
+       2,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
       ],
       [
        "현대 더 뉴 아이오닉6 롱레인지",
-       3
+       3,
+       "b520cea0-b3ff-4737-ae61-2f42bdd22651"
       ],
       [
        "테슬라 모델 Y L",
-       4
+       4,
+       "45c14202-68f4-426d-b789-b2c75ac843c8"
       ],
       [
        "현대 아이오닉 9",
-       5
+       5,
+       "89727cb5-48eb-4136-85f5-16ef3f45d6fd"
       ]
      ],
-     "hits": []
+     "hits": [],
+     "parking": []
+    }
+   ]
+  },
+  "2026-12-27": {
+   "methodology_version": "7.3",
+   "models": [
+    "Claude Haiku 5.5",
+    "Gemini 3.5 Flash-Lite",
+    "GPT-6 Luna",
+    "Google AI Overviews",
+    "Naver AI Tab",
+    "Naver AI Briefing"
+   ],
+   "responses": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "entities": [
+      [
+       "현대 아이오닉 6 롱레인지",
+       1,
+       "fdea284e-7342-423b-af35-6739509abd7b"
+      ],
+      [
+       "테슬라 모델3 롱레인지",
+       2,
+       "118fddd8-cc83-44dd-a1ca-3ae42d77e2ad"
+      ],
+      [
+       "Kia EV4 Long Range",
+       3,
+       "3b01974b-2d40-4a02-a5b0-99a2c862ebfb"
+      ],
+      [
+       "기아 EV6 롱레인지",
+       4,
+       "af39ea96-a964-46e8-81b6-906c1016f342"
+      ],
+      [
+       "Kia EV3 Long Range",
+       5,
+       "11236d86-3379-4b2d-b585-13f466132fea"
+      ],
+      [
+       "기아 EV9 롱레인지 2WD",
+       6,
+       "8a098ebf-cd73-450f-b3e0-b0b9488efe24"
+      ],
+      [
+       "현대 아이오닉 5",
+       7,
+       "2885fe11-d137-41b6-b942-0c5f6a0fc343"
+      ],
+      [
+       "루시드 에어 그랜드 투어링",
+       8,
+       "c051e01d-ac3a-4f5a-98e7-6e523f3606d1"
+      ],
+      [
+       "쉐보레 실버라도 EV (Max Range)",
+       9,
+       "1d33c282-e2ad-47f5-a2a5-1f0f272d3fb1"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "entities": [
+      [
+       "현대 아이오닉 6 롱레인지 2WD",
+       1,
+       "e346d891-e48a-4f05-b285-b0e662c12477"
+      ],
+      [
+       "기아 EV6 롱레인지 2WD",
+       2,
+       "bee58027-1e18-457f-bf69-0a5edca21dac"
+      ],
+      [
+       "Tesla Model 3",
+       3,
+       "105ace52-bd17-4232-9aec-8a9fbfd99c45"
+      ],
+      [
+       "테슬라 Model Y",
+       4,
+       "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
+      ],
+      [
+       "슈퍼차저",
+       5,
+       "1ee99b9c-ac05-4c14-b2c2-27bfffbaf0ed"
+      ],
+      [
+       "BMW iX3",
+       6,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
+      ],
+      [
+       "BMW i4",
+       7,
+       "6a2a0d8f-b126-4c41-a7cb-b75957f259f4"
+      ],
+      [
+       "메르세데스-벤츠 EQS",
+       8,
+       "68e6716e-bb20-4174-820f-ad3e913fd2a0"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "entities": [
+      [
+       "현대 더 뉴 아이오닉6 롱레인지",
+       1,
+       "b520cea0-b3ff-4737-ae61-2f42bdd22651"
+      ],
+      [
+       "기아 EV6 롱레인지 2WD 19인치",
+       2,
+       "86a2fc8b-bb4e-4251-b16f-99815c711a00"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "entities": [
+      [
+       "현대 더 뉴 아이오닉6 롱레인지",
+       1,
+       "b520cea0-b3ff-4737-ae61-2f42bdd22651"
+      ],
+      [
+       "테슬라 모델3 롱레인지",
+       2,
+       "118fddd8-cc83-44dd-a1ca-3ae42d77e2ad"
+      ],
+      [
+       "테슬라 모델 Y Long Range",
+       3,
+       "99598cc8-5e96-4153-b387-c3f5f22c346f"
+      ],
+      [
+       "Kia EV4 Long Range",
+       4,
+       "3b01974b-2d40-4a02-a5b0-99a2c862ebfb"
+      ],
+      [
+       "기아 EV4 롱레인지 2WD",
+       6,
+       "08a315df-46f2-43bb-99d2-be47f9569852"
+      ],
+      [
+       "테슬라 모델 3 롱레인지 RWD",
+       7,
+       "11fcf28c-4479-4e16-81cd-0624f0a1c789"
+      ],
+      [
+       "테슬라 모델 Y 롱레인지 AWD",
+       8,
+       "9e41630d-8fbd-4ddc-af0d-217d1c109897"
+      ],
+      [
+       "모델 Y L AWD",
+       9,
+       "75563d39-d463-4daf-a6cd-a7044a3076c5"
+      ],
+      [
+       "기아 EV9 롱레인지 2WD",
+       10,
+       "8a098ebf-cd73-450f-b3e0-b0b9488efe24"
+      ],
+      [
+       "현대 아이오닉 9 항속형 2WD",
+       11,
+       "59a27256-a0ed-4422-94eb-5e79fba129f3"
+      ],
+      [
+       "BMW iX",
+       12,
+       "5d04e84b-01ea-41e5-9f80-4b1b36fc0c79"
+      ],
+      [
+       "테슬라 모델 S",
+       13,
+       "c3108ebc-ed4b-4ad4-9ff4-371795572277"
+      ]
+     ],
+     "hits": [],
+     "parking": []
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "entities": [
+      [
+       "Genesis Electrified G80",
+       1,
+       "664bce2a-ce0d-486e-a726-097ecf1f8e1c"
+      ],
+      [
+       "코나 일렉트릭",
+       2,
+       "dd07e914-ce94-42b1-b564-ba0ca5776ba1"
+      ],
+      [
+       "기아 레이 EV",
+       3,
+       "85458760-6f5b-4201-b979-76d3b6e7df5e"
+      ],
+      [
+       "롱레인지 인스퍼레이션",
+       4,
+       "93034178-2eaa-456d-a439-5527ef8504aa"
+      ],
+      [
+       "EV 35.2kWh 에어",
+       5,
+       "794f40be-cbcc-40e4-af95-7d76aa6822b9"
+      ]
+     ],
+     "hits": [],
+     "parking": [
+      "경형이라 주차와 좁은 길 주행이 편하지만, 장거리 이동에서는 중간에 충전할 기회를 더 자주 잡아야 해요."
+     ]
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "entities": [
+      [
+       "캐딜락 에스컬레이드 IQ",
+       1,
+       "c7271874-a92b-481d-bd31-e14f198caf18"
+      ],
+      [
+       "BMW iX3",
+       2,
+       "aab87de9-4355-447e-a943-0e22aa7e51fb"
+      ],
+      [
+       "현대 더 뉴 아이오닉6 롱레인지",
+       3,
+       "b520cea0-b3ff-4737-ae61-2f42bdd22651"
+      ],
+      [
+       "Tesla Model 3",
+       4,
+       "105ace52-bd17-4232-9aec-8a9fbfd99c45"
+      ]
+     ],
+     "hits": [],
+     "parking": []
     }
    ]
   }

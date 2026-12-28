@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const { fmt, shortName, STD, quote, weekName, genrank, changes, DIMS, words, shape } = PARKING_CORE;
+const { fmt, shortName, STD, weekName, genrank, genrankCar, said, changes, DIMS, words, shape } = PARKING_CORE;
 let B = null; // 측정 자료
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,6 +12,8 @@ const question = () => B.questions.find(q => q.slug === state.q);
 const limits = () => state.std === 'custom' ? state.custom : B.standards[state.std];
 const stdName = () => state.std === 'custom' ? '내 건물' : STD[state.std].name;
 const judge = name => PARKING_CORE.judge(B.models[name], limits());
+
+const easySaid = () => (question().cars_latest.find(c => c.name === state.car) || {}).easy || []; // '주차가 편하다'고 적은 AI와 문장
 
 /* 못 들어갈 때 보여 줄 대안: 같은 질문 먼저, 없으면 비슷한 차를 추천한 다른 질문 */
 function alternative() {
@@ -116,10 +118,10 @@ function build() {
   if (bad && (bad.k === 'height' || bad.k === 'width')) {
     const isH = bad.k === 'height', gap = bad.over * k / (isH ? 1 : 2);
     if (gap < 14) {
-      const r = wide ? 56 : 37, lx = Math.min(x1 + (wide ? 50 : 10), w - r - 6), lyy = y0 + r + (wide ? 60 : 34), e = r * .62, zoom = Math.round(e / gap);
+      const r = wide ? 56 : 37, lx = Math.min(x1 + (wide ? 50 : 10), w - r - 6), lyy = y0 + r + (wide ? 60 : 34), e = r * .62;
       const px = isH ? cx + (C.r - 190) * k : x1 + gap, py = isH ? y0 : fy - M.height * .4 * k;
       const a = Math.atan2(lyy - py, lx - px);
-      loupe = `<g class="loupe">${line(px, py, lx - Math.cos(a) * r, lyy - Math.sin(a) * r, '--ink', 1)}
+      loupe = `<g class="loupe" id="loupe" role="button" tabindex="0" aria-label="${fmt(bad.over)}mm를 실제 크기로 보기">${line(px, py, lx - Math.cos(a) * r, lyy - Math.sin(a) * r, '--ink', 1)}
         <circle cx="${lx}" cy="${lyy}" r="${r}" style="fill:var(--back)"/><g clip-path="url(#lc)">` +
         (isH ? `<rect x="${lx - r}" y="${lyy - r}" width="${2 * r}" height="${r * 1.15}" fill="url(#hatch)"/>
           <rect x="${lx - r}" y="${lyy + r * .15 - e}" width="${r * 1.5}" height="${3 * r}" rx="8" style="fill:var(--car)"/>
@@ -128,7 +130,7 @@ function build() {
           <rect x="${lx - 2 * r}" y="${lyy - r * .5}" width="${r * 1.85 + e}" height="${3 * r}" rx="8" style="fill:var(--car)"/>
           <rect x="${lx - r * .15}" y="${lyy - r * .5}" width="${e}" height="${3 * r}" style="fill:var(--redF)"/>${line(lx - r * .15, lyy - r, lx - r * .15, lyy + r, '--ink', 1.5)}`) +
         `</g><circle cx="${lx}" cy="${lyy}" r="${r}" fill="none" stroke-width="1.5" style="stroke:var(--ink)"/>
-        <rect x="${lx - 29}" y="${lyy + r + 4}" width="58" height="17" rx="8.5" style="fill:var(--card)"/><text x="${lx}" y="${lyy + r + 16}" text-anchor="middle" class="lt">${zoom}배 확대</text></g>`;
+        <rect x="${lx - 37}" y="${lyy + r + 4}" width="74" height="22" rx="11" style="fill:var(--ink)"/><text x="${lx}" y="${lyy + r + 19}" text-anchor="middle" class="lt">실제 크기로</text></g>`;
       loupe = `<clipPath id="lc"><circle cx="${lx}" cy="${lyy}" r="${r}"/></clipPath>` + loupe;
     }
   }
@@ -229,9 +231,9 @@ function waiting() {
   $('slideLabel').textContent = '리프트에 밀어 넣기';
 }
 function show(v) {
-  const t = words(J), said = v === 'no' && quote(B.meta.latest_week, state.q, state.car);
+  const t = words(J), n = easySaid().length, praise = n && v !== 'tight' ? `<button type="button" class="said">AI ${n}곳은 이 차가 주차하기 편하다고 했어요</button>` : '';
   setV(v); led(...LED[v]);
-  $('big').textContent = t.big; $('callout').textContent = t.call; $('sub').textContent = said || t.sub;
+  $('big').textContent = t.big; $('callout').textContent = t.call; $('sub').innerHTML = praise || t.sub;
   $('slideLabel').textContent = '다시 밀어 넣기';
 }
 
@@ -263,7 +265,7 @@ function render() {
   const lim = `<tr><th scope="row"><b>제한</b></th>${DIMS.map(d => `<td><b>${fmt(L[d.k])}</b></td>`).join('')}</tr>`;
   $('table').tBodies[0].innerHTML = lim + q.cars_latest.map(c => {
     const x = judge(c.name);
-    return `<tr><th scope="row"><span class="dot ${x.v}"></span>${shortName(c.name)}<small>${c.votes}곳, ${LED[x.v][0]}</small></th>` +
+    return `<tr><th scope="row"><span class="dot ${x.v}"></span>${shortName(c.name)}<small>${c.votes}곳, ${LED[x.v][0]}${genrankCar(x.m) ? `, <a href="${genrankCar(x.m)}" target="_blank" rel="noopener" aria-label="${shortName(c.name)}의 GenRank.com 자료, 새 창">원문</a>` : ''}</small></th>` +
       x.rows.map(r => `<td class="${r.v}">${fmt(r.val)}${r.v === 'no' ? `<small>+${fmt(r.over)}</small>` : r.heavy ? `<small>최대 ${fmt(x.m.weight_max)}</small>` : ''}</td>`).join('') + '</tr>';
   }).join('');
 
@@ -324,6 +326,7 @@ function readHash() {
 function report() {
   const q = question(), L = limits(), j = judge(state.car), mark = { no: '[불가]', ok: '[가능]', tight: '[주의]' };
   const lines = [`${state.car}, ${stdName()} 주차타워 ${LED[j.v][0]}`, words(j).call, '',
+    ...(easySaid().length ? [`${easySaid().map(x => x.ai).join(', ')}: 주차하기 편한 차라고 소개`, ''] : []),
     ...j.rows.map(r => `${r.ko} ${fmt(r.val)} / 제한 ${fmt(r.lim)}${r.u}` + (r.v === 'no' ? ` (${fmt(r.over)}${r.u} 초과)` : r.heavy ? ` (무거운 트림 ${fmt(j.m.weight_max)}kg)` : '')), '',
     `‘${q.text}’에 AI ${q.ok_latest}곳이 추천한 차`,
     ...q.cars_latest.map(c => { const x = judge(c.name), r = x.bad[0]; return `${mark[x.v]} ${shortName(c.name)} (${c.votes}곳)` + (r ? ` ${r.ko} +${fmt(r.over)}${r.u}` : ''); }), '',
@@ -338,6 +341,38 @@ async function copyText(t) {
 }
 let toastT;
 function toast(t) { $('toast').textContent = t; $('toast').classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('show'), 1800); }
+
+/* ───────── AI가 뭐라고 했는지 ───────── */
+function openEasy() {
+  const l = easySaid(), m = B.models[state.car], L = limits(), q = question(), r = J.bad[0] || J.rows[0];
+  $('easyTitle').textContent = `AI ${l.length}곳은 주차하기 편하다고 했어요`;
+  $('easyNote').textContent = `${shortName(state.car)}의 ${r.ko}는 ${fmt(r.val)}${r.u}, ${stdName()} 주차타워의 제한은 ${fmt(r.lim)}${r.u}예요.`;
+  $('easyList').replaceChildren(...l.map(x => { const li = document.createElement('li'), b = document.createElement('b'), p = document.createElement('p'); b.textContent = x.ai; p.textContent = `“${said(x.text)}”`; li.append(b, p); return li; }));
+  $('easySrc').innerHTML = `출처: <a href="${genrank(q.slug)}" target="_blank" rel="noopener">GenRank.com ‘${q.text}’ 답변 원문</a>, ${weekName(B.meta.latest_week)} 측정. 주차 이야기가 나온 문장만 옮겼어요.`;
+  $('easy').showModal();
+}
+
+/* ───────── 실제 크기: 넘친 만큼을 화면에 1:1로 그린다 ─────────
+   CSS 1mm 가 휴대폰의 실제 1mm 와 다르다. 기기별 어림값으로 시작하고 신용카드(짧은 변 53.98mm)로 맞춘 값을 기억한다. */
+const CARD = 53.98, guess = () => /iPhone/.test(navigator.userAgent) ? 6.04 : /Android/.test(navigator.userAgent) ? 6.3 : 4.4;
+const pxmm = () => mine.pxmm >= 3 && mine.pxmm <= 9 ? mine.pxmm : guess();
+function drawReal() {
+  const r = J.bad[0], u = pxmm(), g = r.over * u, w = $('real').clientWidth - 40, top = 34, h = top + g + 40, isH = r.k === 'height';
+  const ruler = [...Array(Math.floor(r.over) + 1).keys()].map(i => `<path d="M0 ${top + i * u}h${i % 10 ? i % 5 ? 7 : 11 : 16}" stroke-width="1" style="stroke:var(--ink)"/>` + (i % 10 || !i ? '' : `<text x="20" y="${top + i * u + 4}">${i}</text>`)).join('');
+  $('realDraw').setAttribute('viewBox', `0 0 ${w} ${h}`); $('realDraw').style.height = h + 'px';
+  $('realDraw').innerHTML = `<defs><pattern id="hatch2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--frame)"/><path d="M0 0V6" stroke-width="1.6" style="stroke:var(--hatch)"/></pattern></defs>
+    <rect x="46" width="${w - 46}" height="${top}" fill="url(#hatch2)"/><path d="M46 ${top}H${w}" stroke-width="1.5" style="stroke:var(--ink)"/>
+    <rect id="realGap" x="46" y="${top}" width="${w - 46}" height="${g}" style="fill:var(--redF)"/><rect x="46" y="${top + g}" width="${w - 46}" height="40" style="fill:var(--car)"/>
+    <text x="${46 + (w - 46) / 2}" y="22" text-anchor="middle" class="on">${isH ? '천장에 막히는 높이' : '틀에 막히는 너비'}</text><text x="${46 + (w - 46) / 2}" y="${top + g + 25}" text-anchor="middle" class="in">여기까지만 들어가요</text>${ruler}`;
+  $('fitCard').style.width = CARD * u + 'px'; $('fitRange').value = u;
+}
+function openReal() {
+  const r = J.bad[0]; if (!r) return;
+  $('realTitle').textContent = `${fmt(r.over)}mm는 실제로 이만큼이에요`;
+  $('realNote').textContent = `빨간 부분이 ${stdName()} 주차타워를 넘는 ${shortName(state.car)}의 ${r.ko}예요.`;
+  $('fitBox').hidden = true; $('fitOpen').hidden = false;
+  $('real').showModal(); drawReal();
+}
 
 /* ───────── 조작 ───────── */
 function openCustom() {
@@ -380,7 +415,12 @@ function bind() {
     pick({ q: bestQ(b.dataset.car), car: b.dataset.car }); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
   };
   $('why').onclick = e => { if (e.target.closest('a[href="#mine"]')) { e.preventDefault(); $('mine').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); } };
-  $('stage').onclick = () => run();
+  $('stage').onclick = e => { if (e.target.closest('#loupe') && $('stage').classList.contains('hit')) openReal(); else run(); };
+  $('stage').onkeydown = e => { if (e.target.closest('#loupe') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openReal(); } };
+  $('sub').onclick = e => { if (e.target.closest('.said')) openEasy(); };
+  $('fitOpen').onclick = () => { $('fitBox').hidden = false; $('fitOpen').hidden = true; };
+  $('fitRange').oninput = e => { keepMine({ pxmm: Number(e.target.value) }); drawReal(); };
+  for (const d of [$('easy'), $('real')]) d.onclick = e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); };
   const sound = () => $('sound').setAttribute('aria-pressed', soundOn);
   $('sound').onclick = () => { soundOn = !soundOn; sound(); wakeAudio(); try { localStorage.setItem('sound', soundOn ? 'on' : 'off'); } catch {} };
   sound();
@@ -464,9 +504,9 @@ function start(b) {
   const M = B.meta, pct = n => (n / M.total_ok_responses * 100).toFixed(1), mech = M.kw_hits['기계식'], rate = M.fail_rates_4w.legacy_medium;
   phase('ready');
   freshWeek = !!mine.week && mine.week < M.latest_week; keepMine({ week: M.latest_week });
-  intro = `<span><a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener" aria-label="GenRank.com이 모은 AI 답변 ${M.total_ok_responses}편, 새 창">AI 답변 ${M.total_ok_responses}편</a> 중 <b>기계식 주차를 말한 건 ${pct(mech)}%</b>뿐이에요.</span> <span>그런데 <b>추천 차의 ${rate}%</b>는 구축 중형 주차타워에 못 들어가요.</span>`;
+  intro = `<span>AI가 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener" aria-label="GenRank.com이 모은 AI 답변 ${M.total_ok_responses}편, 새 창">주차하기 편하다</a>고 한 추천 ${M.easy_4w}번 중 <b>${M.easy_fail_4w}번</b>은</span> <span><b>구축 중형 기계식 주차타워에 못 들어가요.</b></span>`;
   $('evTitle').textContent = `AI 답변 ${M.total_ok_responses}편 중 기계식 주차를 말한 건 ${mech}편`;
-  $('evBody').textContent = `자동차 추천 질문 ${M.total_questions}개를 ${M.weeks.length}주 동안 모은 답변이에요. ‘기계식’은 ${pct(mech)}%, ‘중량’은 ${M.kw_hits['중량']}편(${pct(M.kw_hits['중량'])}%)에만 나왔어요. 그런데 구축 중형 주차타워에는 추천의 ${rate}%가 못 들어가요.`;
+  $('evBody').textContent = `주차하기 편하다는 말은 추천에 ${M.easy_4w}번 붙었고, 그중 ${M.easy_fail_4w}번(${Math.round(M.easy_fail_4w / M.easy_4w * 100)}%)은 구축 중형에 못 들어가는 차였어요. 자동차 추천 질문 ${M.total_questions}개를 ${M.weeks.length}주 동안 모은 답변이에요. ‘기계식’은 ${pct(mech)}%, ‘중량’은 ${M.kw_hits['중량']}편(${pct(M.kw_hits['중량'])}%)에만 나왔어요. 그런데 구축 중형 주차타워에는 추천의 ${rate}%가 못 들어가요.`;
   const [bad, all] = M.fail_counts_4w.legacy_medium.split('/');
   $('evNote').textContent = `출처: GenRank.com, ${weekName(M.weeks[0])}부터 ${weekName(M.latest_week)}까지 측정, ${M.collected_at} 수집. 구축 중형 ${rate}%는 제원을 확인한 ${M.total_models}개 차종의 추천 ${fmt(all)}번 중 ${fmt(bad)}번이에요. 이 차종들이 전체 언급 ${fmt(M.total_mentions_4w)}번의 ${M.coverage_4w}%예요. 1위 차는 마지막 주 기준이에요.`;
   bind();

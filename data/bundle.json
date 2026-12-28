@@ -1,50 +1,52 @@
 {
  "meta": {
   "source": "https://www.genrank.com",
-  "collected_at": "2026-12-25",
+  "collected_at": "2026-12-28",
   "weeks": [
-   "2026-11-29",
    "2026-12-06",
    "2026-12-13",
-   "2026-12-20"
+   "2026-12-20",
+   "2026-12-27"
   ],
-  "latest_week": "2026-12-20",
-  "prev_week": "2026-12-13",
+  "latest_week": "2026-12-27",
+  "prev_week": "2026-12-20",
   "total_questions": 20,
   "total_models": 56,
-  "total_ok_responses": 518,
+  "total_ok_responses": 480,
   "kw_hits": {
-   "주차장": 60,
-   "mm": 49,
-   "kg": 5,
-   "기계식": 6,
+   "주차장": 52,
+   "mm": 37,
+   "기계식": 7,
    "중량": 3,
-   "전폭": 15,
-   "전고": 16
+   "전폭": 11,
+   "전고": 16,
+   "kg": 1
   },
-  "matched_mentions_4w": 2496,
-  "total_mentions_4w": 3246,
-  "coverage_4w": 76.9,
+  "matched_mentions_4w": 2287,
+  "total_mentions_4w": 2986,
+  "coverage_4w": 76.6,
   "fail_rates_4w": {
    "legacy_medium": 72.7,
-   "legacy_medium_strict": 87.9,
+   "legacy_medium_strict": 88.1,
    "legacy_large_sedan": 65.5,
-   "legacy_large_rv": 6.0,
-   "new_2025_medium": 6.2
+   "legacy_large_rv": 5.9,
+   "new_2025_medium": 6.3
   },
   "fail_counts_4w": {
-   "legacy_medium": "1814/2496",
-   "legacy_medium_strict": "2194/2496",
-   "legacy_large_sedan": "1635/2496",
-   "legacy_large_rv": "149/2496",
-   "new_2025_medium": "154/2496"
+   "legacy_medium": "1662/2287",
+   "legacy_medium_strict": "2014/2287",
+   "legacy_large_sedan": "1499/2287",
+   "legacy_large_rv": "135/2287",
+   "new_2025_medium": "144/2287"
   },
+  "easy_4w": 64,
+  "easy_fail_4w": 50,
   "rank1_fail_latest": {
-   "legacy_medium": "14/20",
-   "legacy_medium_strict": "17/20",
-   "legacy_large_sedan": "13/20",
+   "legacy_medium": "13/20",
+   "legacy_medium_strict": "18/20",
+   "legacy_large_sedan": "12/20",
    "legacy_large_rv": "0/20",
-   "new_2025_medium": "1/20"
+   "new_2025_medium": "0/20"
   }
  },
  "standards": {
@@ -103,7 +105,8 @@
    "width": 1850,
    "height": 1560,
    "weight": 1750,
-   "weight_max": 1850
+   "weight_max": 1850,
+   "entity": "05c17fc9-ddcc-4118-9ac2-45784c845103"
   },
   "테슬라 Model Y": {
    "brand": "테슬라",
@@ -112,7 +115,8 @@
    "width": 1921,
    "height": 1624,
    "weight": 1909,
-   "weight_max": 1997
+   "weight_max": 1997,
+   "entity": "402ab5f0-7f02-465a-ab4c-cf85fc9d6c1c"
   },
   "현대 캐스퍼 일렉트릭": {
    "brand": "현대",
@@ -121,7 +125,8 @@
    "width": 1610,
    "height": 1575,
    "weight": 1300,
-   "weight_max": 1355
+   "weight_max": 1355,
+   "entity": "0d8d4d71-65b7-4fd6-a1cd-751e59fafd36"
   },
   "기아 셀토스": {
    "brand": "기아",
@@ -130,7 +135,8 @@
    "width": 1800,
    "height": 1600,
    "weight": 1350,
-   "weight_max": 1465
+   "weight_max": 1465,
+   "entity": "1b720d3c-6686-41a4-8f63-43382c1a1c6f"
   },
   "기아 레이 EV": {
    "brand": "기아",
@@ -139,7 +145,8 @@
    "width": 1595,
    "height": 1710,
    "weight": 1290,
-   "weight_max": 1295
+   "weight_max": 1295,
+   "entity": "85458760-6f5b-4201-b979-76d3b6e7df5e"
   },
   "기아 니로 하이브리드": {
    "brand": "기아",
@@ -148,7 +155,8 @@
    "width": 1825,
    "height": 1545,
    "weight": 1405,
-   "weight_max": 1450
+   "weight_max": 1450,
+   "entity": "ae121226-1709-400a-acae-bff9088f6b66"
   },
   "현대 아반떼": {
    "brand": "현대",
@@ -157,7 +165,8 @@
    "width": 1825,
    "height": 1420,
    "weight": 1235,
-   "weight_max": 1370
+   "weight_max": 1370,
+   "entity": "b730f873-8edf-41f8-a7f9-85a4a2207e7e"
   },
   "제네시스 G80": {
    "brand": "제네시스",
@@ -166,7 +175,8 @@
    "width": 1925,
    "height": 1465,
    "weight": 1800,
-   "weight_max": 1965
+   "weight_max": 1965,
+   "entity": "625454b3-3f2a-442d-8381-91501c12559d"
   },
   "BYD 돌핀": {
    "brand": "BYD",
@@ -175,7 +185,8 @@
    "width": 1770,
    "height": 1570,
    "weight": 1520,
-   "weight_max": 1660
+   "weight_max": 1660,
+   "entity": "b9e74386-5a38-4e6c-ba3c-058b999f2320"
   },
   "현대 팰리세이드": {
    "brand": "현대",
@@ -184,7 +195,8 @@
    "width": 1980,
    "height": 1805,
    "weight": 1980,
-   "weight_max": 2165
+   "weight_max": 2165,
+   "entity": "7162e686-609d-428f-b7ee-0ec893c2fa9b"
   },
   "기아 쏘렌토": {
    "brand": "기아",
@@ -193,7 +205,8 @@
    "width": 1900,
    "height": 1700,
    "weight": 1765,
-   "weight_max": 1935
+   "weight_max": 1935,
+   "entity": "98503007-7068-4478-97e8-6a4a07d459d3"
   },
   "현대 싼타페": {
    "brand": "현대",
@@ -202,7 +215,8 @@
    "width": 1900,
    "height": 1720,
    "weight": 1795,
-   "weight_max": 1945
+   "weight_max": 1945,
+   "entity": "6d1fb97a-cc76-4514-90e0-75e7b9f089c4"
   },
   "볼보 EX30": {
    "brand": "볼보",
@@ -211,7 +225,8 @@
    "width": 1840,
    "height": 1555,
    "weight": 1775,
-   "weight_max": 1810
+   "weight_max": 1810,
+   "entity": "514ca868-3b4c-44a1-a3fc-782b612f79ad"
   },
   "기아 K8": {
    "brand": "기아",
@@ -220,7 +235,8 @@
    "width": 1880,
    "height": 1480,
    "weight": 1540,
-   "weight_max": 1685
+   "weight_max": 1685,
+   "entity": "a6899ed1-ccf0-4f49-ab4c-609efa5bdd92"
   },
   "기아 EV9": {
    "brand": "기아",
@@ -229,7 +245,8 @@
    "width": 1980,
    "height": 1755,
    "weight": 2405,
-   "weight_max": 2635
+   "weight_max": 2635,
+   "entity": "dfe428b5-6983-4140-8a48-69393cdae58b"
   },
   "현대 아이오닉 5": {
    "brand": "현대",
@@ -238,7 +255,8 @@
    "width": 1890,
    "height": 1605,
    "weight": 1930,
-   "weight_max": 2145
+   "weight_max": 2145,
+   "entity": "2885fe11-d137-41b6-b942-0c5f6a0fc343"
   },
   "현대 그랜저": {
    "brand": "현대",
@@ -247,7 +265,8 @@
    "width": 1880,
    "height": 1460,
    "weight": 1620,
-   "weight_max": 1750
+   "weight_max": 1750,
+   "entity": "2ffc748c-a85b-4909-ad10-4bfd6b4dd25b"
   },
   "기아 스포티지": {
    "brand": "기아",
@@ -256,7 +275,8 @@
    "width": 1865,
    "height": 1660,
    "weight": 1525,
-   "weight_max": 1675
+   "weight_max": 1675,
+   "entity": "2e302fa2-83e2-47a6-bae9-135c001fe04c"
   },
   "현대 캐스퍼": {
    "brand": "현대",
@@ -265,7 +285,8 @@
    "width": 1595,
    "height": 1575,
    "weight": 985,
-   "weight_max": 1030
+   "weight_max": 1030,
+   "entity": "37d04113-c9af-4c9b-afb9-dec98dd15ca8"
   },
   "기아 EV5": {
    "brand": "기아",
@@ -274,7 +295,8 @@
    "width": 1875,
    "height": 1675,
    "weight": 1895,
-   "weight_max": 1935
+   "weight_max": 1935,
+   "entity": "6dd249c6-33e8-472b-875e-58545c48fcab"
   },
   "쉐보레 트랙스 크로스오버": {
    "brand": "쉐보레",
@@ -283,7 +305,8 @@
    "width": 1825,
    "height": 1560,
    "weight": 1300,
-   "weight_max": 1340
+   "weight_max": 1340,
+   "entity": "6ce8fe6b-be6f-401b-afdf-e6e9cd6c1777"
   },
   "기아 레이": {
    "brand": "기아",
@@ -292,7 +315,8 @@
    "width": 1595,
    "height": 1700,
    "weight": 1040,
-   "weight_max": 1060
+   "weight_max": 1060,
+   "entity": "495d07ad-47ab-412f-a77d-e08c1b345c73"
   },
   "현대 코나": {
    "brand": "현대",
@@ -301,7 +325,8 @@
    "width": 1825,
    "height": 1580,
    "weight": 1365,
-   "weight_max": 1520
+   "weight_max": 1520,
+   "entity": "7f0fd3d0-51df-43f6-89b8-c85a1ddf9264"
   },
   "현대 코나 일렉트릭": {
    "brand": "현대",
@@ -310,7 +335,8 @@
    "width": 1825,
    "height": 1575,
    "weight": 1620,
-   "weight_max": 1740
+   "weight_max": 1740,
+   "entity": "1a6b873c-8074-4030-b3e8-7d8118e72459"
   },
   "기아 모닝": {
    "brand": "기아",
@@ -319,7 +345,8 @@
    "width": 1595,
    "height": 1485,
    "weight": 915,
-   "weight_max": 955
+   "weight_max": 955,
+   "entity": "79333465-02d9-48ce-b458-a82728067605"
   },
   "기아 K5": {
    "brand": "기아",
@@ -328,7 +355,8 @@
    "width": 1860,
    "height": 1445,
    "weight": 1450,
-   "weight_max": 1595
+   "weight_max": 1595,
+   "entity": "6067fc3e-3636-428b-aa63-b5a480882e0c"
   },
   "현대 투싼": {
    "brand": "현대",
@@ -337,7 +365,8 @@
    "width": 1865,
    "height": 1665,
    "weight": 1520,
-   "weight_max": 1680
+   "weight_max": 1680,
+   "entity": "8373e3dc-6634-45d5-b404-717e9a0e7751"
   },
   "기아 EV6": {
    "brand": "기아",
@@ -346,7 +375,8 @@
    "width": 1880,
    "height": 1550,
    "weight": 1885,
-   "weight_max": 2160
+   "weight_max": 2160,
+   "entity": "baf80e29-e912-4c40-9b33-09c202440b16"
   },
   "현대 쏘나타": {
    "brand": "현대",
@@ -355,7 +385,8 @@
    "width": 1860,
    "height": 1445,
    "weight": 1435,
-   "weight_max": 1565
+   "weight_max": 1565,
+   "entity": "4d031e87-fe46-4c19-81db-dc388fe33e3e"
   },
   "메르세데스-벤츠 E클래스": {
    "brand": "벤츠",
@@ -364,7 +395,8 @@
    "width": 1880,
    "height": 1475,
    "weight": 1845,
-   "weight_max": 2020
+   "weight_max": 2020,
+   "entity": "77483ea5-5610-42ed-93cf-d86f8a56348f"
   },
   "BMW 5시리즈": {
    "brand": "BMW",
@@ -373,7 +405,8 @@
    "width": 1900,
    "height": 1515,
    "weight": 1815,
-   "weight_max": 1965
+   "weight_max": 1965,
+   "entity": "50019a8c-4f9b-4100-8c6f-9e8cf3532e74"
   },
   "현대 아이오닉 9": {
    "brand": "현대",
@@ -382,7 +415,8 @@
    "width": 1980,
    "height": 1790,
    "weight": 2505,
-   "weight_max": 2680
+   "weight_max": 2680,
+   "entity": "89727cb5-48eb-4136-85f5-16ef3f45d6fd"
   },
   "BMW iX3": {
    "brand": "BMW",
@@ -391,7 +425,8 @@
    "width": 1890,
    "height": 1670,
    "weight": 2235,
-   "weight_max": 2255
+   "weight_max": 2255,
+   "entity": "aab87de9-4355-447e-a943-0e22aa7e51fb"
   },
   "BYD 씨라이언 7": {
    "brand": "BYD",
@@ -400,7 +435,8 @@
    "width": 1925,
    "height": 1620,
    "weight": 2225,
-   "weight_max": 2340
+   "weight_max": 2340,
+   "entity": "239bdbc3-ff20-453b-85af-343d697f0eed"
   },
   "현대 베뉴": {
    "brand": "현대",
@@ -409,7 +445,8 @@
    "width": 1770,
    "height": 1585,
    "weight": 1180,
-   "weight_max": 1215
+   "weight_max": 1215,
+   "entity": "cf9d1dc5-b6c3-446a-8b02-d066e9f4e734"
   },
   "기아 카니발": {
    "brand": "기아",
@@ -418,7 +455,8 @@
    "width": 1995,
    "height": 1775,
    "weight": 2045,
-   "weight_max": 2195
+   "weight_max": 2195,
+   "entity": "66e61a3f-45d5-4be2-8bc2-ae8cbf20ad09"
   },
   "BMW X3": {
    "brand": "BMW",
@@ -427,7 +465,8 @@
    "width": 1920,
    "height": 1660,
    "weight": 1935,
-   "weight_max": 2050
+   "weight_max": 2050,
+   "entity": "6d076bad-f64f-4304-b575-b20b6c400289"
   },
   "볼보 XC90": {
    "brand": "볼보",
@@ -436,7 +475,8 @@
    "width": 1960,
    "height": 1770,
    "weight": 2150,
-   "weight_max": 2330
+   "weight_max": 2330,
+   "entity": "506a79fe-0f8f-4225-98b9-6341a0da2661"
   },
   "기아 K3": {
    "brand": "기아",
@@ -445,7 +485,8 @@
    "width": 1800,
    "height": 1440,
    "weight": 1240,
-   "weight_max": 1295
+   "weight_max": 1295,
+   "entity": "023e7b98-1604-49e2-b296-2959345d2155"
   },
   "볼보 XC60": {
    "brand": "볼보",
@@ -454,7 +495,8 @@
    "width": 1900,
    "height": 1645,
    "weight": 1930,
-   "weight_max": 2160
+   "weight_max": 2160,
+   "entity": "96e7bfd4-2793-4509-893d-9659d7a12c82"
   },
   "KG모빌리티 티볼리": {
    "brand": "KGM",
@@ -463,7 +505,8 @@
    "width": 1810,
    "height": 1615,
    "weight": 1300,
-   "weight_max": 1390
+   "weight_max": 1390,
+   "entity": "611d124a-1e7f-4712-980d-71d33206e712"
   },
   "BMW X5": {
    "brand": "BMW",
@@ -472,7 +515,8 @@
    "width": 2005,
    "height": 1765,
    "weight": 2195,
-   "weight_max": 2480
+   "weight_max": 2480,
+   "entity": "968f94a2-c44b-4229-8ddd-801bfd9228a1"
   },
   "제네시스 G90": {
    "brand": "제네시스",
@@ -481,7 +525,8 @@
    "width": 1930,
    "height": 1490,
    "weight": 2025,
-   "weight_max": 2190
+   "weight_max": 2190,
+   "entity": "c81f6373-1340-418e-bd56-0b84fd9b4302"
   },
   "테슬라 Model 3": {
    "brand": "테슬라",
@@ -490,7 +535,8 @@
    "width": 1850,
    "height": 1440,
    "weight": 1765,
-   "weight_max": 1828
+   "weight_max": 1828,
+   "entity": "105ace52-bd17-4232-9aec-8a9fbfd99c45"
   },
   "현대 아이오닉 6": {
    "brand": "현대",
@@ -499,7 +545,8 @@
    "width": 1880,
    "height": 1495,
    "weight": 1800,
-   "weight_max": 2095
+   "weight_max": 2095,
+   "entity": "2a6523e9-0e89-48c8-84d5-a4b0c867bb47"
   },
   "제네시스 GV80": {
    "brand": "제네시스",
@@ -508,7 +555,8 @@
    "width": 1975,
    "height": 1715,
    "weight": 2075,
-   "weight_max": 2255
+   "weight_max": 2255,
+   "entity": "7db4c081-aef1-458d-a1cc-d4457581c83c"
   },
   "메르세데스-벤츠 GLE": {
    "brand": "벤츠",
@@ -517,7 +565,8 @@
    "width": 2010,
    "height": 1775,
    "weight": 2295,
-   "weight_max": 2470
+   "weight_max": 2470,
+   "entity": "56ba0005-a34d-4ce1-8c95-66b9f0d57cb7"
   },
   "메르세데스-벤츠 S-클래스": {
    "brand": "벤츠",
@@ -526,7 +575,8 @@
    "width": 1920,
    "height": 1505,
    "weight": 2095,
-   "weight_max": 2245
+   "weight_max": 2245,
+   "entity": "8e9599b6-fb0c-4525-90a7-3301bdb17f76"
   },
   "토요타 RAV4 하이브리드": {
    "brand": "토요타",
@@ -535,7 +585,8 @@
    "width": 1855,
    "height": 1685,
    "weight": 1685,
-   "weight_max": 1735
+   "weight_max": 1735,
+   "entity": "a0c79961-755a-4c86-9d08-3cc39b1ea54f"
   },
   "르노 그랑 콜레오스": {
    "brand": "르노",
@@ -544,7 +595,8 @@
    "width": 1880,
    "height": 1680,
    "weight": 1750,
-   "weight_max": 1810
+   "weight_max": 1810,
+   "entity": "700cbaaa-a16f-481a-805d-95ab3e33edb3"
   },
   "KGM 토레스": {
    "brand": "KGM",
@@ -553,7 +605,8 @@
    "width": 1890,
    "height": 1720,
    "weight": 1520,
-   "weight_max": 1670
+   "weight_max": 1670,
+   "entity": "cfb1123d-29cd-4d35-92a5-002e8a93ff07"
   },
   "쉐보레 스파크": {
    "brand": "쉐보레",
@@ -562,7 +615,8 @@
    "width": 1595,
    "height": 1475,
    "weight": 910,
-   "weight_max": 945
+   "weight_max": 945,
+   "entity": "eca519c5-fcd4-4f68-8790-da1727021ce4"
   },
   "토요타 프리우스": {
    "brand": "토요타",
@@ -571,7 +625,8 @@
    "width": 1780,
    "height": 1420,
    "weight": 1420,
-   "weight_max": 1505
+   "weight_max": 1505,
+   "entity": "53efe8dc-12fb-4378-9ce0-ef0e58aecc58"
   },
   "BMW 3시리즈": {
    "brand": "BMW",
@@ -580,7 +635,8 @@
    "width": 1825,
    "height": 1440,
    "weight": 1580,
-   "weight_max": 1690
+   "weight_max": 1690,
+   "entity": "154e455f-b22b-4098-937d-1d9474f2d197"
   },
   "렉서스 ES": {
    "brand": "렉서스",
@@ -589,7 +645,8 @@
    "width": 1865,
    "height": 1445,
    "weight": 1680,
-   "weight_max": 1720
+   "weight_max": 1720,
+   "entity": "e4fd57dd-3211-41bd-84a8-3a2ac4eff7d5"
   },
   "메르세데스-벤츠 GLC": {
    "brand": "벤츠",
@@ -598,17 +655,70 @@
    "width": 1890,
    "height": 1645,
    "weight": 1955,
-   "weight_max": 2030
+   "weight_max": 2030,
+   "entity": "c28d4a20-f3af-49e8-9774-5f4e762499ef"
   }
  },
  "questions": [
   {
    "slug": "electric-cars-offer-value-money-ko",
    "text": "가성비 좋은 전기차는?",
-   "ok_4w": 26,
+   "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
    "cars_latest": [
+    {
+     "name": "기아 레이 EV",
+     "votes": 6
+    },
+    {
+     "name": "현대 캐스퍼 일렉트릭",
+     "votes": 6,
+     "easy": [
+      {
+       "ai": "네이버 AI 브리핑",
+       "text": "| 2 | 현대 캐스퍼 일렉트릭 | 현대 | 2,847만 원 | 작은 차체, 도심 주행 및 주차 용이 |"
+      }
+     ]
+    },
+    {
+     "name": "기아 EV3",
+     "votes": 5
+    },
+    {
+     "name": "BYD 돌핀",
+     "votes": 4
+    },
+    {
+     "name": "테슬라 Model Y",
+     "votes": 3
+    },
+    {
+     "name": "현대 아이오닉 6",
+     "votes": 3
+    },
+    {
+     "name": "기아 EV6",
+     "votes": 2
+    },
+    {
+     "name": "현대 아이오닉 5",
+     "votes": 1
+    },
+    {
+     "name": "테슬라 Model 3",
+     "votes": 1
+    },
+    {
+     "name": "BYD 씨라이언 7",
+     "votes": 1
+    },
+    {
+     "name": "기아 EV5",
+     "votes": 1
+    }
+   ],
+   "cars_prev": [
     {
      "name": "현대 캐스퍼 일렉트릭",
      "votes": 6
@@ -645,61 +755,73 @@
      "name": "테슬라 Model 3",
      "votes": 1
     }
-   ],
-   "cars_prev": [
+   ]
+  },
+  {
+   "slug": "suvs-offer-value-price-ko",
+   "text": "가성비 좋은 SUV는?",
+   "ok_4w": 24,
+   "mech_4w": 0,
+   "ok_latest": 6,
+   "cars_latest": [
     {
-     "name": "현대 캐스퍼 일렉트릭",
-     "votes": 6
+     "name": "기아 셀토스",
+     "votes": 6,
+     "easy": [
+      {
+       "ai": "구글 AI 개요",
+       "text": "기아 셀토스 하이브리드: 출퇴근 위주에 주차 부담을 줄이고 싶다면 유리하며, 에스콰이어 코리아 기준 친환경차 세제 혜택 적용 후 2,973만 원대 구성과 공인 복합 19.5km/ℓ 연비가 강점입니다."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "text": "| 2천만원대 | 소형/가성비 중형 | 셀토스, 코나, 토레스 | 도심 주행 및 주차에 유리하며 부담이 적음 |"
+      }
+     ]
     },
     {
-     "name": "기아 EV3",
-     "votes": 6
+     "name": "기아 스포티지",
+     "votes": 5
     },
     {
-     "name": "기아 레이 EV",
+     "name": "현대 투싼",
      "votes": 4
     },
     {
-     "name": "BYD 돌핀",
-     "votes": 4
-    },
-    {
-     "name": "테슬라 Model Y",
-     "votes": 4
-    },
-    {
-     "name": "기아 EV5",
+     "name": "쉐보레 트랙스 크로스오버",
      "votes": 3
     },
     {
-     "name": "현대 아이오닉 6",
-     "votes": 1
+     "name": "현대 싼타페",
+     "votes": 3
+    },
+    {
+     "name": "현대 코나",
+     "votes": 2,
+     "easy": [
+      {
+       "ai": "네이버 AI 브리핑",
+       "text": "| 2천만원대 | 소형/가성비 중형 | 셀토스, 코나, 토레스 | 도심 주행 및 주차에 유리하며 부담이 적음 |"
+      }
+     ]
+    },
+    {
+     "name": "기아 쏘렌토",
+     "votes": 2
     },
     {
      "name": "KGM 토레스",
      "votes": 1
     },
     {
-     "name": "현대 코나 일렉트릭",
+     "name": "기아 니로 하이브리드",
      "votes": 1
     },
     {
-     "name": "기아 EV6",
-     "votes": 1
-    },
-    {
-     "name": "볼보 EX30",
+     "name": "토요타 RAV4 하이브리드",
      "votes": 1
     }
-   ]
-  },
-  {
-   "slug": "suvs-offer-value-price-ko",
-   "text": "가성비 좋은 SUV는?",
-   "ok_4w": 26,
-   "mech_4w": 0,
-   "ok_latest": 6,
-   "cars_latest": [
+   ],
+   "cars_prev": [
     {
      "name": "기아 스포티지",
      "votes": 5
@@ -752,46 +874,156 @@
      "name": "현대 팰리세이드",
      "votes": 1
     }
+   ]
+  },
+  {
+   "slug": "vehicles-cars-choose-general",
+   "text": "세단 사려는데 어떤 차가 좋아?",
+   "ok_4w": 24,
+   "mech_4w": 1,
+   "ok_latest": 6,
+   "cars_latest": [
+    {
+     "name": "현대 그랜저",
+     "votes": 6
+    },
+    {
+     "name": "현대 아반떼",
+     "votes": 5
+    },
+    {
+     "name": "현대 쏘나타",
+     "votes": 5
+    },
+    {
+     "name": "기아 K5",
+     "votes": 5
+    },
+    {
+     "name": "기아 K8",
+     "votes": 4
+    },
+    {
+     "name": "BMW 5시리즈",
+     "votes": 2
+    },
+    {
+     "name": "제네시스 G80",
+     "votes": 2
+    },
+    {
+     "name": "메르세데스-벤츠 E클래스",
+     "votes": 2
+    },
+    {
+     "name": "BMW 3시리즈",
+     "votes": 1
+    },
+    {
+     "name": "현대 아이오닉 6",
+     "votes": 1
+    },
+    {
+     "name": "테슬라 Model 3",
+     "votes": 1
+    }
    ],
    "cars_prev": [
     {
-     "name": "기아 셀토스",
-     "votes": 6
+     "name": "현대 아반떼",
+     "votes": 5
+    },
+    {
+     "name": "현대 그랜저",
+     "votes": 5
+    },
+    {
+     "name": "현대 쏘나타",
+     "votes": 4
+    },
+    {
+     "name": "기아 K5",
+     "votes": 4
+    },
+    {
+     "name": "기아 K8",
+     "votes": 4
+    },
+    {
+     "name": "제네시스 G80",
+     "votes": 3
+    },
+    {
+     "name": "BMW 3시리즈",
+     "votes": 2
+    },
+    {
+     "name": "BMW 5시리즈",
+     "votes": 2
+    },
+    {
+     "name": "메르세데스-벤츠 E클래스",
+     "votes": 2
+    }
+   ]
+  },
+  {
+   "slug": "vehicles-suvs-best-general",
+   "text": "SUV 추천 순위 알려줘",
+   "ok_4w": 24,
+   "mech_4w": 0,
+   "ok_latest": 6,
+   "cars_latest": [
+    {
+     "name": "기아 쏘렌토",
+     "votes": 5
     },
     {
      "name": "기아 스포티지",
-     "votes": 6
-    },
-    {
-     "name": "현대 투싼",
      "votes": 5
-    },
-    {
-     "name": "기아 니로 하이브리드",
-     "votes": 5
-    },
-    {
-     "name": "쉐보레 트랙스 크로스오버",
-     "votes": 3
     },
     {
      "name": "현대 싼타페",
-     "votes": 3
-    },
-    {
-     "name": "KG모빌리티 티볼리",
-     "votes": 2
-    },
-    {
-     "name": "기아 쏘렌토",
-     "votes": 2
-    },
-    {
-     "name": "토요타 RAV4 하이브리드",
-     "votes": 2
+     "votes": 5
     },
     {
      "name": "현대 코나",
+     "votes": 3
+    },
+    {
+     "name": "현대 투싼",
+     "votes": 3
+    },
+    {
+     "name": "기아 셀토스",
+     "votes": 3
+    },
+    {
+     "name": "기아 EV3",
+     "votes": 3
+    },
+    {
+     "name": "테슬라 Model Y",
+     "votes": 3
+    },
+    {
+     "name": "현대 팰리세이드",
+     "votes": 3
+    },
+    {
+     "name": "기아 EV9",
+     "votes": 3
+    },
+    {
+     "name": "기아 니로 하이브리드",
+     "votes": 2
+    },
+    {
+     "name": "쉐보레 트랙스 크로스오버",
+     "votes": 2
+    },
+    {
+     "name": "현대 캐스퍼 일렉트릭",
      "votes": 1
     },
     {
@@ -799,113 +1031,19 @@
      "votes": 1
     },
     {
-     "name": "현대 팰리세이드",
+     "name": "BMW X5",
      "votes": 1
     },
     {
-     "name": "기아 카니발",
+     "name": "현대 아이오닉 9",
      "votes": 1
-    }
-   ]
-  },
-  {
-   "slug": "vehicles-cars-choose-general",
-   "text": "세단 사려는데 어떤 차가 좋아?",
-   "ok_4w": 26,
-   "mech_4w": 1,
-   "ok_latest": 6,
-   "cars_latest": [
-    {
-     "name": "현대 아반떼",
-     "votes": 5
     },
     {
-     "name": "현대 그랜저",
-     "votes": 5
-    },
-    {
-     "name": "현대 쏘나타",
-     "votes": 4
-    },
-    {
-     "name": "기아 K5",
-     "votes": 4
-    },
-    {
-     "name": "기아 K8",
-     "votes": 4
-    },
-    {
-     "name": "제네시스 G80",
-     "votes": 3
-    },
-    {
-     "name": "BMW 3시리즈",
-     "votes": 2
-    },
-    {
-     "name": "BMW 5시리즈",
-     "votes": 2
-    },
-    {
-     "name": "메르세데스-벤츠 E클래스",
-     "votes": 2
+     "name": "메르세데스-벤츠 GLE",
+     "votes": 1
     }
    ],
    "cars_prev": [
-    {
-     "name": "현대 아반떼",
-     "votes": 5
-    },
-    {
-     "name": "기아 K5",
-     "votes": 5
-    },
-    {
-     "name": "현대 그랜저",
-     "votes": 5
-    },
-    {
-     "name": "현대 쏘나타",
-     "votes": 4
-    },
-    {
-     "name": "기아 K8",
-     "votes": 3
-    },
-    {
-     "name": "BMW 5시리즈",
-     "votes": 2
-    },
-    {
-     "name": "BMW 3시리즈",
-     "votes": 2
-    },
-    {
-     "name": "제네시스 G80",
-     "votes": 1
-    },
-    {
-     "name": "메르세데스-벤츠 E클래스",
-     "votes": 1
-    },
-    {
-     "name": "기아 K3",
-     "votes": 1
-    },
-    {
-     "name": "렉서스 ES",
-     "votes": 1
-    }
-   ]
-  },
-  {
-   "slug": "vehicles-suvs-best-general",
-   "text": "SUV 추천 순위 알려줘",
-   "ok_4w": 26,
-   "mech_4w": 0,
-   "ok_latest": 6,
-   "cars_latest": [
     {
      "name": "기아 쏘렌토",
      "votes": 5
@@ -970,81 +1108,45 @@
      "name": "토요타 RAV4 하이브리드",
      "votes": 1
     }
-   ],
-   "cars_prev": [
-    {
-     "name": "기아 쏘렌토",
-     "votes": 5
-    },
-    {
-     "name": "현대 싼타페",
-     "votes": 5
-    },
-    {
-     "name": "기아 스포티지",
-     "votes": 4
-    },
-    {
-     "name": "기아 셀토스",
-     "votes": 3
-    },
-    {
-     "name": "테슬라 Model Y",
-     "votes": 3
-    },
-    {
-     "name": "현대 투싼",
-     "votes": 2
-    },
-    {
-     "name": "기아 니로 하이브리드",
-     "votes": 2
-    },
-    {
-     "name": "현대 코나",
-     "votes": 2
-    },
-    {
-     "name": "기아 EV3",
-     "votes": 2
-    },
-    {
-     "name": "제네시스 GV80",
-     "votes": 2
-    },
-    {
-     "name": "쉐보레 트랙스 크로스오버",
-     "votes": 2
-    },
-    {
-     "name": "현대 팰리세이드",
-     "votes": 2
-    },
-    {
-     "name": "KGM 토레스",
-     "votes": 1
-    },
-    {
-     "name": "현대 캐스퍼 일렉트릭",
-     "votes": 1
-    },
-    {
-     "name": "기아 EV9",
-     "votes": 1
-    },
-    {
-     "name": "BMW X3",
-     "votes": 1
-    }
    ]
   },
   {
    "slug": "sedans-offer-value-money-ko",
    "text": "가성비 좋은 세단은?",
-   "ok_4w": 26,
+   "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
    "cars_latest": [
+    {
+     "name": "기아 K5",
+     "votes": 6
+    },
+    {
+     "name": "현대 아반떼",
+     "votes": 5
+    },
+    {
+     "name": "현대 쏘나타",
+     "votes": 3
+    },
+    {
+     "name": "제네시스 G80",
+     "votes": 3
+    },
+    {
+     "name": "기아 K8",
+     "votes": 2
+    },
+    {
+     "name": "현대 그랜저",
+     "votes": 2
+    },
+    {
+     "name": "기아 K3",
+     "votes": 1
+    }
+   ],
+   "cars_prev": [
     {
      "name": "현대 아반떼",
      "votes": 5
@@ -1073,45 +1175,43 @@
      "name": "렉서스 ES",
      "votes": 1
     }
-   ],
-   "cars_prev": [
-    {
-     "name": "기아 K5",
-     "votes": 6
-    },
-    {
-     "name": "현대 아반떼",
-     "votes": 5
-    },
-    {
-     "name": "현대 쏘나타",
-     "votes": 5
-    },
-    {
-     "name": "기아 K8",
-     "votes": 3
-    },
-    {
-     "name": "기아 K3",
-     "votes": 2
-    },
-    {
-     "name": "현대 그랜저",
-     "votes": 1
-    },
-    {
-     "name": "제네시스 G80",
-     "votes": 1
-    }
    ]
   },
   {
    "slug": "vehicles-cars-best-general",
    "text": "경차 추천해 줘",
-   "ok_4w": 26,
+   "ok_4w": 24,
    "mech_4w": 1,
    "ok_latest": 6,
    "cars_latest": [
+    {
+     "name": "기아 모닝",
+     "votes": 5,
+     "easy": [
+      {
+       "ai": "제미나이",
+       "text": "주차 스트레스 적고 유지비가 가장 저렴한 차를 원한다면 👉 모닝"
+      }
+     ]
+    },
+    {
+     "name": "기아 레이",
+     "votes": 5
+    },
+    {
+     "name": "현대 캐스퍼",
+     "votes": 5
+    },
+    {
+     "name": "기아 레이 EV",
+     "votes": 3
+    },
+    {
+     "name": "쉐보레 스파크",
+     "votes": 2
+    }
+   ],
+   "cars_prev": [
     {
      "name": "기아 레이",
      "votes": 6
@@ -1131,42 +1231,58 @@
     {
      "name": "쉐보레 스파크",
      "votes": 2
-    }
-   ],
-   "cars_prev": [
-    {
-     "name": "기아 레이",
-     "votes": 6
-    },
-    {
-     "name": "기아 모닝",
-     "votes": 6
-    },
-    {
-     "name": "현대 캐스퍼",
-     "votes": 6
-    },
-    {
-     "name": "기아 레이 EV",
-     "votes": 2
-    },
-    {
-     "name": "쉐보레 스파크",
-     "votes": 1
-    },
-    {
-     "name": "현대 캐스퍼 일렉트릭",
-     "votes": 1
     }
    ]
   },
   {
    "slug": "vehicles-suvs-best-general-3",
    "text": "하이브리드 SUV 추천해 줘",
-   "ok_4w": 26,
+   "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
    "cars_latest": [
+    {
+     "name": "현대 투싼",
+     "votes": 6
+    },
+    {
+     "name": "기아 쏘렌토",
+     "votes": 5
+    },
+    {
+     "name": "기아 니로 하이브리드",
+     "votes": 5
+    },
+    {
+     "name": "현대 싼타페",
+     "votes": 4
+    },
+    {
+     "name": "기아 스포티지",
+     "votes": 4
+    },
+    {
+     "name": "현대 팰리세이드",
+     "votes": 3
+    },
+    {
+     "name": "기아 셀토스",
+     "votes": 2
+    },
+    {
+     "name": "토요타 RAV4 하이브리드",
+     "votes": 1
+    },
+    {
+     "name": "르노 그랑 콜레오스",
+     "votes": 1
+    },
+    {
+     "name": "현대 코나",
+     "votes": 1
+    }
+   ],
+   "cars_prev": [
     {
      "name": "기아 쏘렌토",
      "votes": 6
@@ -1205,52 +1321,6 @@
     },
     {
      "name": "기아 셀토스",
-     "votes": 1
-    }
-   ],
-   "cars_prev": [
-    {
-     "name": "기아 쏘렌토",
-     "votes": 5
-    },
-    {
-     "name": "현대 싼타페",
-     "votes": 4
-    },
-    {
-     "name": "기아 니로 하이브리드",
-     "votes": 4
-    },
-    {
-     "name": "기아 스포티지",
-     "votes": 4
-    },
-    {
-     "name": "르노 그랑 콜레오스",
-     "votes": 3
-    },
-    {
-     "name": "현대 코나",
-     "votes": 3
-    },
-    {
-     "name": "현대 투싼",
-     "votes": 2
-    },
-    {
-     "name": "기아 셀토스",
-     "votes": 2
-    },
-    {
-     "name": "토요타 RAV4 하이브리드",
-     "votes": 2
-    },
-    {
-     "name": "KGM 토레스",
-     "votes": 1
-    },
-    {
-     "name": "현대 팰리세이드",
      "votes": 1
     }
    ]
@@ -1258,10 +1328,76 @@
   {
    "slug": "cars-first-time-buyers-ko",
    "text": "생애 첫 차로 좋은 승용차는?",
-   "ok_4w": 26,
+   "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
    "cars_latest": [
+    {
+     "name": "현대 아반떼",
+     "votes": 6
+    },
+    {
+     "name": "기아 모닝",
+     "votes": 5,
+     "easy": [
+      {
+       "ai": "Claude",
+       "text": "중고 시장에서는 아반떼 AD가 무난한 1순위로 꼽히고, 모닝은 주차가 편하고 유지비가 낮다는 평가를 받습니다."
+      },
+      {
+       "ai": "네이버 AI 탭",
+       "text": "기아 모닝과 현대 캐스퍼: 주차 편의성과 유지비 절감"
+      }
+     ]
+    },
+    {
+     "name": "기아 셀토스",
+     "votes": 5
+    },
+    {
+     "name": "기아 레이",
+     "votes": 4
+    },
+    {
+     "name": "현대 캐스퍼",
+     "votes": 3,
+     "easy": [
+      {
+       "ai": "구글 AI 개요",
+       "text": "캐스퍼: 도심 위주 주행과 주차 편의성, 초기 비용을 최우선으로 둘 때 현실적인 대안입니다."
+      },
+      {
+       "ai": "네이버 AI 탭",
+       "text": "기아 모닝과 현대 캐스퍼: 주차 편의성과 유지비 절감"
+      }
+     ]
+    },
+    {
+     "name": "현대 코나",
+     "votes": 2
+    },
+    {
+     "name": "쉐보레 트랙스 크로스오버",
+     "votes": 2
+    },
+    {
+     "name": "현대 쏘나타",
+     "votes": 2
+    },
+    {
+     "name": "기아 K3",
+     "votes": 1
+    },
+    {
+     "name": "기아 니로 하이브리드",
+     "votes": 1
+    },
+    {
+     "name": "현대 캐스퍼 일렉트릭",
+     "votes": 1
+    }
+   ],
+   "cars_prev": [
     {
      "name": "현대 아반떼",
      "votes": 6
@@ -1310,57 +1446,49 @@
      "name": "기아 니로 하이브리드",
      "votes": 1
     }
-   ],
-   "cars_prev": [
-    {
-     "name": "현대 아반떼",
-     "votes": 6
-    },
-    {
-     "name": "기아 모닝",
-     "votes": 4
-    },
-    {
-     "name": "기아 레이",
-     "votes": 4
-    },
-    {
-     "name": "기아 K3",
-     "votes": 4
-    },
-    {
-     "name": "현대 캐스퍼",
-     "votes": 3
-    },
-    {
-     "name": "현대 코나",
-     "votes": 3
-    },
-    {
-     "name": "기아 셀토스",
-     "votes": 3
-    },
-    {
-     "name": "기아 K5",
-     "votes": 2
-    },
-    {
-     "name": "BMW 3시리즈",
-     "votes": 1
-    },
-    {
-     "name": "현대 쏘나타",
-     "votes": 1
-    }
    ]
   },
   {
    "slug": "electric-cars-long-distance-driving-ko",
    "text": "장거리 주행에 좋은 전기차는?",
-   "ok_4w": 26,
+   "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
    "cars_latest": [
+    {
+     "name": "현대 아이오닉 6",
+     "votes": 4
+    },
+    {
+     "name": "테슬라 Model 3",
+     "votes": 4
+    },
+    {
+     "name": "BMW iX3",
+     "votes": 2
+    },
+    {
+     "name": "현대 코나 일렉트릭",
+     "votes": 1
+    },
+    {
+     "name": "기아 레이 EV",
+     "votes": 1
+    },
+    {
+     "name": "기아 EV6",
+     "votes": 1
+    },
+    {
+     "name": "테슬라 Model Y",
+     "votes": 1
+    },
+    {
+     "name": "현대 아이오닉 5",
+     "votes": 1
+    }
+   ],
+   "cars_prev": [
     {
      "name": "현대 아이오닉 6",
      "votes": 4
@@ -1397,50 +1525,12 @@
      "name": "현대 아이오닉 5",
      "votes": 1
     }
-   ],
-   "cars_prev": [
-    {
-     "name": "현대 아이오닉 6",
-     "votes": 5
-    },
-    {
-     "name": "테슬라 Model 3",
-     "votes": 4
-    },
-    {
-     "name": "기아 EV6",
-     "votes": 3
-    },
-    {
-     "name": "테슬라 Model Y",
-     "votes": 2
-    },
-    {
-     "name": "현대 아이오닉 9",
-     "votes": 1
-    },
-    {
-     "name": "현대 아이오닉 5",
-     "votes": 1
-    },
-    {
-     "name": "BYD 돌핀",
-     "votes": 1
-    },
-    {
-     "name": "BMW iX3",
-     "votes": 1
-    },
-    {
-     "name": "현대 캐스퍼 일렉트릭",
-     "votes": 1
-    }
    ]
   },
   {
    "slug": "vehicles-cars-best-general-2",
    "text": "연비 좋은 하이브리드 세단 추천해 줘",
-   "ok_4w": 26,
+   "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
    "cars_latest": [
@@ -1449,11 +1539,15 @@
      "votes": 5
     },
     {
+     "name": "현대 쏘나타",
+     "votes": 5
+    },
+    {
      "name": "현대 아반떼",
      "votes": 4
     },
     {
-     "name": "현대 쏘나타",
+     "name": "현대 그랜저",
      "votes": 4
     },
     {
@@ -1462,15 +1556,11 @@
     },
     {
      "name": "기아 K8",
-     "votes": 2
-    },
-    {
-     "name": "현대 그랜저",
-     "votes": 2
+     "votes": 3
     },
     {
      "name": "기아 니로 하이브리드",
-     "votes": 2
+     "votes": 1
     }
    ],
    "cars_prev": [
@@ -1487,35 +1577,27 @@
      "votes": 4
     },
     {
-     "name": "현대 그랜저",
-     "votes": 3
-    },
-    {
-     "name": "기아 쏘렌토",
-     "votes": 2
-    },
-    {
      "name": "토요타 프리우스",
-     "votes": 2
-    },
-    {
-     "name": "기아 니로 하이브리드",
-     "votes": 2
+     "votes": 4
     },
     {
      "name": "기아 K8",
      "votes": 2
     },
     {
-     "name": "현대 코나",
-     "votes": 1
+     "name": "현대 그랜저",
+     "votes": 2
+    },
+    {
+     "name": "기아 니로 하이브리드",
+     "votes": 2
     }
    ]
   },
   {
    "slug": "vehicles-suvs-best-general-2",
    "text": "소형 SUV 추천해 줘",
-   "ok_4w": 26,
+   "ok_4w": 24,
    "mech_4w": 2,
    "ok_latest": 6,
    "cars_latest": [
@@ -1529,6 +1611,60 @@
     },
     {
      "name": "현대 코나",
+     "votes": 6,
+     "easy": [
+      {
+       "ai": "Claude",
+       "text": "현대 코나: 컴팩트한 크기로 주차가 편하면서도 SUV의 장점을 갖추고 있고, 가솔린·하이브리드·전기 중에서 고를 수 있습니다."
+      }
+     ]
+    },
+    {
+     "name": "현대 베뉴",
+     "votes": 4,
+     "easy": [
+      {
+       "ai": "제미나이",
+       "text": "베뉴: 현대차 라인업 중 가장 컴팩트한 SUV로, 높은 시트 포지션과 좁은 골목 주차도 부담 없는 크기가 장점입니다."
+      },
+      {
+       "ai": "구글 AI 개요",
+       "text": "현대 베뉴: 전장 4,040mm로 주차와 도심 골목 주행이 편하고, 겟차 DB 기준 1,994만~2,440만 원대로 1인 가구나 초보 운전자에게 적합합니다."
+      }
+     ]
+    },
+    {
+     "name": "기아 니로 하이브리드",
+     "votes": 3
+    },
+    {
+     "name": "KG모빌리티 티볼리",
+     "votes": 3
+    },
+    {
+     "name": "현대 코나 일렉트릭",
+     "votes": 2
+    },
+    {
+     "name": "기아 EV3",
+     "votes": 1
+    },
+    {
+     "name": "현대 캐스퍼 일렉트릭",
+     "votes": 1
+    }
+   ],
+   "cars_prev": [
+    {
+     "name": "기아 셀토스",
+     "votes": 6
+    },
+    {
+     "name": "쉐보레 트랙스 크로스오버",
+     "votes": 6
+    },
+    {
+     "name": "현대 코나",
      "votes": 6
     },
     {
@@ -1553,44 +1689,6 @@
     },
     {
      "name": "현대 코나 일렉트릭",
-     "votes": 1
-    },
-    {
-     "name": "현대 캐스퍼 일렉트릭",
-     "votes": 1
-    }
-   ],
-   "cars_prev": [
-    {
-     "name": "기아 셀토스",
-     "votes": 5
-    },
-    {
-     "name": "현대 코나",
-     "votes": 5
-    },
-    {
-     "name": "쉐보레 트랙스 크로스오버",
-     "votes": 4
-    },
-    {
-     "name": "기아 니로 하이브리드",
-     "votes": 3
-    },
-    {
-     "name": "KG모빌리티 티볼리",
-     "votes": 3
-    },
-    {
-     "name": "현대 베뉴",
-     "votes": 3
-    },
-    {
-     "name": "기아 EV3",
-     "votes": 1
-    },
-    {
-     "name": "현대 캐스퍼",
      "votes": 1
     },
     {
@@ -1602,10 +1700,56 @@
   {
    "slug": "vehicles-ev-best-general",
    "text": "요즘 살 만한 전기차 추천해 줘",
-   "ok_4w": 26,
+   "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
    "cars_latest": [
+    {
+     "name": "기아 EV3",
+     "votes": 5
+    },
+    {
+     "name": "현대 캐스퍼 일렉트릭",
+     "votes": 4
+    },
+    {
+     "name": "테슬라 Model Y",
+     "votes": 4
+    },
+    {
+     "name": "현대 아이오닉 5",
+     "votes": 3
+    },
+    {
+     "name": "현대 아이오닉 6",
+     "votes": 3
+    },
+    {
+     "name": "기아 EV6",
+     "votes": 3
+    },
+    {
+     "name": "기아 레이 EV",
+     "votes": 3
+    },
+    {
+     "name": "기아 EV5",
+     "votes": 2
+    },
+    {
+     "name": "현대 코나 일렉트릭",
+     "votes": 2
+    },
+    {
+     "name": "테슬라 Model 3",
+     "votes": 1
+    },
+    {
+     "name": "볼보 EX30",
+     "votes": 1
+    }
+   ],
+   "cars_prev": [
     {
      "name": "테슬라 Model Y",
      "votes": 6
@@ -1658,22 +1802,29 @@
      "name": "볼보 EX30",
      "votes": 1
     }
-   ],
-   "cars_prev": [
+   ]
+  },
+  {
+   "slug": "vehicles-ev-best-general-2",
+   "text": "전기 SUV 추천해 줘",
+   "ok_4w": 24,
+   "mech_4w": 0,
+   "ok_latest": 6,
+   "cars_latest": [
     {
      "name": "현대 아이오닉 5",
-     "votes": 5
-    },
-    {
-     "name": "기아 EV3",
-     "votes": 4
-    },
-    {
-     "name": "현대 캐스퍼 일렉트릭",
-     "votes": 4
+     "votes": 6
     },
     {
      "name": "테슬라 Model Y",
+     "votes": 5
+    },
+    {
+     "name": "기아 EV5",
+     "votes": 4
+    },
+    {
+     "name": "기아 EV3",
      "votes": 4
     },
     {
@@ -1681,16 +1832,16 @@
      "votes": 4
     },
     {
-     "name": "기아 EV5",
-     "votes": 2
-    },
-    {
-     "name": "현대 아이오닉 6",
-     "votes": 2
-    },
-    {
      "name": "볼보 EX30",
      "votes": 2
+    },
+    {
+     "name": "기아 EV9",
+     "votes": 2
+    },
+    {
+     "name": "현대 캐스퍼 일렉트릭",
+     "votes": 1
     },
     {
      "name": "BYD 돌핀",
@@ -1701,18 +1852,19 @@
      "votes": 1
     },
     {
-     "name": "기아 EV9",
+     "name": "BYD 씨라이언 7",
+     "votes": 1
+    },
+    {
+     "name": "현대 아이오닉 9",
+     "votes": 1
+    },
+    {
+     "name": "BMW iX3",
      "votes": 1
     }
-   ]
-  },
-  {
-   "slug": "vehicles-ev-best-general-2",
-   "text": "전기 SUV 추천해 줘",
-   "ok_4w": 25,
-   "mech_4w": 0,
-   "ok_latest": 6,
-   "cars_latest": [
+   ],
+   "cars_prev": [
     {
      "name": "현대 아이오닉 5",
      "votes": 6
@@ -1751,52 +1903,6 @@
     },
     {
      "name": "현대 코나 일렉트릭",
-     "votes": 1
-    },
-    {
-     "name": "BMW iX3",
-     "votes": 1
-    }
-   ],
-   "cars_prev": [
-    {
-     "name": "테슬라 Model Y",
-     "votes": 6
-    },
-    {
-     "name": "기아 EV3",
-     "votes": 4
-    },
-    {
-     "name": "기아 EV5",
-     "votes": 4
-    },
-    {
-     "name": "현대 아이오닉 5",
-     "votes": 3
-    },
-    {
-     "name": "현대 아이오닉 9",
-     "votes": 3
-    },
-    {
-     "name": "기아 EV6",
-     "votes": 2
-    },
-    {
-     "name": "기아 EV9",
-     "votes": 2
-    },
-    {
-     "name": "볼보 EX30",
-     "votes": 2
-    },
-    {
-     "name": "BYD 씨라이언 7",
-     "votes": 1
-    },
-    {
-     "name": "현대 캐스퍼 일렉트릭",
      "votes": 1
     },
     {
@@ -1808,10 +1914,44 @@
   {
    "slug": "vehicles-ev-best-general-3",
    "text": "수입 전기차 추천해 줘",
-   "ok_4w": 26,
+   "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
    "cars_latest": [
+    {
+     "name": "테슬라 Model Y",
+     "votes": 6
+    },
+    {
+     "name": "볼보 EX30",
+     "votes": 6
+    },
+    {
+     "name": "테슬라 Model 3",
+     "votes": 3
+    },
+    {
+     "name": "BMW iX3",
+     "votes": 3
+    },
+    {
+     "name": "BYD 돌핀",
+     "votes": 2
+    },
+    {
+     "name": "BYD 씨라이언 7",
+     "votes": 2
+    },
+    {
+     "name": "현대 코나 일렉트릭",
+     "votes": 1
+    },
+    {
+     "name": "현대 캐스퍼 일렉트릭",
+     "votes": 1
+    }
+   ],
+   "cars_prev": [
     {
      "name": "테슬라 Model Y",
      "votes": 5
@@ -1835,64 +1975,62 @@
     {
      "name": "BYD 씨라이언 7",
      "votes": 1
-    }
-   ],
-   "cars_prev": [
-    {
-     "name": "테슬라 Model 3",
-     "votes": 5
-    },
-    {
-     "name": "BMW iX3",
-     "votes": 5
-    },
-    {
-     "name": "테슬라 Model Y",
-     "votes": 4
-    },
-    {
-     "name": "BYD 돌핀",
-     "votes": 4
-    },
-    {
-     "name": "볼보 EX30",
-     "votes": 3
-    },
-    {
-     "name": "BYD 씨라이언 7",
-     "votes": 3
     }
    ]
   },
   {
    "slug": "vehicles-ev-best-general-4",
    "text": "도심용 소형 전기차 추천해 줘",
-   "ok_4w": 26,
+   "ok_4w": 24,
    "mech_4w": 2,
    "ok_latest": 6,
    "cars_latest": [
     {
      "name": "현대 캐스퍼 일렉트릭",
-     "votes": 5
+     "votes": 5,
+     "easy": [
+      {
+       "ai": "Claude",
+       "text": "일일 주행거리가 50km 안팎이고 도심 주행이 대부분이라면 주차와 운전이 편한 캐스퍼 일렉트릭이 권장된다는 평가가 많습니다 일일 주행거리가 50km 내외이고 도심 주행 비중이 높다면 운전과 주차가 용이한 캐스퍼 일렉트릭을 권장합니다."
+      },
+      {
+       "ai": "구글 AI 개요",
+       "text": "대한민국 기준 도심용 소형 전기차 중에서는 현대 캐스퍼 일렉트릭 이 주차 편의성, 주행거리, 가격 균형 면에서 가장 무난한 첫 번째 선택지입니다."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "text": "| 현대 캐스퍼 일렉트릭 | 첫 전기차 밸런스형 | 경차급의 주차 편의성과 도심 주행 및 가끔 외곽 이동에 적합합니다."
+      }
+     ]
     },
     {
      "name": "기아 레이 EV",
-     "votes": 5
+     "votes": 5,
+     "easy": [
+      {
+       "ai": "Claude",
+       "text": "경차 규격이라 주차와 통행에 부담이 적고, 한 자료는 도심 단거리 출퇴근(하루 50km 이내)의 최우선 추천으로 꼽으면서 주차·통행료 할인 혜택을 언급합니다 기아 레이 EV (경차, 2,000만 원 초반, 주차·통행료 할인)."
+      },
+      {
+       "ai": "네이버 AI 브리핑",
+       "text": "| 기아 레이 EV | 가성비·주차·생활형 EV | 박스형 구조로 공간 활용성이 뛰어나며, 도심 주차가 용이합니다."
+      }
+     ]
     },
     {
      "name": "BYD 돌핀",
-     "votes": 4
+     "votes": 5
     },
     {
      "name": "기아 EV3",
-     "votes": 4
-    },
-    {
-     "name": "현대 코나 일렉트릭",
-     "votes": 1
+     "votes": 2
     },
     {
      "name": "볼보 EX30",
+     "votes": 1
+    },
+    {
+     "name": "현대 코나 일렉트릭",
      "votes": 1
     }
    ],
@@ -1906,16 +2044,16 @@
      "votes": 5
     },
     {
-     "name": "기아 EV3",
-     "votes": 5
-    },
-    {
      "name": "BYD 돌핀",
      "votes": 4
     },
     {
+     "name": "기아 EV3",
+     "votes": 4
+    },
+    {
      "name": "현대 코나 일렉트릭",
-     "votes": 2
+     "votes": 1
     },
     {
      "name": "볼보 EX30",
@@ -1926,10 +2064,56 @@
   {
    "slug": "suvs-families-ko",
    "text": "가족용으로 좋은 SUV는?",
-   "ok_4w": 26,
-   "mech_4w": 0,
+   "ok_4w": 24,
+   "mech_4w": 1,
    "ok_latest": 6,
    "cars_latest": [
+    {
+     "name": "기아 쏘렌토",
+     "votes": 4
+    },
+    {
+     "name": "현대 싼타페",
+     "votes": 4
+    },
+    {
+     "name": "현대 팰리세이드",
+     "votes": 4
+    },
+    {
+     "name": "기아 EV9",
+     "votes": 3
+    },
+    {
+     "name": "현대 아이오닉 9",
+     "votes": 2
+    },
+    {
+     "name": "볼보 XC90",
+     "votes": 1
+    },
+    {
+     "name": "테슬라 Model Y",
+     "votes": 1
+    },
+    {
+     "name": "기아 카니발",
+     "votes": 1
+    },
+    {
+     "name": "제네시스 GV80",
+     "votes": 1
+    },
+    {
+     "name": "기아 셀토스",
+     "votes": 1
+    },
+    {
+     "name": "현대 코나",
+     "votes": 1
+    }
+   ],
+   "cars_prev": [
     {
      "name": "기아 쏘렌토",
      "votes": 5
@@ -1978,68 +2162,26 @@
      "name": "기아 EV9",
      "votes": 1
     }
-   ],
-   "cars_prev": [
-    {
-     "name": "기아 쏘렌토",
-     "votes": 6
-    },
-    {
-     "name": "현대 싼타페",
-     "votes": 6
-    },
-    {
-     "name": "현대 팰리세이드",
-     "votes": 5
-    },
-    {
-     "name": "기아 스포티지",
-     "votes": 4
-    },
-    {
-     "name": "기아 카니발",
-     "votes": 3
-    },
-    {
-     "name": "기아 EV9",
-     "votes": 2
-    },
-    {
-     "name": "기아 셀토스",
-     "votes": 2
-    },
-    {
-     "name": "현대 투싼",
-     "votes": 2
-    },
-    {
-     "name": "기아 EV3",
-     "votes": 1
-    },
-    {
-     "name": "현대 아이오닉 9",
-     "votes": 1
-    }
    ]
   },
   {
    "slug": "vehicles-cars-best-general-3",
    "text": "준대형 세단 추천해 줘",
-   "ok_4w": 26,
+   "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
    "cars_latest": [
-    {
-     "name": "기아 K8",
-     "votes": 6
-    },
     {
      "name": "현대 그랜저",
      "votes": 6
     },
     {
+     "name": "기아 K8",
+     "votes": 6
+    },
+    {
      "name": "제네시스 G80",
-     "votes": 2
+     "votes": 3
     },
     {
      "name": "BMW 5시리즈",
@@ -2048,24 +2190,28 @@
     {
      "name": "메르세데스-벤츠 E클래스",
      "votes": 2
+    },
+    {
+     "name": "렉서스 ES",
+     "votes": 1
     }
    ],
    "cars_prev": [
+    {
+     "name": "기아 K8",
+     "votes": 6
+    },
     {
      "name": "현대 그랜저",
      "votes": 6
     },
     {
-     "name": "기아 K8",
-     "votes": 5
-    },
-    {
      "name": "제네시스 G80",
-     "votes": 4
+     "votes": 2
     },
     {
      "name": "BMW 5시리즈",
-     "votes": 3
+     "votes": 2
     },
     {
      "name": "메르세데스-벤츠 E클래스",
@@ -2076,7 +2222,7 @@
   {
    "slug": "vehicles-suvs-best-general-5",
    "text": "수입 SUV 추천해 줘",
-   "ok_4w": 25,
+   "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
    "cars_latest": [
@@ -2089,7 +2235,19 @@
      "votes": 4
     },
     {
+     "name": "BMW X5",
+     "votes": 4
+    },
+    {
+     "name": "메르세데스-벤츠 GLE",
+     "votes": 4
+    },
+    {
      "name": "메르세데스-벤츠 GLC",
+     "votes": 3
+    },
+    {
+     "name": "볼보 XC90",
      "votes": 3
     },
     {
@@ -2097,24 +2255,14 @@
      "votes": 3
     },
     {
-     "name": "BMW X5",
-     "votes": 3
-    },
-    {
-     "name": "메르세데스-벤츠 GLE",
-     "votes": 2
-    },
-    {
-     "name": "볼보 XC90",
-     "votes": 2
-    },
-    {
      "name": "볼보 EX30",
-     "votes": 1
-    },
-    {
-     "name": "토요타 RAV4 하이브리드",
-     "votes": 1
+     "votes": 1,
+     "easy": [
+      {
+       "ai": "네이버 AI 브리핑",
+       "text": "소형 SUV 고려 시: 볼보 XC40이나 볼보 EX30과 같은 소형 SUV는 주차 편의성이 좋고 시야 확보에 유리하여 일상 주행에 적합합니다."
+      }
+     ]
     }
    ],
    "cars_prev": [
@@ -2124,18 +2272,6 @@
     },
     {
      "name": "볼보 XC60",
-     "votes": 5
-    },
-    {
-     "name": "BMW X5",
-     "votes": 5
-    },
-    {
-     "name": "메르세데스-벤츠 GLE",
-     "votes": 5
-    },
-    {
-     "name": "테슬라 Model Y",
      "votes": 4
     },
     {
@@ -2143,15 +2279,27 @@
      "votes": 3
     },
     {
+     "name": "테슬라 Model Y",
+     "votes": 3
+    },
+    {
+     "name": "BMW X5",
+     "votes": 3
+    },
+    {
+     "name": "메르세데스-벤츠 GLE",
+     "votes": 2
+    },
+    {
      "name": "볼보 XC90",
      "votes": 2
     },
     {
-     "name": "토요타 RAV4 하이브리드",
-     "votes": 2
+     "name": "볼보 EX30",
+     "votes": 1
     },
     {
-     "name": "볼보 EX30",
+     "name": "토요타 RAV4 하이브리드",
      "votes": 1
     }
    ]
@@ -2159,67 +2307,33 @@
   {
    "slug": "vehicles-cars-best-general-4",
    "text": "고급 세단 추천해 줘",
-   "ok_4w": 26,
+   "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
    "cars_latest": [
     {
-     "name": "제네시스 G90",
-     "votes": 5
-    },
-    {
      "name": "제네시스 G80",
-     "votes": 4
-    },
-    {
-     "name": "메르세데스-벤츠 E클래스",
-     "votes": 4
-    },
-    {
-     "name": "BMW 5시리즈",
-     "votes": 4
+     "votes": 5
     },
     {
      "name": "메르세데스-벤츠 S-클래스",
      "votes": 4
+    },
+    {
+     "name": "제네시스 G90",
+     "votes": 4
+    },
+    {
+     "name": "메르세데스-벤츠 E클래스",
+     "votes": 3
+    },
+    {
+     "name": "BMW 5시리즈",
+     "votes": 3
     },
     {
      "name": "렉서스 ES",
      "votes": 2
-    },
-    {
-     "name": "BMW 3시리즈",
-     "votes": 1
-    }
-   ],
-   "cars_prev": [
-    {
-     "name": "제네시스 G90",
-     "votes": 5
-    },
-    {
-     "name": "메르세데스-벤츠 E클래스",
-     "votes": 5
-    },
-    {
-     "name": "제네시스 G80",
-     "votes": 4
-    },
-    {
-     "name": "메르세데스-벤츠 S-클래스",
-     "votes": 4
-    },
-    {
-     "name": "BMW 5시리즈",
-     "votes": 4
-    },
-    {
-     "name": "BMW 3시리즈",
-     "votes": 1
-    },
-    {
-     "name": "렉서스 ES",
-     "votes": 1
     },
     {
      "name": "현대 그랜저",
@@ -2228,13 +2342,47 @@
     {
      "name": "기아 K8",
      "votes": 1
+    },
+    {
+     "name": "BMW 3시리즈",
+     "votes": 1
+    }
+   ],
+   "cars_prev": [
+    {
+     "name": "제네시스 G90",
+     "votes": 5
+    },
+    {
+     "name": "제네시스 G80",
+     "votes": 4
+    },
+    {
+     "name": "메르세데스-벤츠 E클래스",
+     "votes": 4
+    },
+    {
+     "name": "BMW 5시리즈",
+     "votes": 4
+    },
+    {
+     "name": "메르세데스-벤츠 S-클래스",
+     "votes": 4
+    },
+    {
+     "name": "렉서스 ES",
+     "votes": 2
+    },
+    {
+     "name": "BMW 3시리즈",
+     "votes": 1
     }
    ]
   },
   {
    "slug": "vehicles-suvs-best-general-4",
    "text": "7인승 대형 SUV 추천해 줘",
-   "ok_4w": 26,
+   "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
    "cars_latest": [
@@ -2244,40 +2392,32 @@
     },
     {
      "name": "기아 EV9",
-     "votes": 4
+     "votes": 3
     },
     {
      "name": "현대 아이오닉 9",
-     "votes": 4
-    },
-    {
-     "name": "현대 싼타페",
-     "votes": 3
-    },
-    {
-     "name": "볼보 XC90",
-     "votes": 3
+     "votes": 2
     },
     {
      "name": "기아 카니발",
-     "votes": 3
-    },
-    {
-     "name": "기아 쏘렌토",
      "votes": 2
     },
     {
      "name": "제네시스 GV80",
+     "votes": 2
+    },
+    {
+     "name": "기아 쏘렌토",
+     "votes": 1
+    },
+    {
+     "name": "볼보 XC90",
      "votes": 1
     }
    ],
    "cars_prev": [
     {
      "name": "현대 팰리세이드",
-     "votes": 6
-    },
-    {
-     "name": "현대 아이오닉 9",
      "votes": 5
     },
     {
@@ -2285,23 +2425,27 @@
      "votes": 4
     },
     {
-     "name": "제네시스 GV80",
-     "votes": 2
+     "name": "현대 아이오닉 9",
+     "votes": 4
+    },
+    {
+     "name": "현대 싼타페",
+     "votes": 3
+    },
+    {
+     "name": "볼보 XC90",
+     "votes": 3
+    },
+    {
+     "name": "기아 카니발",
+     "votes": 3
     },
     {
      "name": "기아 쏘렌토",
      "votes": 2
     },
     {
-     "name": "기아 카니발",
-     "votes": 2
-    },
-    {
-     "name": "현대 싼타페",
-     "votes": 2
-    },
-    {
-     "name": "볼보 XC90",
+     "name": "제네시스 GV80",
      "votes": 1
     }
    ]
