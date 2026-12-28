@@ -73,6 +73,16 @@ bash scripts/check.sh             # 집계, 사이트, 화면 검사 전부
 python3 scripts/single.py out.html  # HTML 한 파일로 합치기
 ```
 
+### 코드에서 확인할 곳
+
+| 확인할 것 | 코드 |
+| --- | --- |
+| 오류, 느린 응답, 다시 시도 안내 | [`web/app.js`](web/app.js)의 `LOAD`, `phase()`, `load()` |
+| 추천 차와 비율 옆 GenRank.com 원문 링크, 측정 주 | [`web/app.js`](web/app.js)의 `src`, `srcQ`, 정적 페이지는 [`scripts/build_pages.mjs`](scripts/build_pages.mjs)의 `srcLine()` |
+| 새 측정 주를 찾아 없는 주만 받아 갱신 | [`src/collect.mjs`](src/collect.mjs)의 `latestWeeks()`, [`scripts/refresh.sh`](scripts/refresh.sh) |
+| 질문 20쪽, 차종 56쪽의 제목, 설명, 공유 그림 | [`scripts/build_pages.mjs`](scripts/build_pages.mjs) |
+| 휴대폰, 작은 휴대폰, PC 배치와 다크 모드 | [`web/styles.css`](web/styles.css) |
+
 `check.sh`는 질문 20개와 규격 5개의 모든 판정을 원본과 대조하고, 밀기 조작, 화면 크기, 다크 모드, 자료 실패와 지연, 잘못된 주소, 정적 페이지의 메타 정보와 링크를 확인해요. 
 
 | 상태 | 화면 안내 | 직접 보기 |

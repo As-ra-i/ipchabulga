@@ -379,7 +379,7 @@ function bind() {
     if (b.className === 'drop') { keepMine({ cars: mine.cars.filter(n => n !== b.dataset.car) }); renderMine(); return; }
     pick({ q: bestQ(b.dataset.car), car: b.dataset.car }); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
   };
-  $('why').onclick = e => { if (e.target.closest('a')) { e.preventDefault(); $('mine').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); } };
+  $('why').onclick = e => { if (e.target.closest('a[href="#mine"]')) { e.preventDefault(); $('mine').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); } };
   $('stage').onclick = () => run();
   const sound = () => $('sound').setAttribute('aria-pressed', soundOn);
   $('sound').onclick = () => { soundOn = !soundOn; sound(); wakeAudio(); try { localStorage.setItem('sound', soundOn ? 'on' : 'off'); } catch {} };
@@ -464,7 +464,7 @@ function start(b) {
   const M = B.meta, pct = n => (n / M.total_ok_responses * 100).toFixed(1), mech = M.kw_hits['기계식'], rate = M.fail_rates_4w.legacy_medium;
   phase('ready');
   freshWeek = !!mine.week && mine.week < M.latest_week; keepMine({ week: M.latest_week });
-  intro = `<span>AI 답변 ${M.total_ok_responses}편 중 <b>기계식 주차를 말한 건 ${pct(mech)}%</b>뿐이에요.</span> <span>그런데 <b>추천 차의 ${rate}%</b>는 구축 중형 주차타워에 못 들어가요.</span>`;
+  intro = `<span><a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener" aria-label="GenRank.com이 모은 AI 답변 ${M.total_ok_responses}편, 새 창">AI 답변 ${M.total_ok_responses}편</a> 중 <b>기계식 주차를 말한 건 ${pct(mech)}%</b>뿐이에요.</span> <span>그런데 <b>추천 차의 ${rate}%</b>는 구축 중형 주차타워에 못 들어가요.</span>`;
   $('evTitle').textContent = `AI 답변 ${M.total_ok_responses}편 중 기계식 주차를 말한 건 ${mech}편`;
   $('evBody').textContent = `자동차 추천 질문 ${M.total_questions}개를 ${M.weeks.length}주 동안 모은 답변이에요. ‘기계식’은 ${pct(mech)}%, ‘중량’은 ${M.kw_hits['중량']}편(${pct(M.kw_hits['중량'])}%)에만 나왔어요. 그런데 구축 중형 주차타워에는 추천의 ${rate}%가 못 들어가요.`;
   const [bad, all] = M.fail_counts_4w.legacy_medium.split('/');
