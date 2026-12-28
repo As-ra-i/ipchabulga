@@ -25,78 +25,746 @@
   "matched_mentions_4w": 2287,
   "total_mentions_4w": 2986,
   "coverage_4w": 76.6,
-  "fail_rates_4w": {
-   "legacy_medium": 72.7,
-   "legacy_medium_strict": 88.1,
-   "legacy_large_sedan": 65.5,
-   "legacy_large_rv": 5.9,
-   "new_2025_medium": 6.3
+  "fail_4w": {
+   "m": [
+    2049,
+    2014,
+    2014,
+    1662,
+    144
+   ],
+   "l": [
+    1499,
+    1499,
+    135,
+    135,
+    0
+   ]
   },
-  "fail_counts_4w": {
-   "legacy_medium": "1662/2287",
-   "legacy_medium_strict": "2014/2287",
-   "legacy_large_sedan": "1499/2287",
-   "legacy_large_rv": "135/2287",
-   "new_2025_medium": "144/2287"
+  "nation_fail_4w": {
+   "m": 85.3,
+   "l": 42.6
   },
   "easy_4w": 64,
   "easy_fail_4w": 50,
   "rank1_fail_latest": {
-   "legacy_medium": "13/20",
-   "legacy_medium_strict": "18/20",
-   "legacy_large_sedan": "12/20",
-   "legacy_large_rv": "0/20",
-   "new_2025_medium": "0/20"
+   "m": [
+    18,
+    18,
+    18,
+    13,
+    0
+   ],
+   "l": [
+    12,
+    12,
+    0,
+    0,
+    0
+   ]
   }
  },
- "standards": {
-  "legacy_medium": {
-   "label": "구축 중형 기계식",
-   "sub": "2025년 이전 허가 오피스텔·상가·구축 아파트 다수",
-   "law": "종전 주차장법 시행규칙 제16조의2 (중형)",
-   "length": 5050,
-   "width": 1900,
-   "width_strict": 1850,
-   "height": 1550,
-   "weight": 1850
+ "cats": [
+  [
+   "products-vehicles-ev",
+   "전기차"
+  ],
+  [
+   "products-vehicles-suvs",
+   "SUV 및 크로스오버"
+  ],
+  [
+   "products-vehicles-cars",
+   "승용차 및 세단"
+  ]
+ ],
+ "eras": [
+  {
+   "from": "19960630",
+   "act": "건설교통부령 제69호",
+   "law": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=45940&efYd=19960630",
+   "m": {
+    "length": 5050,
+    "width": 1850,
+    "height": 1550,
+    "weight": 1600
+   },
+   "l": {
+    "length": 5750,
+    "width": 2050,
+    "height": 1550,
+    "weight": 2200
+   }
   },
-  "legacy_medium_strict": {
-   "label": "구축 중형 (협소 1,850)",
-   "sub": "현장 안내판 전폭 1,850mm 제한 주차타워",
-   "law": "구축 현장 안전검사확인증 다수 표기",
-   "length": 5050,
-   "width": 1850,
-   "height": 1550,
-   "weight": 1850
+  {
+   "from": "20040701",
+   "act": "건설교통부령 제401호",
+   "law": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=48485&efYd=20040701",
+   "m": {
+    "length": 5050,
+    "width": 1850,
+    "height": 1550,
+    "weight": 1850
+   },
+   "l": {
+    "length": 5750,
+    "width": 2150,
+    "height": 1550,
+    "weight": 2200
+   }
   },
-  "legacy_large_sedan": {
-   "label": "구축 대형 (세단형)",
-   "sub": "높이 1,550mm 제한 대형 주차타워",
-   "law": "시행규칙에 따로 없는 현장 세단 전용 규격 (높이 1,550mm 제한)",
-   "length": 5750,
-   "width": 2150,
-   "height": 1550,
-   "weight": 2200
+  {
+   "from": "20101029",
+   "act": "국토해양부령 제304호",
+   "law": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=108497&efYd=20101029",
+   "m": {
+    "length": 5050,
+    "width": 1850,
+    "height": 1550,
+    "weight": 1850
+   },
+   "l": {
+    "length": 5750,
+    "width": 2150,
+    "height": 1850,
+    "weight": 2200
+   }
   },
-  "legacy_large_rv": {
-   "label": "구축 대형 (RV·SUV형)",
-   "sub": "SUV 진입 가능 대형 주차타워 (무게 2,200kg)",
-   "law": "종전 주차장법 시행규칙 제16조의2 (대형 RV)",
-   "length": 5750,
-   "width": 2150,
-   "height": 1850,
-   "weight": 2200
+  {
+   "from": "20160412",
+   "act": "국토교통부령 제302호",
+   "law": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=182554&efYd=20160412",
+   "m": {
+    "length": 5050,
+    "width": 1900,
+    "height": 1550,
+    "weight": 1850
+   },
+   "l": {
+    "length": 5750,
+    "width": 2150,
+    "height": 1850,
+    "weight": 2200
+   }
   },
-  "new_2025_medium": {
-   "label": "2026 신축 중형",
-   "sub": "2026년 3월 31일 시행 개정 주차장법 신축 기준",
-   "law": "개정 주차장법 시행규칙 (2025년 9월 30일 공포 · 2026년 3월 31일 시행)",
-   "length": 5200,
-   "width": 2000,
-   "height": 1850,
-   "weight": 2350
+  {
+   "from": "20260331",
+   "act": "국토교통부령 제1527호",
+   "law": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=279253&efYd=20260331",
+   "m": {
+    "length": 5200,
+    "width": 2000,
+    "height": 1850,
+    "weight": 2350
+   },
+   "l": {
+    "length": 5750,
+    "width": 2150,
+    "height": 1850,
+    "weight": 2650
+   }
   }
+ ],
+ "nation": {
+  "asof": "2026-11",
+  "registered": 8069276,
+  "places": 32537,
+  "eras": [
+   17216,
+   2812,
+   5033,
+   7474,
+   2
+  ],
+  "years": [
+   [
+    1955,
+    0,
+    1
+   ],
+   [
+    1957,
+    0,
+    1
+   ],
+   [
+    1961,
+    0,
+    1
+   ],
+   [
+    1963,
+    0,
+    2
+   ],
+   [
+    1964,
+    0,
+    1
+   ],
+   [
+    1965,
+    0,
+    3
+   ],
+   [
+    1966,
+    0,
+    1
+   ],
+   [
+    1967,
+    0,
+    2
+   ],
+   [
+    1968,
+    0,
+    3
+   ],
+   [
+    1969,
+    0,
+    7
+   ],
+   [
+    1970,
+    0,
+    7
+   ],
+   [
+    1971,
+    0,
+    8
+   ],
+   [
+    1972,
+    0,
+    3
+   ],
+   [
+    1973,
+    0,
+    5
+   ],
+   [
+    1974,
+    0,
+    7
+   ],
+   [
+    1975,
+    0,
+    11
+   ],
+   [
+    1976,
+    0,
+    19
+   ],
+   [
+    1977,
+    0,
+    11
+   ],
+   [
+    1978,
+    0,
+    24
+   ],
+   [
+    1979,
+    0,
+    18
+   ],
+   [
+    1980,
+    0,
+    43
+   ],
+   [
+    1981,
+    0,
+    46
+   ],
+   [
+    1982,
+    0,
+    55
+   ],
+   [
+    1983,
+    0,
+    133
+   ],
+   [
+    1984,
+    0,
+    102
+   ],
+   [
+    1985,
+    0,
+    120
+   ],
+   [
+    1986,
+    0,
+    156
+   ],
+   [
+    1987,
+    0,
+    288
+   ],
+   [
+    1988,
+    0,
+    433
+   ],
+   [
+    1989,
+    0,
+    648
+   ],
+   [
+    1990,
+    0,
+    626
+   ],
+   [
+    1991,
+    0,
+    1063
+   ],
+   [
+    1992,
+    0,
+    1014
+   ],
+   [
+    1993,
+    0,
+    1472
+   ],
+   [
+    1994,
+    0,
+    1439
+   ],
+   [
+    1995,
+    0,
+    1404
+   ],
+   [
+    1996,
+    0,
+    1347
+   ],
+   [
+    1997,
+    0,
+    1015
+   ],
+   [
+    1998,
+    0,
+    237
+   ],
+   [
+    1999,
+    0,
+    333
+   ],
+   [
+    2000,
+    0,
+    669
+   ],
+   [
+    2001,
+    0,
+    964
+   ],
+   [
+    2002,
+    0,
+    1802
+   ],
+   [
+    2003,
+    0,
+    1331
+   ],
+   [
+    2004,
+    0,
+    341
+   ],
+   [
+    2004,
+    1,
+    245
+   ],
+   [
+    2005,
+    1,
+    401
+   ],
+   [
+    2006,
+    1,
+    569
+   ],
+   [
+    2007,
+    1,
+    565
+   ],
+   [
+    2008,
+    1,
+    447
+   ],
+   [
+    2009,
+    1,
+    247
+   ],
+   [
+    2010,
+    1,
+    338
+   ],
+   [
+    2010,
+    2,
+    102
+   ],
+   [
+    2011,
+    2,
+    708
+   ],
+   [
+    2012,
+    2,
+    806
+   ],
+   [
+    2013,
+    2,
+    686
+   ],
+   [
+    2014,
+    2,
+    899
+   ],
+   [
+    2015,
+    2,
+    1443
+   ],
+   [
+    2016,
+    2,
+    389
+   ],
+   [
+    2016,
+    3,
+    1179
+   ],
+   [
+    2017,
+    3,
+    1486
+   ],
+   [
+    2018,
+    3,
+    1137
+   ],
+   [
+    2019,
+    3,
+    960
+   ],
+   [
+    2020,
+    3,
+    967
+   ],
+   [
+    2021,
+    3,
+    865
+   ],
+   [
+    2022,
+    3,
+    525
+   ],
+   [
+    2023,
+    3,
+    187
+   ],
+   [
+    2024,
+    3,
+    117
+   ],
+   [
+    2025,
+    3,
+    46
+   ],
+   [
+    2026,
+    3,
+    5
+   ],
+   [
+    2026,
+    4,
+    2
+   ]
+  ],
+  "finished_after": 177,
+  "finished_after_new": 1,
+  "sido": {
+   "서울특별시": 12580,
+   "부산광역시": 5274,
+   "경기도": 4187,
+   "인천광역시": 2168,
+   "대구광역시": 1603,
+   "경상남도": 1224,
+   "전남광주통합특별시": 1064,
+   "대전광역시": 968,
+   "경상북도": 702,
+   "울산광역시": 620,
+   "충청남도": 554,
+   "강원특별자치도": 480,
+   "제주특별자치도": 457,
+   "충청북도": 423,
+   "전북특별자치도": 216,
+   "세종특별자치시": 17
+  },
+  "examples": "#1114014800|서울특별시 중구 을지로6가\n18-12|두산타워|장충단로 275|199511|405\n#1153010200|서울특별시 구로구 구로동\n3-25|신도림테크노마트|새말로 97|200502|152\n#1213010200|전남광주통합특별시 여수시 수정동\n621|신라스테이 여수|수정3길 8|202005|44\n#1168010800|서울특별시 강남구 논현동\n216-10|심산빌딩||202607|16"
  },
+ "years": [
+  [
+   1990,
+   1991,
+   {
+    "name": "엑셀",
+    "maker": "현대",
+    "type": "옛 세단",
+    "length": 4275,
+    "width": 1605,
+    "height": 1385,
+    "weight": 950
+   }
+  ],
+  [
+   1992,
+   1993,
+   {
+    "name": "엘란트라",
+    "maker": "현대",
+    "type": "옛 세단",
+    "length": 4375,
+    "width": 1675,
+    "height": 1395,
+    "weight": 1101
+   }
+  ],
+  [
+   1994,
+   1997,
+   {
+    "name": "쏘나타",
+    "maker": "현대",
+    "type": "옛 세단",
+    "length": 4700,
+    "width": 1770,
+    "height": 1405,
+    "weight": 1280
+   }
+  ],
+  [
+   1998,
+   1998,
+   {
+    "name": "마티즈",
+    "maker": "대우",
+    "type": "경차",
+    "length": 3495,
+    "width": 1495,
+    "height": 1485,
+    "weight": 795
+   }
+  ],
+  [
+   1999,
+   2000,
+   {
+    "name": "쏘나타",
+    "maker": "현대",
+    "type": "옛 세단",
+    "length": 4710,
+    "width": 1820,
+    "height": 1420,
+    "weight": 1395
+   }
+  ],
+  [
+   2001,
+   2004,
+   {
+    "name": "쏘나타",
+    "maker": "현대",
+    "type": "옛 세단",
+    "length": 4745,
+    "width": 1820,
+    "height": 1420,
+    "weight": 1458
+   }
+  ],
+  [
+   2005,
+   2009,
+   {
+    "name": "쏘나타",
+    "maker": "현대",
+    "type": "중형 세단",
+    "length": 4800,
+    "width": 1830,
+    "height": 1475,
+    "weight": 1443
+   }
+  ],
+  [
+   2010,
+   2010,
+   {
+    "name": "쏘나타",
+    "maker": "현대",
+    "type": "중형 세단",
+    "length": 4820,
+    "width": 1835,
+    "height": 1470,
+    "weight": 1410
+   }
+  ],
+  [
+   2011,
+   2013,
+   {
+    "name": "아반떼",
+    "maker": "현대",
+    "type": "준중형 세단",
+    "length": 4530,
+    "width": 1775,
+    "height": 1435,
+    "weight": 1190
+   }
+  ],
+  [
+   2014,
+   2015,
+   {
+    "name": "쏘나타",
+    "maker": "현대",
+    "type": "중형 세단",
+    "length": 4855,
+    "width": 1865,
+    "height": 1475,
+    "weight": 1460
+   }
+  ],
+  [
+   2016,
+   2016,
+   {
+    "name": "아반떼",
+    "maker": "현대",
+    "type": "준중형 세단",
+    "length": 4570,
+    "width": 1800,
+    "height": 1440,
+    "weight": 1250
+   }
+  ],
+  [
+   2017,
+   2019,
+   {
+    "name": "그랜저",
+    "maker": "현대",
+    "type": "준대형 세단",
+    "length": 4930,
+    "width": 1865,
+    "height": 1470,
+    "weight": 1550
+   }
+  ],
+  [
+   2020,
+   2021,
+   {
+    "name": "그랜저",
+    "maker": "현대",
+    "type": "준대형 세단",
+    "length": 4990,
+    "width": 1875,
+    "height": 1470,
+    "weight": 1575
+   }
+  ],
+  [
+   2022,
+   2022,
+   {
+    "name": "쏘렌토",
+    "maker": "기아",
+    "type": "중형 SUV",
+    "length": 4810,
+    "width": 1900,
+    "height": 1695,
+    "weight": 1700
+   }
+  ],
+  [
+   2023,
+   2023,
+   {
+    "name": "그랜저",
+    "maker": "현대",
+    "type": "준대형 세단",
+    "length": 5035,
+    "width": 1880,
+    "height": 1460,
+    "weight": 1620
+   }
+  ],
+  [
+   2024,
+   2025,
+   {
+    "name": "쏘렌토",
+    "maker": "기아",
+    "type": "중형 SUV",
+    "length": 4815,
+    "width": 1900,
+    "height": 1695,
+    "weight": 1765
+   }
+  ]
+ ],
  "models": {
   "기아 EV3": {
    "brand": "기아",
@@ -663,6 +1331,7 @@
   {
    "slug": "electric-cars-offer-value-money-ko",
    "text": "가성비 좋은 전기차는?",
+   "cat": "products-vehicles-ev",
    "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
@@ -760,6 +1429,7 @@
   {
    "slug": "suvs-offer-value-price-ko",
    "text": "가성비 좋은 SUV는?",
+   "cat": "products-vehicles-suvs",
    "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
@@ -879,6 +1549,7 @@
   {
    "slug": "vehicles-cars-choose-general",
    "text": "세단 사려는데 어떤 차가 좋아?",
+   "cat": "products-vehicles-cars",
    "ok_4w": 24,
    "mech_4w": 1,
    "ok_latest": 6,
@@ -970,6 +1641,7 @@
   {
    "slug": "vehicles-suvs-best-general",
    "text": "SUV 추천 순위 알려줘",
+   "cat": "products-vehicles-suvs",
    "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
@@ -1113,6 +1785,7 @@
   {
    "slug": "sedans-offer-value-money-ko",
    "text": "가성비 좋은 세단은?",
+   "cat": "products-vehicles-cars",
    "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
@@ -1180,6 +1853,7 @@
   {
    "slug": "vehicles-cars-best-general",
    "text": "경차 추천해 줘",
+   "cat": "products-vehicles-cars",
    "ok_4w": 24,
    "mech_4w": 1,
    "ok_latest": 6,
@@ -1237,6 +1911,7 @@
   {
    "slug": "vehicles-suvs-best-general-3",
    "text": "하이브리드 SUV 추천해 줘",
+   "cat": "products-vehicles-suvs",
    "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
@@ -1328,6 +2003,7 @@
   {
    "slug": "cars-first-time-buyers-ko",
    "text": "생애 첫 차로 좋은 승용차는?",
+   "cat": "products-vehicles-cars",
    "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
@@ -1451,6 +2127,7 @@
   {
    "slug": "electric-cars-long-distance-driving-ko",
    "text": "장거리 주행에 좋은 전기차는?",
+   "cat": "products-vehicles-ev",
    "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
@@ -1530,6 +2207,7 @@
   {
    "slug": "vehicles-cars-best-general-2",
    "text": "연비 좋은 하이브리드 세단 추천해 줘",
+   "cat": "products-vehicles-cars",
    "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
@@ -1597,6 +2275,7 @@
   {
    "slug": "vehicles-suvs-best-general-2",
    "text": "소형 SUV 추천해 줘",
+   "cat": "products-vehicles-suvs",
    "ok_4w": 24,
    "mech_4w": 2,
    "ok_latest": 6,
@@ -1700,6 +2379,7 @@
   {
    "slug": "vehicles-ev-best-general",
    "text": "요즘 살 만한 전기차 추천해 줘",
+   "cat": "products-vehicles-ev",
    "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
@@ -1807,6 +2487,7 @@
   {
    "slug": "vehicles-ev-best-general-2",
    "text": "전기 SUV 추천해 줘",
+   "cat": "products-vehicles-ev",
    "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
@@ -1914,6 +2595,7 @@
   {
    "slug": "vehicles-ev-best-general-3",
    "text": "수입 전기차 추천해 줘",
+   "cat": "products-vehicles-ev",
    "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
@@ -1981,6 +2663,7 @@
   {
    "slug": "vehicles-ev-best-general-4",
    "text": "도심용 소형 전기차 추천해 줘",
+   "cat": "products-vehicles-ev",
    "ok_4w": 24,
    "mech_4w": 2,
    "ok_latest": 6,
@@ -2064,6 +2747,7 @@
   {
    "slug": "suvs-families-ko",
    "text": "가족용으로 좋은 SUV는?",
+   "cat": "products-vehicles-suvs",
    "ok_4w": 24,
    "mech_4w": 1,
    "ok_latest": 6,
@@ -2167,6 +2851,7 @@
   {
    "slug": "vehicles-cars-best-general-3",
    "text": "준대형 세단 추천해 줘",
+   "cat": "products-vehicles-cars",
    "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
@@ -2222,6 +2907,7 @@
   {
    "slug": "vehicles-suvs-best-general-5",
    "text": "수입 SUV 추천해 줘",
+   "cat": "products-vehicles-suvs",
    "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
@@ -2307,6 +2993,7 @@
   {
    "slug": "vehicles-cars-best-general-4",
    "text": "고급 세단 추천해 줘",
+   "cat": "products-vehicles-cars",
    "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,
@@ -2382,6 +3069,7 @@
   {
    "slug": "vehicles-suvs-best-general-4",
    "text": "7인승 대형 SUV 추천해 줘",
+   "cat": "products-vehicles-suvs",
    "ok_4w": 24,
    "mech_4w": 0,
    "ok_latest": 6,

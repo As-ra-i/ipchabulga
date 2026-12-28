@@ -1,0 +1,32 @@
+{
+ "basis": "승용차만, 같은 이름은 신형과 구형을 합쳐 셌다. 신형과 구형을 따로 세는 집계에서는 1996년과 2009년이 아반떼, 2004년이 싼타페다. 1989년까지는 확인한 연도별 집계가 없어 1990년 1위로 대신한다.",
+ "sources": [
+  ["1990~1997", "Best Selling Cars Blog, South Korea", "https://bestsellingcarsblog.com/2020/05/south-korea-1997-2011-historical-data-now-available/"],
+  ["1998~2012", "탑라이더, 연도별 베스트셀링카", "https://www.top-rider.com/article/view/trd201212280014"],
+  ["1999~2015", "모터그래프, 21세기의 베스트셀링카 TOP3", "https://www.motorgraph.com/news/articleView.html?idxno=9972"],
+  ["2016", "한국일보", "https://www.hankookilbo.com/news/article/201701021767584250"],
+  ["2020", "아주경제", "https://www.ajunews.com/view/20210105143429243"],
+  ["2021", "아주경제", "https://www.ajunews.com/view/20220104144746582"],
+  ["2023", "모터그래프", "https://www.motorgraph.com/news/articleView.html?idxno=33218"],
+  ["2025", "오토트리뷴", "https://www.autotribune.co.kr/news/articleView.html?idxno=42360"]
+ ],
+ "spec_source": "현대자동차 헤리티지 https://www.hyundai.com/kr/ko/brand/brandstory/heritage/ , 기아 쏘렌토 제원 https://www.kia.com/kr/vehicles/sorento/specification , 위키백과 차종 문서. 그해에 주로 팔린 세대의 값",
+ "cars": [
+  {"years": [1990, 1991], "name": "엑셀", "maker": "현대", "type": "옛 세단", "length": 4275, "width": 1605, "height": 1385, "weight": 950},
+  {"years": [1992, 1993], "name": "엘란트라", "maker": "현대", "type": "옛 세단", "length": 4375, "width": 1675, "height": 1395, "weight": 1101},
+  {"years": [1994, 1997], "name": "쏘나타", "maker": "현대", "type": "옛 세단", "length": 4700, "width": 1770, "height": 1405, "weight": 1280},
+  {"years": [1998, 1998], "name": "마티즈", "maker": "대우", "type": "경차", "length": 3495, "width": 1495, "height": 1485, "weight": 795},
+  {"years": [1999, 2000], "name": "쏘나타", "maker": "현대", "type": "옛 세단", "length": 4710, "width": 1820, "height": 1420, "weight": 1395},
+  {"years": [2001, 2004], "name": "쏘나타", "maker": "현대", "type": "옛 세단", "length": 4745, "width": 1820, "height": 1420, "weight": 1458},
+  {"years": [2005, 2009], "name": "쏘나타", "maker": "현대", "type": "중형 세단", "length": 4800, "width": 1830, "height": 1475, "weight": 1443},
+  {"years": [2010, 2010], "name": "쏘나타", "maker": "현대", "type": "중형 세단", "length": 4820, "width": 1835, "height": 1470, "weight": 1410},
+  {"years": [2011, 2013], "name": "아반떼", "maker": "현대", "type": "준중형 세단", "length": 4530, "width": 1775, "height": 1435, "weight": 1190},
+  {"years": [2014, 2015], "name": "쏘나타", "maker": "현대", "type": "중형 세단", "length": 4855, "width": 1865, "height": 1475, "weight": 1460},
+  {"years": [2016, 2016], "name": "아반떼", "maker": "현대", "type": "준중형 세단", "length": 4570, "width": 1800, "height": 1440, "weight": 1250},
+  {"years": [2017, 2019], "name": "그랜저", "maker": "현대", "type": "준대형 세단", "length": 4930, "width": 1865, "height": 1470, "weight": 1550},
+  {"years": [2020, 2021], "name": "그랜저", "maker": "현대", "type": "준대형 세단", "length": 4990, "width": 1875, "height": 1470, "weight": 1575},
+  {"years": [2022, 2022], "name": "쏘렌토", "maker": "기아", "type": "중형 SUV", "length": 4810, "width": 1900, "height": 1695, "weight": 1700},
+  {"years": [2023, 2023], "name": "그랜저", "maker": "현대", "type": "준대형 세단", "length": 5035, "width": 1880, "height": 1460, "weight": 1620},
+  {"years": [2024, 2025], "name": "쏘렌토", "maker": "기아", "type": "중형 SUV", "length": 4815, "width": 1900, "height": 1695, "weight": 1765}
+ ]
+}

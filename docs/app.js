@@ -1,17 +1,24 @@
 (() => {
 'use strict';
-const { fmt, shortName, STD, weekName, genrank, genrankCar, said, changes, DIMS, words, shape } = PARKING_CORE;
+const { fmt, josa, shortName, SIZE, day, eraAt, rules, yearCar, passes, parsePlaces, placeAddr, placeName, findPlaces, weekName, genrank, genrankCar, genrankCats, said, changes, DIMS, words, shape } = PARKING_CORE;
 let B = null; // 측정 자료
+const VER = document.documentElement.dataset.v, ver = VER ? '?v=' + VER : ''; // 배포본의 판 번호. 새 화면이 예전 파일과 섞이지 않게 붙인다
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-/* ───────── 상태 ───────── */
-const DEFAULTS = { q: 'vehicles-ev-best-general-4', car: '', std: 'legacy_medium', custom: null };
+/* ───────── 상태 ─────────
+   t: 건물이 허가받은 날짜, size: 중형 m 대형 l, b: 고른 건물, custom: 입구 안내판 숫자 */
+const DEFAULTS = { q: 'vehicles-ev-best-general-4', car: '', t: '2002', size: 'm', b: '', custom: null };
 const state = { ...DEFAULTS };
+let here = null; // 고른 건물의 이름과 주소
 const question = () => B.questions.find(q => q.slug === state.q);
-const limits = () => state.std === 'custom' ? state.custom : B.standards[state.std];
-const stdName = () => state.std === 'custom' ? '내 건물' : STD[state.std].name;
+const year = () => +state.t.slice(0, 4);
+const limits = () => state.custom || B.eras[eraAt(B, state.t)][state.size];
+const ruleName = () => state.custom ? '입구 안내판' : `${year()}년 허가 ${SIZE[state.size]}`;
+const placeLabel = () => state.custom ? '우리 건물' : here ? placeName(here) : `${year()}년 허가 건물`;
 const judge = name => PARKING_CORE.judge(B.models[name], limits());
+const era = () => state.custom ? null : yearCar(B, state.t); // 허가받은 해에 가장 많이 팔린 차
+const eraFits = () => { const e = era(); return !!e && PARKING_CORE.judge(e, limits()).v !== 'no'; };
 
 const easySaid = () => (question().cars_latest.find(c => c.name === state.car) || {}).easy || []; // '주차가 편하다'고 적은 AI와 문장
 
@@ -27,27 +34,26 @@ function alternative() {
   return best(others.filter(c => B.models[c.name].type.includes(kind))) || best(others) || null;
 }
 
-/* ───────── 이 브라우저에 남기는 것: 내 주차타워, 후보 차, 마지막으로 본 측정 주 ───────── */
+/* ───────── 이 브라우저에 남기는 것: 우리 건물, 후보 차, 마지막으로 본 측정 주 ───────── */
 let mine = { cars: [] };
 try { const m = JSON.parse(localStorage.getItem('mine')); if (m && Array.isArray(m.cars)) mine = m; } catch {}
 function keepMine(next) { Object.assign(mine, next); try { localStorage.setItem('mine', JSON.stringify(mine)); return true; } catch { return false; } }
 const saved = () => mine.cars.filter(n => Object.hasOwn(B.models, n));
 const votesIn = (q, car) => (q.cars_latest.find(c => c.name === car) || { votes: 0 }).votes;
 const bestQ = car => votesIn(question(), car) ? state.q : [...B.questions].sort((a, b) => votesIn(b, car) - votesIn(a, car))[0].slug;
-let freshWeek = false, intro = '';
+let freshWeek = false;
 
 function renderMine() {
   const list = saved(), on = list.includes(state.car), M = B.meta;
   $('keep').setAttribute('aria-pressed', on); $('keep').querySelector('span').textContent = on ? '후보에서 빼기' : '후보 담기';
   const asked = (n, k) => B.questions.filter(q => q[k].some(c => c.name === n)).length;
-  $('mineNote').textContent = list.length ? `${stdName()} 주차타워 기준이에요. 추천 횟수는 ${weekName(M.latest_week)} 측정이고 매주 바뀌어요.` : '판정 옆 책갈피를 누르면 마음에 둔 차가 여기에 모여요. 다음에 열어도 내 주차타워 기준으로 바로 견줄 수 있어요.';
+  $('mineNote').textContent = list.length ? `${josa(placeLabel(), '을', '를')} 기준으로 봤어요. 추천 횟수는 ${weekName(M.latest_week)} 측정이고 매주 바뀌어요.` : '판정 옆 책갈피를 누르면 마음에 둔 차가 여기에 모여요. 다음에 열어도 우리 건물 기준으로 바로 견줄 수 있어요.';
   $('mineList').innerHTML = list.map(n => {
     const j = judge(n), a = asked(n, 'cars_latest'), p = asked(n, 'cars_prev');
     return `<li><button type="button" class="go" data-car="${n}"><span class="dot ${j.v}"></span>${shortName(n)}<small>${words(j).big}. 질문 ${B.questions.length}개 중 ${a}개에서 추천${a === p ? '' : `, 지난주 ${p}개`}</small></button><button type="button" class="drop" data-car="${n}" aria-label="${shortName(n)} 빼기">빼기</button></li>`;
   }).join('');
   const fit = list.filter(n => judge(n).v !== 'no').length;
-  if (list.length) $('why').innerHTML = `<span>${freshWeek ? `${weekName(M.latest_week)} 추천이 새로 나왔어요.` : `${stdName()} 주차타워 기준이에요.`}</span> <span><b>내 후보 ${list.length}대 중 ${fit}대</b>가 들어가요. <a href="#mine">후보 보기</a></span>`;
-  else $('why').innerHTML = intro;
+  $('why').innerHTML = list.length ? `${freshWeek ? `${weekName(M.latest_week)} 추천이 새로 나왔어요. ` : ''}<b>내 후보 ${list.length}대 중 ${fit}대</b>가 들어가요. <a href="#mine">후보 보기</a>` : '건물이 <b>허가받은 해의 주차장 규칙</b>으로 AI 추천 차를 넣어 봐요.';
 }
 
 /* ───────── 소리 ───────── */
@@ -93,15 +99,15 @@ const LED = { no: ['입차불가', '#ff453a'], ok: ['입차가능', '#30d158'], 
 
 /* ───────── 그림: 1px 당 mm 가 고정된 입구 정면 + 한 점 투시 ───────── */
 const EYE = 1350, FOCAL = 6000, Z0 = -1000, ZLEN = 2500, GATE = 0.4;
-let geo = null, els = {}, J = null;
+let geo = null, els = {}, J = null, cast = 'ai'; // cast: 무대에 선 차. era 는 허가받은 해의 1위 차
 const zAt = p => Z0 + p * ZLEN;
 const stopAt = j => j.v !== 'no' ? 1 : ({ height: GATE, width: GATE, length: 0.55, weight: 0.8 })[j.bad[0].k];
 
 function build() {
-  const w = $('stage').clientWidth, h = $('stage').clientHeight, L = limits();
+  const w = $('stage').clientWidth, h = $('stage').clientHeight, L = limits(), E = era();
   if (!w || !h) return;
-  J = judge(state.car);
-  const wide = w > 600, low = h < 270, beam = wide ? 44 : low ? 16 : 26, top = (wide ? 56 : 36) + beam, bottom = wide ? 64 : 40, side = wide ? 120 : 50;
+  J = cast === 'era' && E ? PARKING_CORE.judge(E, L) : judge(state.car);
+  const wide = w > 600, low = h < 270, beam = wide ? 46 : low ? 20 : 28, top = (wide ? 56 : 34) + beam, bottom = wide ? 64 : 40, side = wide ? 120 : 50;
   const k = Math.min((w - side * 2) / Math.max(L.width, 1500), (h - top - bottom) / Math.max(L.height, 1200));
   const cx = w / 2, fy = h - bottom - (h - top - bottom - L.height * k) * .42, W = L.width * k, H = L.height * k, x0 = cx - W / 2, x1 = cx + W / 2, y0 = fy - H;
   const s = z => FOCAL / (FOCAL + z), gy = z => fy - EYE * k + EYE * k * s(z);
@@ -118,7 +124,7 @@ function build() {
   if (bad && (bad.k === 'height' || bad.k === 'width')) {
     const isH = bad.k === 'height', gap = bad.over * k / (isH ? 1 : 2);
     if (gap < 14) {
-      const r = wide ? 56 : 37, lx = Math.min(x1 + (wide ? 50 : 10), w - r - 6), lyy = y0 + r + (wide ? 60 : 34), e = r * .62;
+      const r = wide ? 56 : 37, lx = Math.min(x1 + r + 12, w - r - 6), lyy = y0 + r + (wide ? 60 : 34), e = r * .62;
       const px = isH ? cx + (C.r - 190) * k : x1 + gap, py = isH ? y0 : fy - M.height * .4 * k;
       const a = Math.atan2(lyy - py, lx - px);
       loupe = `<g class="loupe" id="loupe" role="button" tabindex="0" aria-label="${fmt(bad.over)}mm를 실제 크기로 보기">${line(px, py, lx - Math.cos(a) * r, lyy - Math.sin(a) * r, '--ink', 1)}
@@ -134,9 +140,12 @@ function build() {
       loupe = `<clipPath id="lc"><circle cx="${lx}" cy="${lyy}" r="${r}"/></clipPath>` + loupe;
     }
   }
-
+  /* 입구 위 표지: 이 주차타워의 규칙을 정한 해 */
+  const fsz = wide ? 19 : low ? 12 : 14, sign = state.custom ? '우리 건물 안내판' : `${year()}년 허가${state.size === 'l' ? ' 대형' : ''}`, sw = sign.length * fsz * .86 + 18, sy = y0 - beam / 2;
+  /* 허가받은 해의 1위 차를 같은 비례의 점선으로 겹쳐 둔다 */
+  const old = cast === 'ai' && E && shape(E), G = old ? old.line : '', tag = old ? `${E.y}년 1위 ${E.name}` : ''; // 지붕보다 긴 글은 이름만 적는다
   $('scene').setAttribute('viewBox', `0 0 ${w} ${h}`);
-  $('scene').innerHTML = `<title id="sceneTitle">${stdName()} 주차타워 입구와 ${state.car}의 뒷모습. 같은 비례로 그렸어요.</title>
+  $('scene').innerHTML = `<title id="sceneTitle">${ruleName()} 주차타워 입구와 ${cast === 'era' ? `${E.y}년 1위 ${E.name}` : state.car}의 뒷모습. 같은 비례로 그렸어요.</title>
   <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" style="fill:var(--frame)"/><path d="M0 0V6" stroke-width="1.6" style="stroke:var(--hatch)"/></pattern>
   <clipPath id="body"><path d="${C.body}"/></clipPath>
   <clipPath id="open"><rect x="${x0}" y="${y0}" width="${W}" height="${h}"/></clipPath></defs>
@@ -152,6 +161,7 @@ function build() {
     <rect x="${x0 - post}" y="${y0 - beam}" width="${W + post * 2}" height="${beam}" fill="url(#hatch)"/>
     <rect x="${x0 - post}" y="${y0}" width="${post}" height="${H + 7}" fill="url(#hatch)"/><rect x="${x1}" y="${y0}" width="${post}" height="${H + 7}" fill="url(#hatch)"/>
     <path d="M${x0 - post} ${fy + 7}V${y0 - beam}H${x1 + post}V${fy + 7}M${x0} ${fy + 7}V${y0}H${x1}V${fy + 7}" fill="none" stroke-width="1.5" style="stroke:var(--ink)"/>
+    <g id="sign"><rect x="${cx - sw / 2}" y="${sy - fsz * .82}" width="${sw}" height="${fsz * 1.64}" rx="4"/><text x="${cx}" y="${sy + fsz * .36}" text-anchor="middle" style="font-size:${fsz}px">${sign}</text></g>
     <rect id="scale" x="${x0}" y="${fy}" width="${W}" height="7" stroke-width="1.5" style="fill:var(--floor);stroke:var(--ink)"/>
     <g id="arm"><rect x="${x0 - 9}" y="${fy - 800 * k - 3.5}" width="${W + 4}" height="7" rx="3.5" style="fill:var(--frame);stroke:var(--ink)"/>
       <path d="M${x0 + 12} ${fy - 800 * k}H${x1 - 12}" stroke-width="4" stroke-dasharray="14 14" style="stroke:var(--edge)"/></g>
@@ -160,7 +170,8 @@ function build() {
       <text transform="translate(${x0 - 37} ${(y0 + fy) / 2}) rotate(-90)" text-anchor="middle">${fmt(L.height)}</text></g>
     <g>${line(x0, fy + 22, x1, fy + 22, '--ink2')}${tick(x0, fy + 22)}${tick(x1, fy + 22)}
       <text x="${cx}" y="${fy + 35}" text-anchor="middle">${fmt(L.width)}</text></g>
-    <g id="outside"></g>${loupe}
+    <g id="outside"></g>
+    ${G ? `<g id="ghost"><path d="${G}" transform="translate(${cx} ${fy}) scale(${k})" vector-effect="non-scaling-stroke"/><text x="${cx}" y="${fy - E.height * k + (wide ? 21 : low ? 19 : 15)}" text-anchor="middle">${tag.length * 7.5 + 40 < old.r * 2 * k ? tag : E.name}</text></g>` : ''}${loupe}
   </g>`;
   const ns = 'http://www.w3.org/2000/svg', car = document.createElementNS(ns, 'g');
   car.innerHTML = C.svg + `<g class="overlap" clip-path="url(#body)" style="fill:var(--redF)"><rect x="-3000" y="-5000" width="6000" height="${5000 - L.height}"/><rect x="${L.width / 2}" y="-5000" width="3000" height="5000"/><rect x="${-L.width / 2 - 3000}" y="-5000" width="3000" height="5000"/></g>`;
@@ -188,7 +199,8 @@ function draw(p) {
 const armFor = p => stopAt(J) > GATE ? Math.max(0, Math.min(1, (p - .08) / .24)) : 0;
 
 /* ───────── 움직임 ───────── */
-let raf = 0, done = false;
+let raf = 0, done = false, turn = 0;
+const nap = ms => new Promise(r => setTimeout(r, ms));
 function animate(ms, step) {
   cancelAnimationFrame(raf);
   return new Promise(res => {
@@ -197,21 +209,40 @@ function animate(ms, step) {
     raf = requestAnimationFrame(f);
   });
 }
+function push(speed = 1) {        // 지금 자리에서 막히는 곳이나 끝까지
+  const end = stopAt(J), no = J.v === 'no', from = pos, ease = no ? u => u * u * (1.6 - .6 * u) : u => u < .5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2;
+  return animate((no ? 850 : 1350) * speed * Math.max(.35, (end - from) / end), u => { pos = from + (end - from) * ease(u); armOpen = armFor(pos); draw(pos); });
+}
 function settle(loud) {           // 판정이 나온 순간
   if (done) return;
   done = true; show(J.v);
   if (loud) { play(J.v); if (J.v === 'no' && soundOn && ac && navigator.vibrate) navigator.vibrate([40, 60, 40]); }
 }
-async function run() {            // 끝까지 밀어 넣기
+async function run() {            // AI 추천 차를 끝까지 밀어 넣기
+  const my = ++turn; if (cast !== 'ai') toAI();
   const end = stopAt(J), no = J.v === 'no';
   if (calm.matches || document.hidden) { pos = end; armOpen = armFor(end); sink = shake = 0; draw(pos); settle(true); return; }
   if (pos >= end - .02) pos = 0;
   waiting(); sink = shake = 0;
-  const from = pos, ease = no ? u => u * u * (1.6 - .6 * u) : u => u < .5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2;
-  await animate((no ? 850 : 1350) * Math.max(.35, (end - from) / end), u => { pos = from + (end - from) * ease(u); armOpen = armFor(pos); draw(pos); });
+  await push(); if (my !== turn) return;
   settle(true);
   if (no) bounce(end);
 }
+/* 새 건물을 고르면 허가받은 해의 1위 차가 먼저 들어가 보고, 이어서 AI 추천 차가 간다 */
+async function intro() {
+  const e = era(), my = ++turn, gone = () => my !== turn;
+  if (!e || calm.matches || document.hidden) return run();
+  cast = 'era'; $('app').dataset.cast = 'era'; pos = 0; armOpen = sink = shake = 0; build(); gauges(J); waiting();
+  led(`${year()}년`, '#ffd60a'); $('who').textContent = `${e.y}년에 가장 많이 팔린 ${e.name}`;
+  await nap(350); if (gone()) return;
+  led(...LED.wait); await push(.55); if (gone()) return;
+  setV(J.v); led(...LED[J.v]); play(J.v); $('big').textContent = J.v === 'no' ? words(J).big : '들어가요'; $('sub').textContent = `높이 ${fmt(e.height)}mm, 너비 ${fmt(e.width)}mm`;
+  if (J.v === 'no') bounce(stopAt(J));
+  await nap(800); if (gone()) return;
+  toAI(); await nap(120); if (gone()) return;
+  run();
+}
+function toAI() { cancelAnimationFrame(raf); cast = 'ai'; delete $('app').dataset.cast; pos = 0; armOpen = sink = shake = 0; waiting(); render(); }
 function bounce(end) {
   if (calm.matches) return;
   const weight = J.bad[0].k === 'weight';
@@ -224,44 +255,53 @@ function bounce(end) {
 }
 
 /* ───────── 화면 글 ───────── */
-function setV(v) { document.querySelector('.app').dataset.v = v; $('stage').classList.toggle('hit', v === 'no'); }
+function setV(v) { $('app').dataset.v = v; $('stage').classList.toggle('hit', v === 'no'); }
 function waiting() {
   done = false; setV('wait'); led(...LED.wait);
-  $('big').textContent = '들어갈까요?'; $('callout').textContent = ''; $('sub').textContent = '';
+  $('big').textContent = '들어갈까요?'; $('callout').textContent = $('sub').textContent = $('country').textContent = '';
   $('slideLabel').textContent = '리프트에 밀어 넣기';
 }
+const allPlaces = () => B.nation.places;
+/* 전국 몇 곳에 들어가는지. 규칙이 정한 크기로만 센다 */
+const nationText = (n, z) => PARKING_CORE.nationText(B, n, z);
 function show(v) {
-  const t = words(J), n = easySaid().length, praise = n && v !== 'tight' ? `<button type="button" class="said">AI ${n}곳은 이 차가 주차하기 편하다고 했어요</button>` : '';
+  const t = words(J), n = easySaid().length, e = era(), praise = n && v !== 'tight' ? `<button type="button" class="said">AI ${n}곳은 이 차가 주차하기 편하다고 했어요</button>` : '';
   setV(v); led(...LED[v]);
-  $('big').textContent = t.big; $('callout').textContent = t.call; $('sub').innerHTML = praise || t.sub;
+  $('big').textContent = t.big; $('callout').textContent = t.call; $('sub').innerHTML = praise || t.sub || (v === 'no' && e && eraFits() ? `${e.y}년 1위 ${josa(e.name, '은', '는')} 들어가요.` : '');
+  $('country').innerHTML = `<a href="#nation">${nationText(passes(B, B.models[state.car], state.size), state.size)}</a>`;
   $('slideLabel').textContent = '다시 밀어 넣기';
 }
+const chips = pressed => question().cars_latest.map(c => {
+  const v = judge(c.name).v;
+  return `<button type="button" class="chip" data-car="${c.name}" aria-pressed="${c.name === pressed}"><span class="dot ${v}"></span>${shortName(c.name)}<small>${c.votes}곳</small><span class="sr">${LED[v][0]}</span></button>`;
+}).join('');
 
-function render() {
-  const q = question(), L = limits(), j = J = judge(state.car);
-  $('question').value = state.q; $('standard').value = state.std;
-  $('standard').querySelector('[value=custom]').textContent = state.custom ? `내 건물 ${state.custom.width}×${state.custom.height} · ${state.custom.weight}kg` : '내 건물 안내판 직접 입력';
-  const edit = $('standard').querySelector('[value=edit]'); edit.hidden = edit.disabled = !state.custom;
-  const votes = (q.cars_latest.find(c => c.name === state.car) || {}).votes;
-  $('who').textContent = `AI ${q.ok_latest}곳 중 ${votes}곳이 추천한 ${shortName(state.car)}`;
-  $('cars').innerHTML = q.cars_latest.map(c => {
-    const v = judge(c.name).v;
-    return `<button type="button" class="chip" data-car="${c.name}" aria-pressed="${c.name === state.car}"><span class="dot ${v}"></span>${shortName(c.name)}<small>${c.votes}곳</small><span class="sr">${LED[v][0]}</span></button>`;
-  }).join('');
-  const on = $('cars').querySelector('[aria-pressed=true]');
-  $('cars').scrollLeft = on.offsetLeft - 16;
-
+function gauges(j) {               // 무대에 선 차의 길이와 무게
   for (const [id, r] of [['gLength', j.rows[2]], ['gWeight', j.rows[3]]]) {
     const g = $(id); g.className = 'gauge ' + r.v;
     g.querySelector('i').style.width = Math.min(100, r.val / r.lim * 80) + '%';
     g.querySelector('output').textContent = `${fmt(r.val)} / ${fmt(r.lim)}${r.u}`;
   }
+}
+function render() {
+  const q = question(), L = limits(), E = era(); let j = J = judge(state.car);
+  $('question').value = state.q;
+  $('place').innerHTML = ''; $('place').append(state.custom ? `안내판 ${fmt(L.width)}×${fmt(L.height)}` : placeLabel());
+  if (here && !state.custom) { const y = document.createElement('small'); y.textContent = `${year()}년 허가`; $('place').append(y); }
+  $('findLabel').textContent = here || state.custom ? '바꾸기' : '우리 건물 찾기';
+  const votes = (q.cars_latest.find(c => c.name === state.car) || {}).votes;
+  const page = genrankCar(B.models[state.car]), name = shortName(state.car);
+  $('who').innerHTML = `AI ${q.ok_latest}곳 중 ${votes}곳이 추천한 ${page ? `<a href="${page}" target="_blank" rel="noopener" aria-label="${name}의 GenRank.com 자료, 새 창">${name}</a>` : name}`;
+  $('cars').innerHTML = (E ? `<button type="button" class="chip old" id="eraChip"><span class="dot ${PARKING_CORE.judge(E, L).v}"></span>${E.name}<small>${E.y}년 1위</small></button>` : '') + chips(state.car);
+  const on = $('cars').querySelector('[aria-pressed=true]');
+  $('cars').scrollLeft = q.cars_latest[0].name === state.car ? 0 : on.offsetLeft - 16;
 
+  gauges(j);
   const a = j.v === 'no' ? alternative() : null;
   $('alt').hidden = !a; $('alt')._to = a;
-  if (a) $('alt').innerHTML = `${shortName(a.name)} 넣어 보기<small>${a.extra ? `추천 ${q.cars_latest.length}대 모두 입차불가 · 다른 질문에서` : `이 타워에 들어가는 추천 · ${a.votes}곳`}</small>`;
+  if (a) $('alt').innerHTML = `${shortName(a.name)} 넣어 보기<small>${a.extra ? `추천 ${q.cars_latest.length}대 모두 입차불가 · 다른 질문에서` : `여기에 들어가는 추천 · ${a.votes}곳`}</small>`;
 
-  $('tableNote').textContent = `‘${q.text}’에 AI ${q.ok_latest}곳이 추천한 차 (${weekName(B.meta.latest_week)}), ${stdName()} 기준. 숫자 아래는 넘친 만큼이에요.`;
+  $('tableNote').textContent = `‘${q.text}’에 AI ${q.ok_latest}곳이 추천한 차 (${weekName(B.meta.latest_week)}), ${ruleName()} 기준. 숫자 아래는 넘친 만큼이에요.`;
   const lim = `<tr><th scope="row"><b>제한</b></th>${DIMS.map(d => `<td><b>${fmt(L[d.k])}</b></td>`).join('')}</tr>`;
   $('table').tBodies[0].innerHTML = lim + q.cars_latest.map(c => {
     const x = judge(c.name);
@@ -273,34 +313,190 @@ function render() {
   const ch = changes(q), row = (c, t) => { const x = judge(c.name); return `<li><span><span class="dot ${x.v}"></span>${shortName(c.name)}<small>${words(x).big}</small></span><b>${t}</b></li>`; };
   $('diffNote').textContent = `${weekName(B.meta.prev_week)}와 ${weekName(B.meta.latest_week)}의 답변을 견줬어요.` + (ch.added.length + ch.gone.length ? '' : ' 추천된 차가 같아요.');
   $('diff').innerHTML = ch.added.map(c => row(c, '새로 추천')).join('') + ch.gone.map(c => row(c, '빠짐')).join('');
-  renderMine();
+  renderMine(); renderNation(); renderRates();
 
-  $('rates').innerHTML = Object.keys(B.standards).map(k => `<div class="rate${k === state.std ? ' on' : ''}"><span>${STD[k].name}<br><small>질문별 1위 차 ${B.meta.rank1_fail_latest[k].replace('/', '대 중 ').replace(/^(\d+)대 중 (\d+)$/, '$2대 중 $1대')} 입차불가</small></span><b>${B.meta.fail_rates_4w[k].toFixed(1)}%</b><span><i style="width:${B.meta.fail_rates_4w[k]}%"></i></span></div>`).join('');
   $('srcQ').href = genrank(q.slug);
   $('srcQ').textContent = `GenRank.com ‘${q.text}’ 원문`;
   $('srcQNote').textContent = `이 질문의 4주 답변 ${q.ok_4w}편 중 ‘기계식’을 언급한 답변은 ${q.mech_4w}편이에요.`;
-  $('srcLaw').textContent = state.std === 'custom' ? '지금은 직접 입력한 안내판 숫자로 판정하고 있어요.' : `${stdName()}: ${STD[state.std].law}`;
+  const r = B.eras[eraAt(B, state.t)], old = state.t.slice(0, 4) < '1996' || state.t.slice(0, 6) === '199601';
+  $('srcRule').href = r.law; $('srcLaw').textContent = state.custom ? '지금은 직접 입력한 안내판 숫자로 판정하고 있어요.' : `지금 보는 기준은 ${r.act}, ${day(r.from)} 시행이에요. 중형은 높이 ${fmt(r.m.height)} 너비 ${fmt(r.m.width)} 길이 ${fmt(r.m.length)}mm 무게 ${fmt(r.m.weight)}kg, 대형은 ${fmt(r.l.height)} ${fmt(r.l.width)} ${fmt(r.l.length)}mm ${fmt(r.l.weight)}kg까지예요.${old ? ' 크기 숫자는 1996년 6월에 처음 생겨서, 그 전에 허가받은 건물은 첫 숫자로 봐요.' : ''}`;
   build();
 }
+function renderRates() {
+  const F = B.meta.fail_4w[state.size], known = B.meta.matched_mentions_4w, now = state.custom ? -1 : eraAt(B, state.t);
+  $('rates').innerHTML = rules(B, state.size).map(r => { const p = F[r.eras[0]] / known * 100; return `<div class="rate${r.eras.includes(now) ? ' on' : ''}"><span>${r.name} ${SIZE[state.size]}<br><small>전국 ${fmt(r.n)}곳. 질문별 1위 차 ${B.questions.length}대 중 ${B.meta.rank1_fail_latest[state.size][r.eras[0]]}대 입차불가</small></span><b>${p.toFixed(1)}%</b><span><i style="width:${p}%"></i></span></div>`; }).join('');
+}
 
-function pick(next, go = true) {  // 상태를 바꾸고 바로 밀어 넣는다
-  cancelAnimationFrame(raf);
+function pick(next, how = 'run') { // 상태를 바꾸고 밀어 넣는다. how: run 바로, intro 그해 1위 차부터, still 그대로 두기
+  turn++; cancelAnimationFrame(raf);
   Object.assign(state, next);
+  if (here && here.id !== state.b) here = null;
   if (!question().cars_latest.some(c => c.name === state.car)) state.car = question().cars_latest[0].name;
-  pos = 0; armOpen = sink = shake = 0;
+  cast = 'ai'; delete $('app').dataset.cast; pos = 0; armOpen = sink = shake = 0;
   waiting(); render(); saveHash();
-  if (go) run();
+  if (how === 'intro') intro(); else if (how === 'run') run();
+}
+
+/* ───────── 전국 그림 ─────────
+   점 벽: 점 하나가 기계식 주차가 있는 한 곳. 규칙이 같은 시기끼리 묶고 허가받은 해 순서로 깔아 둔다 */
+const Y0 = 1983;                  // 해마다 그림의 첫 칸은 1983년까지
+let field = null, sweep = 0;
+function columns() {
+  const end = Math.max(...B.nation.years.map(x => x[0])), cols = [...Array(end - Y0 + 1)].map((_, i) => ({ y: Y0 + i, n: 0 }));
+  for (const [y, , n] of B.nation.years) cols[Math.max(0, y - Y0)].n += n;
+  return cols;
+}
+const ink = () => { const css = getComputedStyle(document.documentElement); return k => css.getPropertyValue(k).trim(); };
+const ratio = () => Math.min(3, window.devicePixelRatio || 1);
+/* 캔버스를 새로 만들지 않고 다시 쓴다. 아이폰은 캔버스가 쌓이면 그림이 비어 버린다 */
+function sheet(cv, w, h) { const c = cv.getContext('2d'); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } else { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, w, h); } return c; }
+const tiles = {};
+function tile(color, u) {          // 점 하나를 그린 무늬 조각
+  const k = color + u; if (tiles[k]) return tiles[k];
+  const t = tiles[k] = document.createElement('canvas'); t.width = t.height = u; const x = t.getContext('2d'); x.fillStyle = color; x.fillRect(0, 0, u - 1, u - 1); return t;
+}
+/* 고른 건물이 그 묶음에서 몇 번째 점인지. 같은 해 안의 순서는 정해져 있지 않아 번지로 고르게 나눈다 */
+function spot(r) {
+  const e = here ? eraAt(B, here.t) : -1; if (!r.eras.includes(e)) return -1;
+  const y = +here.t.slice(0, 4), before = B.nation.years.reduce((n, x) => n + (r.eras.includes(x[1]) && (x[0] < y || x[0] === y && x[1] < e) ? x[2] : 0), 0), own = B.nation.years.find(x => x[0] === y && x[1] === e);
+  return before + [...here.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % (own ? own[2] : 1);
+}
+function drawWall(f = 1) {        // f: 왼쪽부터 새 색으로 바뀐 비율
+  const W = $('wall').clientWidth; if (!W) return;
+  const col = ink(), dpr = ratio(), u = Math.max(2, Math.floor((W > 600 ? 3 : 1.7) * dpr)), per = Math.floor(W * dpr / u);
+  const paint = { no: col('--redF'), ok: col('--greenF'), tight: col('--amberF') };
+  for (const li of $('wall').children) {
+    const cv = li.lastChild, { r, v, was } = li._, full = Math.floor(r.n / per), at = spot(r), pad = at < 0 ? 0 : Math.round(7 * dpr), c = sheet(cv, per * u, Math.ceil(r.n / per) * u + pad * 2);
+    cv.style.width = cv.width / dpr + 'px'; cv.style.height = cv.height / dpr + 'px'; cv.style.margin = `${8 - pad / dpr}px 0 ${-pad / dpr}px`;
+    const fill = (k, a, b) => { c.save(); c.translate(0, pad); c.beginPath(); c.rect(a, 0, b - a, cv.height); c.clip(); c.fillStyle = c.createPattern(tile(paint[k], u), 'repeat'); c.fillRect(0, 0, cv.width, full * u); c.fillRect(0, full * u, r.n % per * u, u); c.restore(); };
+    const cut = was && was !== v ? Math.round(f * cv.width) : cv.width; fill(v, 0, cut); if (cut < cv.width) fill(was, cut, cv.width);
+    if (at < 0) continue;
+    const x = Math.max(pad, Math.min(cv.width - pad, (at % per + .5) * u)), y = pad + (Math.floor(at / per) + .5) * u, ring = (rad, w, k) => { c.beginPath(); c.arc(x, y, rad * dpr, 0, 7); c.lineWidth = w * dpr; c.strokeStyle = col(k); c.stroke(); };
+    c.beginPath(); c.arc(x, y, 4.6 * dpr, 0, 7); c.fillStyle = col('--card'); c.fill(); ring(4.6, 2, '--ink'); c.fillStyle = paint[v]; c.fillRect(x - 1.2 * dpr, y - 1.2 * dpr, 2.4 * dpr, 2.4 * dpr);
+  }
+}
+
+/* 해마다 1위 차의 크기와 그해 제한. 지금 고른 차가 가장 많이 걸리는 항목을 보여 준다 */
+function nationDim() {
+  const m = B.models[state.car], miss = DIMS.map(d => ({ d, n: B.eras.reduce((n, e, i) => n + (m[d.k] > e[state.size][d.k] ? B.nation.eras[i] : 0), 0) }));
+  const top = miss.reduce((a, b) => b.n > a.n ? b : a); return top.n ? top.d : DIMS[0];
+}
+function drawYears() {
+  const cv = $('field'), W = $('plot').clientWidth; if (!W) return;
+  const col = ink(), dpr = ratio(), wide = W > 600, H = wide ? 230 : 190, cols = field, cw = W / cols.length, dim = nationDim(), m = B.models[state.car], c = sheet(cv, Math.round(W * dpr), Math.round(H * dpr));
+  cv.style.height = H + 'px'; c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cars = cols.map(x => yearCar(B, String(x.y))), lim = B.eras.map(e => e[state.size][dim.k]), sel = Math.max(Y0, year()), all = [...cars.map(x => x[dim.k]), ...lim, m[dim.k]], lo = Math.min(...all), hi = Math.max(...all);
+  const y0 = 24, y1 = H - 40, Y = v => y0 + (y1 - y0) * (1 - (v - lo) / (hi - lo)), X = y => (y - Y0) * cw, when = s => +s.slice(0, 4) + (+s.slice(4, 6) - 1 + (+s.slice(6) - 1) / 31) / 12;
+  const write = (t, x, y, o = {}) => { c.font = `${o.w || 400} ${o.s || (wide ? 12 : 11)}px -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif`; c.textAlign = o.a || 'left'; c.lineJoin = 'round'; c.lineWidth = 4; c.strokeStyle = col('--card'); c.strokeText(t, x, y); c.fillStyle = o.c || col('--ink2'); c.fillText(t, x, y); };
+  if (!state.custom) { c.fillStyle = col('--fill'); c.fillRect(X(sel), y0 - 14, cw, H - 22 - y0 + 14); }
+  cars.forEach((x, i) => { const over = x[dim.k] > lim[eraAt(B, String(cols[i].y))]; c.fillStyle = col(over ? '--redF' : cols[i].y === sel && !state.custom ? '--ink' : '--edge'); c.fillRect(i * cw + .5, Y(x[dim.k]) - 2, cw - 1, 4); });
+  const over = m[dim.k] > lim[0], car = Y(m[dim.k]), base = Y(lim[0]);
+  c.strokeStyle = col('--ink'); c.lineWidth = 1.6; c.beginPath();
+  B.eras.forEach((e, i) => { c[i ? 'lineTo' : 'moveTo'](i ? X(when(e.from)) : 0, Y(lim[i])); c.lineTo(B.eras[i + 1] ? X(when(B.eras[i + 1].from)) : W, Y(lim[i])); }); c.stroke();
+  c.setLineDash([4, 3]); c.strokeStyle = col(over ? '--red' : '--green'); c.lineWidth = 1.4; c.beginPath(); c.moveTo(0, car); c.lineTo(W, car); c.stroke(); c.setLineDash([]);
+  const mine = `${shortName(state.car)} ${fmt(m[dim.k])}`, rule = `제한 ${fmt(lim[0])}${dim.u}`;
+  write(over ? mine : rule, 2, Math.min(car, base) - 6, { c: col(over ? '--red' : '--ink'), w: 600 }); write(over ? rule : mine, 2, Math.max(car, base) + 14, { c: col(over ? '--ink' : '--green'), w: 600 });
+  const last = lim.findLastIndex((v, i) => i && v !== lim[i - 1]); if (last > 0) write(fmt(lim[last]), Math.min(W, X(when(B.eras[last].from)) + (last > 3 ? cw : 44)), Y(lim[last]) - 6, { c: col('--ink'), w: 600, a: 'right' });
+  for (let y = 1985; y <= cols[cols.length - 1].y; y += wide ? 5 : 10) if (Math.abs(y - sel) > (wide ? 2 : 4) || state.custom) write(String(y), Math.min(W - 13, X(y) + cw / 2), H - 6, { a: 'center' });
+  if (!state.custom) write(String(sel), Math.min(W - 15, Math.max(15, X(sel) + cw / 2)), H - 6, { a: 'center', c: col('--ink'), w: 700 });
+}
+
+let wallKey = '';
+function renderNation() {
+  const m = B.models[state.car], s = shortName(state.car), z = state.size, n = passes(B, m, z), all = allPlaces(), E = era(), M = B.meta, dim = nationDim(), newest = B.nation.eras[B.nation.eras.length - 1];
+  field = field || columns();
+  $('natTitle').textContent = `${josa(s, '은', '는')} ${nationText(n)}`;
+  $('natBody').textContent = `건축물대장 ${fmt(Math.floor(B.nation.registered / 10000))}만 동에서 기계식 주차가 있는 곳을 모두 찾아, 허가받은 해의 규칙에 넣어 봤어요. 점 하나가 한 곳이에요.${here ? ` 동그라미 속 점이 ${josa(placeName(here), '이에요', '예요')}.` : ''}`;
+  $('natCars').innerHTML = chips(state.car);
+  for (const b of $('natSize').children) b.setAttribute('aria-pressed', b.dataset.size === z);
+  const wall = $('wall'), R = rules(B, z), kept = wall.children.length === R.length && wall.firstChild._; // 배포본의 첫 HTML 에는 글만 있다
+  if (!kept) wall.innerHTML = R.map(() => '<li><p><span></span><em></em></p><canvas aria-hidden="true"></canvas></li>').join('');
+  R.forEach((r, i) => {             // 크기가 같으면 묶음도 같아서 색만 왼쪽부터 바뀐다
+    const li = wall.children[i], j = PARKING_CORE.judge(m, r.L), [a, e] = li.firstChild.children; li._ = { r, v: j.v, was: kept && wallKey === z ? li._.v : null };
+    a.innerHTML = `${r.name} 허가 <b>${fmt(r.n)}곳</b>`; e.className = j.v; e.textContent = j.v === 'ok' ? '들어가요' : words(j).big;
+  });
+  wallKey = z;
+  const few = Object.values(B.models).filter(x => passes(B, x, z) <= newest).length;
+  $('facts').innerHTML = [[`${few}종`, `AI가 추천한 ${M.total_models}종 가운데, ${SIZE[z]} 기준으로 들어가는 곳이 전국에 ${newest}곳 이하인 차예요.`],
+    [`${M.nation_fail_4w[z]}%`, `4주 동안 추천된 차 ${fmt(M.matched_mentions_4w)}번을 전국 모든 곳의 ${SIZE[z]} 기준에 넣으면 이만큼이 입차불가예요.`],
+    [`${B.nation.finished_after_new}곳`, `높이 제한을 올린 새 규칙이 ${day(B.eras[4].from)} 시행된 뒤 완공된 ${fmt(B.nation.finished_after)}곳 가운데 새 규칙으로 허가받은 곳이에요.`]].map(([b, t]) => `<div><dt>${b}</dt><dd>${t}</dd></div>`).join('');
+  $('natSrc').innerHTML = `출처: GenRank.com ${genrankCats(B)}, ${weekName(M.weeks[0])}~${weekName(M.latest_week)} 측정. <a href="https://www.data.go.kr/data/15044720/fileData.do" target="_blank" rel="noopener">국토교통부 건축물대장</a>, ${B.nation.asof.replace('-', '년 ')}월`;
+  $('natDim').textContent = `해마다 가장 많이 팔린 차의 ${josa(dim.ko, '과', '와')} 그해 제한`;
+  const c = field.find(x => x.y === Math.max(Y0, year())), j = judge(state.car);
+  $('natYear').innerHTML = state.custom ? '입구 안내판 숫자로 보는 중이에요. 그림에서 해를 누르면 그해 건물로 바뀌어요.' : `<b>${year() < Y0 ? `${Y0}년까지` : `${year()}년에`} 허가받은 ${fmt(c ? c.n : 0)}곳.</b> ${E.y === year() ? '그해' : `${E.y}년`} 1위 ${josa(E.name, '은', '는')} ${eraFits() ? '들어가고' : '못 들어가고'}, ${josa(s, '은', '는')} ${words(j).big}. <a href="#app">입구에서 보기</a>`;
+  $('field').setAttribute('aria-label', `해마다 가장 많이 팔린 승용차의 ${josa(dim.ko, '과', '와')} 그해 ${SIZE[z]} 제한, ${s} ${fmt(m[dim.k])}${dim.u}`);
+  cancelAnimationFrame(sweep); drawYears();
+  const seen = $('wall').getBoundingClientRect(), move = !calm.matches && !document.hidden && seen.top < innerHeight && seen.bottom > 0 && [...$('wall').children].some(li => li._.was && li._.was !== li._.v);
+  if (!move) return drawWall();
+  let t0 = 0; const step = t => { t0 = t0 || t; const f = Math.min(1, (t - t0) / 600); drawWall(f); if (f < 1) sweep = requestAnimationFrame(step); };
+  drawWall(0); sweep = requestAnimationFrame(step);
+}
+
+/* ───────── 건물 찾기 ───────── */
+let places = null, waitPlaces = null, moved2 = false;
+function loadPlaces() {           // 1.6MB 라서 찾을 때만 받는다
+  if (places) return Promise.resolve(places);
+  return waitPlaces = waitPlaces || new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = 'data/buildings.js' + ver;
+    s.onload = () => { if (typeof window.PARKING_BUILDINGS !== 'string') return no(Error('자료 형식')); places = parsePlaces(window.PARKING_BUILDINGS); window.PARKING_BUILDINGS = null; ok(places); };
+    s.onerror = () => { s.remove(); no(Error('자료 없음')); };
+    document.head.append(s);
+  }).catch(e => { waitPlaces = null; throw e; });
+}
+const YEARS = () => { // 규칙이 해 중간에 바뀐 해는 둘로 나눈다
+  const cut = Object.fromEntries(B.eras.slice(1).map(e => [e.from.slice(0, 4), e.from])), l = [];
+  for (let y = +B.nation.asof.slice(0, 4); y >= 1990; y--) { const c = cut[y]; if (!c) l.push([String(y), `${y}년`]); else l.push([c, `${day(c)}부터`], [`${y}0101`, `${y}년 ${c.slice(4) === '0701' ? '6월' : day(String(+c - 1)).replace(/^\d+년 /, '')}까지`]); }
+  l.push(['1989', '1989년까지']); return l;
+};
+function renderSet() {
+  const L = limits(), t = state.t.length > 6 ? state.t : state.t + '01'.repeat((8 - state.t.length) / 2), opt = [...$('fyear').options].map(o => o.value);
+  $('fsetTitle').textContent = here ? placeName(here) : state.custom ? '입구 안내판 숫자로 보는 중' : '건물을 못 찾아도 돼요';
+  $('fsetNote').textContent = here ? `${placeAddr(here)}. ${day(here.t.length > 4 ? here.t.padEnd(8, '01') : here.t + '0101')} 허가, 기계식 ${fmt(here.k)}대.` : state.custom ? `높이 ${fmt(L.height)} 너비 ${fmt(L.width)} 길이 ${fmt(L.length)}mm, 무게 ${fmt(L.weight)}kg` : '허가받은 때만 골라도 그때 규칙으로 넣어 볼 수 있어요.';
+  $('fyear').value = opt.includes(state.t) ? state.t : year() < 1990 ? '1989' : opt.find(v => v.length === 8 && +v.slice(0, 4) === year() && (v.endsWith('0101') ? eraAt(B, t) === eraAt(B, v) : t >= v)) || String(year());
+  for (const b of $('fsize').children) b.setAttribute('aria-pressed', !state.custom && b.dataset.size === state.size);
+  $('fhelp').textContent = state.custom ? '허가받은 때나 크기를 고르면 규칙으로 돌아가요.' : `이때 ${SIZE[state.size]}은 높이 ${fmt(L.height)} 너비 ${fmt(L.width)} 길이 ${fmt(L.length)}mm, 무게 ${fmt(L.weight)}kg까지예요. 건축물대장에는 중형과 대형 구분이 없으니, 모르면 중형으로 두세요.${here && here.k <= 10 ? ' 대수가 적어서 위아래로 쌓는 2단식일 수도 있어요.' : ''}`;
+}
+function openFinder() {
+  moved2 = false; $('fq').value = ''; renderSet(); search();
+  $('finder').showModal(); $('fq').focus();
+  loadPlaces().then(search, () => { $('fnote').innerHTML = '건물 목록을 받지 못했어요. <button type="button" class="again">다시 받기</button>'; });
+}
+function search(e) {
+  const q = $('fq').value.trim(), F = $('finder');
+  if (!q) { F.dataset.mode = 'set'; $('flist').replaceChildren(); $('fnote').textContent = `기계식 주차가 있는 전국 ${fmt(allPlaces())}곳에서 찾아요.`; return; }
+  if (!places) { F.dataset.mode = 'list'; $('fnote').textContent = '건물 목록을 받고 있어요.'; return; }
+  const r = findPlaces(places, q);
+  if (!r.total && e && e.isComposing && $('flist').children.length) return; // 글자를 조합하는 중에는 앞 결과를 그대로 둔다
+  F.dataset.mode = r.total ? 'list' : 'set';
+  $('fnote').textContent = r.total ? `${fmt(r.total)}곳${r.total > r.list.length ? ` 가운데 ${r.list.length}곳이에요. 동 이름이나 번지를 더 적으면 좁혀져요.` : ''}` : q.replace(/\s/g, '').length < 2 ? '두 글자부터 찾아요.' : `건축물대장에 기계식 주차가 적힌 곳 가운데 ‘${q}’ 검색 결과가 없어요. 도로명 주소로 다시 찾거나 허가받은 때를 고르세요.`;
+  $('flist').replaceChildren(...r.list.map(p => {
+    const li = document.createElement('li'), b = document.createElement('button'), a = document.createElement('span'), n = document.createElement('b'), d = document.createElement('small'), y = document.createElement('em'), k = document.createElement('small');
+    b.type = 'button'; b._p = p; n.textContent = placeName(p); d.textContent = placeAddr(p); y.textContent = `${+p.t.slice(0, 4)}년`; k.textContent = `${fmt(p.k)}대`; a.append(n, d); y.append(k); b.append(a, y); li.append(b); return li;
+  }));
+  $('flist').scrollTop = 0;
+}
+function choose(p) {
+  here = p; const { id, name, area, num, road, t, k } = p; moved2 = false;
+  keepMine({ tower: { t, size: state.size, b: id, custom: null }, place: { id, name, area, num, road, t, k } });
+  $('finder').close(); pick({ t, b: id, custom: null }, 'intro');
+}
+function setTower(next) {         // 찾기 창에서 때나 크기를 바꾼다. 창을 닫으면 차가 들어간다
+  const s = { t: state.t, size: state.size, b: state.b, custom: null, ...next }; moved2 = true;
+  pick(s, 'still'); keepMine({ tower: { t: s.t, size: s.size, b: s.b, custom: s.custom }, place: here ? mine.place : null }); renderSet();
 }
 
 /* ───────── 주소 ───────── */
+const LEGACY = { legacy_medium: ['2020', 'm'], legacy_medium_strict: ['2008', 'm'], legacy_large_sedan: ['2008', 'l'], legacy_large_rv: ['2020', 'l'], new_2025_medium: ['2026', 'm'] }; // 예전 판이 쓰던 규격 이름
 function hash() {
-  const p = new URLSearchParams({ q: state.q, car: state.car, std: state.std });
-  if (state.std === 'custom') p.set('dim', ['length', 'width', 'height', 'weight'].map(k => state.custom[k]).join('x'));
+  const p = new URLSearchParams({ q: state.q, car: state.car });
+  if (state.custom) p.set('dim', ['length', 'width', 'height', 'weight'].map(k => state.custom[k]).join('x'));
+  else { p.set('t', state.t); if (state.size === 'l') p.set('s', 'l'); if (state.b) p.set('b', state.b); }
   return '#' + p;
 }
 function saveHash() { try { history.replaceState(null, '', hash()); } catch { location.hash = hash(); } }
 const RANGE = { length: [3000, 7000], width: [1400, 2600], height: [1200, 3000], weight: [800, 5000] };
 const inRange = o => Object.keys(RANGE).find(k => !(o[k] >= RANGE[k][0] && o[k] <= RANGE[k][1]));
+const okDate = t => typeof t === 'string' && /^(19[5-9]\d|20\d\d)((0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])?)?$/.test(t) && t.slice(0, 4) <= B.nation.asof.slice(0, 4);
 function readHash() {
   const p = new URLSearchParams(location.hash.slice(1)), n = { ...DEFAULTS }; n.q = ''; // 틀린 값은 버리고 기본값으로 연다
   const car = p.get('car'), votes = q => (q.cars_latest.find(c => c.name === car) || { votes: 0 }).votes;
@@ -309,29 +505,49 @@ function readHash() {
     n.car = car;
     if (!n.q) n.q = [...B.questions].sort((a, b) => votes(b) - votes(a))[0].slug; // 차만 있으면 그 차를 가장 많이 추천한 질문
   }
-  if (Object.hasOwn(B.standards, p.get('std'))) n.std = p.get('std');
-  if (p.get('std') === 'custom') {
-    const [length, width, height, weight] = (p.get('dim') || '').split('x').map(Number), c = { length, width, height, weight };
-    if (!inRange(c)) { n.std = 'custom'; n.custom = c; }
-  }
-  if (!p.has('std')) { // 받은 링크가 아니면 지난번에 고른 내 주차타워로 연다
-    if (Object.hasOwn(B.standards, mine.std)) n.std = mine.std;
-    else if (mine.std === 'custom' && mine.custom && !inRange(mine.custom)) { n.std = 'custom'; n.custom = mine.custom; }
-  }
   n.q = n.q || DEFAULTS.q;
+  const [length, width, height, weight] = (p.get('dim') || '').split('x').map(Number), c = { length, width, height, weight };
+  if (p.has('dim') && !inRange(c)) n.custom = c;
+  else if (okDate(p.get('t'))) { n.t = p.get('t'); if (p.get('s') === 'l') n.size = 'l'; if (/^\d{10}\.[^<>]{1,40}$/.test(p.get('b') || '')) n.b = p.get('b'); }
+  else if (Object.hasOwn(LEGACY, p.get('std'))) [n.t, n.size] = LEGACY[p.get('std')];
+  else if (!p.has('t') && !p.has('dim') && !p.has('std')) { // 받은 링크가 아니면 지난번에 고른 우리 건물로 연다
+    const m = mine.tower || (Object.hasOwn(LEGACY, mine.std) ? { t: LEGACY[mine.std][0], size: LEGACY[mine.std][1] } : mine.std === 'custom' ? { custom: mine.custom } : null);
+    if (m && m.custom && !inRange(m.custom)) n.custom = m.custom;
+    else if (m && okDate(m.t)) { n.t = m.t; n.size = m.size === 'l' ? 'l' : 'm'; if (m.b && mine.place && mine.place.id === m.b) { n.b = m.b; here = mine.place; } }
+  }
   return n;
 }
+function findHere() {             // 받은 링크에 건물이 있으면 이름과 허가 날짜를 목록에서 확인한다
+  const id = state.b; if (!id || here && here.id === id) return;
+  loadPlaces().then(l => {
+    if (state.b !== id) return;
+    const p = l.find(x => x.id === id); if (!p) { state.b = ''; saveHash(); return; }
+    here = p; if (p.t !== state.t) return pick({ t: p.t, b: id }, 'intro');
+    $('place').textContent = placeName(p); const y = document.createElement('small'); y.textContent = `${year()}년 허가`; $('place').append(y); $('findLabel').textContent = '바꾸기'; renderMine(); renderNation();
+  }, () => {});
+}
 
-/* ───────── 판정표 복사 ───────── */
+/* ───────── 결과 보내기, 판정표 복사 ───────── */
+function link() {                 // 해마다 미리보기 그림이 다른 주소. 열면 바로 이 화면으로 온다
+  if (!/^http/.test(location.protocol)) return '';
+  const base = location.href.split(/[?#]/)[0];
+  return (VER && !state.custom ? new URL(`y/${Math.max(Y0, year())}/`, base).href : base) + hash();
+}
+const headline = () => state.custom ? '우리 건물 입구 안내판 기준' : here ? `${placeName(here)}(${year()}년 허가)` : `${year()}년 허가 건물`;
+function summary() {
+  const j = judge(state.car), E = era(), n = passes(B, B.models[state.car], state.size);
+  return [`${headline()} 기계식 주차타워에 AI 추천 차를 넣어 봤어요.`, `${shortName(state.car)}: ${LED[j.v][0]}, ${words(j).big}`,
+    ...(E ? [`${E.y}년 1위 ${E.name}: ${eraFits() ? '입차가능' : '입차불가'}`] : []), `${nationText(n, state.size)}.`].join('\n');
+}
 function report() {
   const q = question(), L = limits(), j = judge(state.car), mark = { no: '[불가]', ok: '[가능]', tight: '[주의]' };
-  const lines = [`${state.car}, ${stdName()} 주차타워 ${LED[j.v][0]}`, words(j).call, '',
+  const lines = [`${state.car}, ${headline()} ${LED[j.v][0]}`, words(j).call, '',
     ...(easySaid().length ? [`${easySaid().map(x => x.ai).join(', ')}: 주차하기 편한 차라고 소개`, ''] : []),
     ...j.rows.map(r => `${r.ko} ${fmt(r.val)} / 제한 ${fmt(r.lim)}${r.u}` + (r.v === 'no' ? ` (${fmt(r.over)}${r.u} 초과)` : r.heavy ? ` (무거운 트림 ${fmt(j.m.weight_max)}kg)` : '')), '',
     `‘${q.text}’에 AI ${q.ok_latest}곳이 추천한 차`,
     ...q.cars_latest.map(c => { const x = judge(c.name), r = x.bad[0]; return `${mark[x.v]} ${shortName(c.name)} (${c.votes}곳)` + (r ? ` ${r.ko} +${fmt(r.over)}${r.u}` : ''); }), '',
-    `출처: GenRank.com ${weekName(B.meta.latest_week)} 측정. 계약 전에 건물 안내판을 확인하세요.`];
-  if (/^http/.test(location.protocol)) lines.push(location.href.split('#')[0] + hash());
+    `출처: GenRank.com ${weekName(B.meta.latest_week)} 측정, ${state.custom ? '입구 안내판 숫자' : `${year()}년 ${SIZE[state.size]} 규칙`}. 계약 전에 건물 안내판을 확인하세요.`];
+  if (link()) lines.push(link());
   return lines.join('\n');
 }
 async function copyText(t) {
@@ -341,12 +557,11 @@ async function copyText(t) {
 }
 let toastT;
 function toast(t) { $('toast').textContent = t; $('toast').classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => $('toast').classList.remove('show'), 1800); }
-
 /* ───────── AI가 뭐라고 했는지 ───────── */
 function openEasy() {
-  const l = easySaid(), m = B.models[state.car], L = limits(), q = question(), r = J.bad[0] || J.rows[0];
+  const l = easySaid(), q = question(), r = J.bad[0] || J.rows[0];
   $('easyTitle').textContent = `AI ${l.length}곳은 주차하기 편하다고 했어요`;
-  $('easyNote').textContent = `${shortName(state.car)}의 ${r.ko}는 ${fmt(r.val)}${r.u}, ${stdName()} 주차타워의 제한은 ${fmt(r.lim)}${r.u}예요.`;
+  $('easyNote').textContent = `${shortName(state.car)}의 ${josa(r.ko, '은', '는')} ${fmt(r.val)}${r.u}, ${ruleName()} 주차타워의 제한은 ${fmt(r.lim)}${r.u}예요.`;
   $('easyList').replaceChildren(...l.map(x => { const li = document.createElement('li'), b = document.createElement('b'), p = document.createElement('p'); b.textContent = x.ai; p.textContent = `“${said(x.text)}”`; li.append(b, p); return li; }));
   $('easySrc').innerHTML = `출처: <a href="${genrank(q.slug)}" target="_blank" rel="noopener">GenRank.com ‘${q.text}’ 답변 원문</a>, ${weekName(B.meta.latest_week)} 측정. 주차 이야기가 나온 문장만 옮겼어요.`;
   $('easy').showModal();
@@ -369,27 +584,37 @@ function drawReal() {
 function openReal() {
   const r = J.bad[0]; if (!r) return;
   $('realTitle').textContent = `${fmt(r.over)}mm는 실제로 이만큼이에요`;
-  $('realNote').textContent = `빨간 부분이 ${stdName()} 주차타워를 넘는 ${shortName(state.car)}의 ${r.ko}예요.`;
+  $('realNote').textContent = `빨간 부분이 ${ruleName()} 주차타워를 넘는 ${shortName(state.car)}의 ${josa(r.ko, '이에요', '예요')}.`;
   $('fitBox').hidden = true; $('fitOpen').hidden = false;
   $('real').showModal(); drawReal();
 }
 
 /* ───────── 조작 ───────── */
 function openCustom() {
-  const f = $('custom').querySelector('form'), base = state.custom || limits();
+  const f = $('custom').querySelector('form'), base = limits();
   for (const k in RANGE) f[k].value = base[k];
   $('customError').textContent = ''; $('custom').showModal(); f.width.select();
 }
+const toTop = () => scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
 function bind() {
-  const S = $('standard');
   $('question').innerHTML = B.questions.map(q => `<option value="${q.slug}">${q.text}</option>`).join('');
-  S.innerHTML = Object.entries(B.standards).map(([k, s]) => `<option value="${k}">${STD[k].name} ${s.width}×${s.height} · ${s.weight}kg</option>`).join('') + '<option value="custom"></option><option value="edit" hidden disabled>안내판 숫자 고치기</option>';
+  $('fex').replaceChildren(...parsePlaces(B.nation.examples).map(p => { const b = document.createElement('button'), y = document.createElement('small'); b.type = 'button'; b.className = 'chip'; b._p = p; y.textContent = `${p.t.slice(0, 4)}년`; b.append(placeName(p), y); return b; }));
+  $('fyear').innerHTML = YEARS().map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
   document.addEventListener('pointerdown', wakeAudio, { passive: true });
   document.addEventListener('pointerup', wakeAudio, { passive: true });
   document.addEventListener('keydown', wakeAudio);
 
   $('question').onchange = e => pick({ q: e.target.value, car: '' });
-  S.onchange = () => { if (S.value === 'edit' || S.value === 'custom' && !state.custom) { S.value = state.std; openCustom(); } else { keepMine({ std: S.value }); pick({ std: S.value }); } };
+  $('find').onclick = openFinder;
+  $('fq').oninput = search;
+  $('fq').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); const b = $('flist').querySelector('button'); if (b) choose(b._p); } };
+  $('flist').onclick = $('fex').onclick = e => { const b = e.target.closest('button'); if (b) choose(b._p); };
+  $('fnote').onclick = e => { if (e.target.closest('.again')) { $('fnote').textContent = '건물 목록을 받고 있어요.'; loadPlaces().then(search, () => { $('fnote').textContent = '아직 받지 못했어요. 허가받은 때를 고르면 바로 볼 수 있어요.'; }); } };
+  $('fyear').onchange = e => setTower({ t: e.target.value, b: '' });
+  $('fsize').onclick = e => { const b = e.target.closest('button'); if (b) setTower({ size: b.dataset.size }); };
+  $('fsign').onclick = () => { moved2 = false; $('finder').close(); openCustom(); };
+  $('fdone').onclick = () => $('finder').close();
+  $('finder').addEventListener('close', () => { if (moved2) { moved2 = false; intro(); } });
   $('customCancel').onclick = () => $('custom').close();
   $('custom').querySelector('form').onsubmit = e => {
     e.preventDefault();
@@ -398,13 +623,22 @@ function bind() {
     const wrong = inRange(c);
     if (wrong) {
       const d = DIMS.find(x => x.k === wrong);
-      $('customError').textContent = `${d.ko}는 ${fmt(RANGE[wrong][0])}에서 ${fmt(RANGE[wrong][1])}${d.u} 사이로 적어 주세요.`; f[wrong].focus(); return;
+      $('customError').textContent = `${josa(d.ko, '은', '는')} ${fmt(RANGE[wrong][0])}에서 ${fmt(RANGE[wrong][1])}${d.u} 사이로 적어 주세요.`; f[wrong].focus(); return;
     }
-    $('custom').close(); keepMine({ std: 'custom', custom: c }); pick({ std: 'custom', custom: c });
+    $('custom').close(); keepMine({ tower: { custom: c }, place: null }); pick({ custom: c, b: '' });
   };
-  $('cars').onclick = e => { const b = e.target.closest('.chip'); if (b) pick({ car: b.dataset.car }); };
+  $('cars').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; if (b.id === 'eraChip') intro(); else pick({ car: b.dataset.car }); };
+  $('natCars').onclick = e => { const b = e.target.closest('.chip'), x = $('natCars').scrollLeft; if (b) { pick({ car: b.dataset.car }); $('natCars').scrollLeft = x; } };
+  $('natSize').onclick = e => { const b = e.target.closest('button'); if (b) pick({ size: b.dataset.size }); };
+  $('plot').onclick = e => { const r = $('plot').getBoundingClientRect(), i = Math.floor((e.clientX - r.left) / r.width * field.length), c = field[Math.max(0, Math.min(field.length - 1, i))]; pick({ t: String(c.y), b: '', custom: null }); };
+  $('natYear').onclick = e => { if (e.target.closest('a')) { e.preventDefault(); toTop(); intro(); } };
   $('alt').onclick = () => { const a = $('alt')._to; if (a) pick({ q: a.q.slug, car: a.name }); };
   $('copy').onclick = async () => toast(await copyText(report()) ? '판정표를 복사했어요' : '복사하지 못했어요');
+  $('send').onclick = async () => {
+    const text = summary(), url = link();
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) { try { await navigator.share({ title: '입차불가', text, ...(url ? { url } : {}) }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    toast(await copyText(url ? `${text}\n${url}` : text) ? '결과를 복사했어요. 붙여 넣어 보내세요' : '복사하지 못했어요');
+  };
   $('keep').onclick = () => {
     const on = mine.cars.includes(state.car), ok = keepMine({ cars: on ? mine.cars.filter(n => n !== state.car) : [...mine.cars, state.car] });
     renderMine(); toast(!ok ? '이 브라우저에는 저장되지 않아요. 창을 닫으면 사라져요' : on ? '후보에서 뺐어요' : `${shortName(state.car)}, 후보에 담았어요`);
@@ -412,28 +646,29 @@ function bind() {
   $('mineList').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.className === 'drop') { keepMine({ cars: mine.cars.filter(n => n !== b.dataset.car) }); renderMine(); return; }
-    pick({ q: bestQ(b.dataset.car), car: b.dataset.car }); scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
+    pick({ q: bestQ(b.dataset.car), car: b.dataset.car }); toTop();
   };
-  $('why').onclick = e => { if (e.target.closest('a[href="#mine"]')) { e.preventDefault(); $('mine').scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); } };
+  const jump = (e, id) => { if (e.target.closest(`a[href="#${id}"]`)) { e.preventDefault(); $(id).scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); } }; // 주소에 적힌 상태를 지우지 않고 옮겨 간다
+  $('why').onclick = e => jump(e, 'mine'); $('country').onclick = e => jump(e, 'nation');
   $('stage').onclick = e => { if (e.target.closest('#loupe') && $('stage').classList.contains('hit')) openReal(); else run(); };
   $('stage').onkeydown = e => { if (e.target.closest('#loupe') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openReal(); } };
   $('sub').onclick = e => { if (e.target.closest('.said')) openEasy(); };
   $('fitOpen').onclick = () => { $('fitBox').hidden = false; $('fitOpen').hidden = true; };
   $('fitRange').oninput = e => { keepMine({ pxmm: Number(e.target.value) }); drawReal(); };
-  for (const d of [$('easy'), $('real')]) d.onclick = e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); };
+  for (const d of [$('easy'), $('real'), $('finder')]) d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
   const sound = () => $('sound').setAttribute('aria-pressed', soundOn);
   $('sound').onclick = () => { soundOn = !soundOn; sound(); wakeAudio(); try { localStorage.setItem('sound', soundOn ? 'on' : 'off'); } catch {} };
   sound();
 
   /* 밀기: 손가락 위치가 곧 차의 위치. 막히는 곳에서 손잡이도 멈춘다 */
   const sl = $('slide'); let d = null, moved = false;
-  sl.onpointerdown = e => { d = { x: e.clientX, p: pos, id: e.pointerId }; moved = false; };
+  sl.onpointerdown = e => { if (cast !== 'ai') { turn++; toAI(); } d = { x: e.clientX, p: pos, id: e.pointerId }; moved = false; };
   sl.onpointermove = e => {
     if (!d) return;
     const dx = e.clientX - d.x;
     if (!moved) {
       if (Math.abs(dx) < 5) return;
-      moved = true; cancelAnimationFrame(raf); try { sl.setPointerCapture(d.id); } catch {}
+      moved = true; turn++; cancelAnimationFrame(raf); try { sl.setPointerCapture(d.id); } catch {}
       if (d.p >= stopAt(J) - .05 && dx > 0) { d.p = 0; pos = 0; }
       sink = shake = 0;
     }
@@ -454,7 +689,9 @@ function bind() {
   sl.onclick = e => { if (moved && e.detail) { moved = false; return; } moved = false; run(); };
 
   new ResizeObserver(() => { if (J) build(); }).observe($('stage'));
-  addEventListener('hashchange', () => pick(readHash()));
+  new ResizeObserver(() => { if (J) { drawWall(); drawYears(); } }).observe($('plot'));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { drawWall(); drawYears(); });
+  addEventListener('hashchange', () => { if (/^#(nation|mine|app)$/.test(location.hash)) return; here = null; pick(readHash()); findHere(); });
 }
 
 /* ───────── 자료 불러오기 ─────────
@@ -465,8 +702,8 @@ const LOAD = {
   error: ['자료를 불러오지 못했어요', '인터넷 연결을 확인한 뒤 다시 시도해 주세요.'],
 };
 let demo = new URLSearchParams(location.search).get('state'), attempt = 0, timers = [];
-const valid = b => !!(b && b.meta && b.standards && b.models && Array.isArray(b.questions) && b.questions.length &&
-  b.standards[DEFAULTS.std] && b.questions.every(q => q.cars_latest.length && q.cars_latest.every(c => b.models[c.name])));
+const valid = b => !!(b && b.meta && b.eras && b.models && Array.isArray(b.questions) && b.questions.length &&
+  b.eras && b.nation && b.years && b.questions.every(q => q.cars_latest.length && q.cars_latest.every(c => b.models[c.name])));
 function phase(s) {
   document.querySelector('.app').dataset.load = s;
   if (!LOAD[s]) return;
@@ -478,7 +715,7 @@ function fetchBundle(id) {
   if (valid(window.PARKING_BUNDLE)) return Promise.resolve(window.PARKING_BUNDLE);
   return new Promise((ok, no) => {
     const s = document.createElement('script');
-    s.src = 'data/bundle.js' + (id > 1 && /^http/.test(location.protocol) ? '?r=' + Date.now() : '');
+    s.src = 'data/bundle.js' + (id > 1 && /^http/.test(location.protocol) ? '?r=' + Date.now() : ver);
     s.onload = () => valid(window.PARKING_BUNDLE) ? ok(window.PARKING_BUNDLE) : no(Error('자료 형식'));
     s.onerror = () => no(Error('자료 없음'));
     document.head.append(s);
@@ -501,18 +738,19 @@ async function load() {
 /* ───────── 시작 ───────── */
 function start(b) {
   B = b;
-  const M = B.meta, pct = n => (n / M.total_ok_responses * 100).toFixed(1), mech = M.kw_hits['기계식'], rate = M.fail_rates_4w.legacy_medium;
+  const M = B.meta, pct = n => (n / M.total_ok_responses * 100).toFixed(1), mech = M.kw_hits['기계식'], known = M.matched_mentions_4w, old = M.fail_4w.m[M.fail_4w.m.length - 2];
   phase('ready');
   freshWeek = !!mine.week && mine.week < M.latest_week; keepMine({ week: M.latest_week });
-  intro = `<span>AI가 <a href="https://www.genrank.com/ko-kr" target="_blank" rel="noopener" aria-label="GenRank.com이 모은 AI 답변 ${M.total_ok_responses}편, 새 창">주차하기 편하다</a>고 한 추천 ${M.easy_4w}번 중 <b>${M.easy_fail_4w}번</b>은</span> <span><b>구축 중형 기계식 주차타워에 못 들어가요.</b></span>`;
   $('evTitle').textContent = `AI 답변 ${M.total_ok_responses}편 중 기계식 주차를 말한 건 ${mech}편`;
-  $('evBody').textContent = `주차하기 편하다는 말은 추천에 ${M.easy_4w}번 붙었고, 그중 ${M.easy_fail_4w}번(${Math.round(M.easy_fail_4w / M.easy_4w * 100)}%)은 구축 중형에 못 들어가는 차였어요. 자동차 추천 질문 ${M.total_questions}개를 ${M.weeks.length}주 동안 모은 답변이에요. ‘기계식’은 ${pct(mech)}%, ‘중량’은 ${M.kw_hits['중량']}편(${pct(M.kw_hits['중량'])}%)에만 나왔어요. 그런데 구축 중형 주차타워에는 추천의 ${rate}%가 못 들어가요.`;
-  const [bad, all] = M.fail_counts_4w.legacy_medium.split('/');
-  $('evNote').textContent = `출처: GenRank.com, ${weekName(M.weeks[0])}부터 ${weekName(M.latest_week)}까지 측정, ${M.collected_at} 수집. 구축 중형 ${rate}%는 제원을 확인한 ${M.total_models}개 차종의 추천 ${fmt(all)}번 중 ${fmt(bad)}번이에요. 이 차종들이 전체 언급 ${fmt(M.total_mentions_4w)}번의 ${M.coverage_4w}%예요. 1위 차는 마지막 주 기준이에요.`;
+  $('evBody').textContent = `자동차 추천 질문 ${M.total_questions}개를 ${M.weeks.length}주 동안 모은 답변이에요. ‘기계식’은 ${pct(mech)}%, ‘중량’은 ${M.kw_hits['중량']}편(${pct(M.kw_hits['중량'])}%)에만 나왔어요. 주차하기 편하다는 말은 추천에 ${M.easy_4w}번 붙었는데, 그중 ${M.easy_fail_4w}번(${Math.round(M.easy_fail_4w / M.easy_4w * 100)}%)은 2016~2026년 중형에도 못 들어가는 차였어요.`;
+  $('evQ').innerHTML = B.questions.filter(q => q.mech_4w).sort((a, b) => b.mech_4w - a.mech_4w).map(q => `<li><span><a href="${genrank(q.slug)}" target="_blank" rel="noopener">${q.text}</a><small>GenRank.com 원문</small></span><b>${q.ok_4w}편 중 ${q.mech_4w}편</b></li>`).join('');
+  $('evNote').innerHTML = `출처: GenRank.com ${genrankCats(B)}, ${weekName(M.weeks[0])}부터 ${weekName(M.latest_week)}까지 측정, ${M.collected_at} 수집. 제원을 확인한 ${M.total_models}개 차종의 추천 ${fmt(known)}번으로 셌고, 이 차종들이 전체 언급 ${fmt(M.total_mentions_4w)}번의 ${M.coverage_4w}%예요. 1위 차는 마지막 주 기준이에요.`;
+  $('srcLand').textContent = `${B.nation.asof.replace('-', '년 ')}월 전국 자료의 ${fmt(B.nation.registered)}동에서 기계식 주차 대수가 적힌 번지 ${fmt(B.nation.places)}곳을 골랐어요. 허가 날짜가 비었거나 사용승인과 12년 넘게 어긋난 곳은 착공일이나 사용승인일로 봐요.`;
   bind();
-  pick(readHash(), false);
-  setTimeout(() => { if (!done && pos === 0) run(); }, 500);
+  const first = readHash(); pick(first, 'still'); findHere();
+  setTimeout(() => { if (!done && pos === 0 && turn < 2) intro(); }, 250);
 }
 $('retry').onclick = () => { demo = null; load(); };
 load();
+if (VER && window.isSecureContext && navigator.serviceWorker) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); // 신호가 없을 때도 열리게
 })();

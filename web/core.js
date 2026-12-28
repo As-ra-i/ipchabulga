@@ -2,21 +2,81 @@
 (() => {
 'use strict';
 const fmt = n => Math.round(n).toLocaleString('ko-KR');
+/* 조사: 받침을 보고 고른다. 숫자로 끝나는 차 이름은 영어로 읽는다(EV9은, EV3는) */
+const josa = (w, a, b) => { const c = w[w.length - 1], h = c.charCodeAt(0) - 0xAC00; return w + ((h >= 0 && h < 11172 ? h % 28 : /[179lmnrLMNR]/.test(c)) ? a : b); };
 const shortName = n => /^BMW /.test(n) ? n : n.replace(/^\S+ /, '');
 
-/* 규격 설명: 시행규칙 원문과 대조한 결과 (2026-12-24) */
-const STD = {
-  legacy_medium:        { name: '구축 중형', law: '2026년 3월 31일 전 시행규칙의 중형 기준이에요.' },
-  legacy_medium_strict: { name: '구축 중형 협소', law: '너비 1,850mm는 더 오래된 시행규칙의 중형 기준이에요.' },
-  legacy_large_sedan:   { name: '구축 대형 세단', law: '시행규칙에 따로 없는 현장 세단 전용 규격이에요. 시행규칙의 옛 대형 기준은 높이 1,850mm예요.' },
-  legacy_large_rv:      { name: '구축 대형 RV', law: '2026년 3월 31일 전 시행규칙의 대형 기준이에요. 지금은 무게가 2,650kg까지 늘었어요.' },
-  new_2025_medium:      { name: '2026 신축 중형', law: '2025년 9월 30일 공포, 2026년 3월 31일 시행된 현행 중형 기준이에요.' },
-};
+/* ───────── 허가받은 해의 규칙 ─────────
+   기계식 주차의 크기는 건물이 허가받은 날의 주차장법 시행규칙이 정한다. t 는 허가 날짜(YYYY, YYYYMM, YYYYMMDD) */
+const SIZE = { m: '중형', l: '대형' };
+const full = t => t + (t.length === 4 ? '0701' : t.length === 6 ? '01' : ''); // 해만 알면 그해 한가운데로 본다
+const eraAt = (B, t) => B.eras.reduce((k, e, i) => full(t) >= e.from ? i : k, 0);
+const same = (a, b) => ['height', 'width', 'length', 'weight'].every(k => a[k] === b[k]);
+const day = d => `${+d.slice(0, 4)}년 ${+d.slice(4, 6)}월${d.slice(6) === '01' ? '' : ` ${+d.slice(6)}일`}`;
+/* 숫자가 같은 시기는 하나로 묶은 규칙 목록. 1996년에 숫자가 처음 생겨 그 전에 허가받은 건물도 첫 숫자로 본다 */
+function rules(B, size) {
+  const l = [];
+  B.eras.forEach((e, i) => { const p = l[l.length - 1]; if (p && same(p.L, e[size])) { p.eras.push(i); p.n += B.nation.eras[i]; } else l.push({ from: e.from, L: e[size], eras: [i], n: B.nation.eras[i] }); });
+  l.forEach((r, i) => {
+    const next = l[i + 1] && l[i + 1].from, y = d => +d.slice(0, 4), whole = next && next.slice(4) === '0701';
+    r.name = !i ? `${y(next)}년 6월까지` : next ? `${y(r.from)}~${y(next)}년` : `${day(r.from)}부터`;
+    r.span = !i ? `${y(next)}년 6월까지 허가` : `${day(r.from)}부터${next ? ` ${whole ? '' : day(String(+next - 1))}까지` : ''} 허가`;
+  });
+  return l;
+}
+/* 그해 가장 많이 팔린 승용차. 집계가 없는 해는 가장 가까운 해의 1위로 대신한다 */
+function yearCar(B, t) {
+  const y = Math.min(B.years[B.years.length - 1][1], Math.max(B.years[0][0], +t.slice(0, 4))), r = B.years.find(([a, b]) => y >= a && y <= b);
+  return { y, ...r[2] };
+}
+/* 전국 기계식 주차 건물 가운데 이 차가 규칙상 들어가는 곳의 수 */
+const passes = (B, m, size) => B.eras.reduce((n, e, i) => n + (judge(m, e[size]).v === 'no' ? 0 : B.nation.eras[i]), 0);
+
+/* z 를 주면 어느 크기로 셌는지 앞에 적는다 */
+const nationText = (B, n, z) => { const all = B.nation.places, s = `${z ? SIZE[z] + ' 기준 ' : ''}전국 ${fmt(all)}곳`; return n === all ? `${s}에 모두 들어가요` : n ? `${s} 중 ${fmt(n)}곳에 들어가요` : `${s} 중 한 곳도 못 들어가요`; };
+
+/* ───────── 건물 찾기 ───────── */
+const SIDO = { 서울특별시: '서울', 부산광역시: '부산', 대구광역시: '대구', 인천광역시: '인천', 전남광주통합특별시: '전남광주', 대전광역시: '대전', 울산광역시: '울산', 세종특별자치시: '세종', 경기도: '경기', 강원특별자치도: '강원', 충청북도: '충북', 충청남도: '충남', 전북특별자치도: '전북', 경상북도: '경북', 경상남도: '경남', 제주특별자치도: '제주' };
+const bare = s => s.toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+const local = area => { const [a, ...r] = area.split(' '); return [SIDO[a] || a, ...r].join(' '); };
+function parsePlaces(text) {
+  let code = '', area = ''; const out = [];
+  for (const l of text.split('\n')) {
+    if (l[0] === '#') { [code, area] = l.slice(1).split('|'); area = local(area); continue; }
+    const [num, name, road, t, k] = l.split('|'), [, street = '', no = ''] = road.match(/^(.*?)\s?((?:지하\s?)?\d+(?:-\d+)?)?$/) || [];
+    out.push({ id: `${code}.${num || road || name}`, area, num, name, road, t, k: +k, key: bare(name), where: bare(area + street), no: no.replace(/\D*(?=\d)/, '') });
+  }
+  return out;
+}
+const placeAddr = p => { const gu = p.area.split(' ').slice(0, -1).join(' '); return p.road ? `${gu} ${p.road}` : `${p.area} ${p.num}`.trim(); };
+const placeName = p => p.name || (p.num ? `${p.area.split(' ').pop()} ${p.num}` : placeAddr(p));
+/* 띄어쓰기와 순서에 매이지 않는다: '두산타워', '장충단로 275', '강남구 역삼동 737', '서울시 중구 을지로6가 18-12' */
+function findPlaces(list, query, max = 40) {
+  const q = query.replace(/[ㄱ-ㅎㅏ-ㅣ]+/g, '').replace(/([로길])(\d+(?:-\d+)?)(?![\d길번가-])/g, '$1 $2').replace(/번지/g, ' ').trim(), whole = bare(q);
+  const words = q.split(/[\s,]+/).filter(Boolean).map(w => /^산?\d+(-\d+)?$/.test(w) ? { n: w } : { w: bare(w), s: Object.values(SIDO).concat('광주', '전남').find(x => new RegExp(`^${x}(특별시|광역시|특별자치시|특별자치도|시|도)?$`).test(w)) }).filter(x => x.n || x.w);
+  if (whole.length < 2) return { total: 0, list: [] };
+  const hit = [];
+  for (const p of list) {
+    let s = p.key && whole.length > 1 ? p.key === whole ? 90 : p.key.startsWith(whole) ? 60 : p.key.includes(whole) ? 40 : 0 : 0;
+    if (!s) for (const x of words) {
+      if (x.n) { if (p.num === x.n || p.no === x.n) s += 10; else if (p.num.startsWith(x.n + '-') || p.no.startsWith(x.n + '-') || p.key.includes(x.n.replace('-', ''))) s += 2; else { s = -1; break; } }
+      else if (x.s && p.where.includes(x.s)) s += 1;
+      else if (p.key.includes(x.w)) s += 6;
+      else if (p.where.includes(x.w)) s += 3;
+      else { s = -1; break; }
+    }
+    if (s > 0) hit.push([s, p]);
+  }
+  hit.sort((a, b) => b[0] - a[0] || b[1].k - a[1].k);
+  return { total: hit.length, list: hit.slice(0, max).map(x => x[1]) };
+}
+
 const weekName = w => { const [y, m, d] = w.split('-').map(Number); return `${y}년 ${m}월 ${d}일 주`; };
 /* 표에서 옮긴 줄은 칸 구분을 쉼표로 읽기 좋게 */
 const said = t => t.replace(/^\|\s*|\s*\|$/g, '').replace(/\s*\|\s*/g, ', ').replace(/\\~/g, '~').replace(/\$\\rightarrow\$/g, '→');
 const genrankCar = m => m.entity ? `https://www.genrank.com/ko-kr/e/${m.entity}` : '';
 const genrank = slug => `https://www.genrank.com/ko-kr/q/${slug}`;
+const genrankCats = (B, link = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`) => B.cats.map(([id, name]) => link(`https://www.genrank.com/ko-kr/c/${id}`, name)).join(', ');
 /* 지난주 추천과 견줘 새로 나온 차와 빠진 차 */
 const changes = q => { const has = (l, n) => l.some(c => c.name === n); return { added: q.cars_latest.filter(c => !has(q.cars_prev, c.name)), gone: q.cars_prev.filter(c => !has(q.cars_latest, c.name)) }; };
 const DIMS = [
@@ -69,7 +129,8 @@ function words(j) {
 /* 뒤에서 본 차. 단위는 mm, 원점은 바닥 가운데 */
 function shape(m) {
   const t = m.type, W = m.width, H = m.height;
-  const s = /박스|경형 전기차/.test(t) && H > 1650 ? { sh: .55, roof: .88, lamp: 'tall' }
+  const s = /옛 세단/.test(t) ? { sh: .66, roof: .68, lamp: 'side' }
+    : /박스|경형 전기차/.test(t) && H > 1650 ? { sh: .55, roof: .88, lamp: 'tall' }
     : /RV/.test(t) ? { sh: .56, roof: .82, lamp: 'bar' }
     : /세단/.test(t) ? { sh: .67, roof: .63, lamp: 'bar' }
     : /경/.test(t) ? { sh: .59, roof: .77, lamp: 'round' }
@@ -87,7 +148,7 @@ function shape(m) {
     round: R(-x + 50, ly + 5, 150, 200, 70, 'lamp') + R(x - 200, ly + 5, 150, 200, 70, 'lamp'),
     side: R(-x + 40, ly + 15, 370, 92, 40, 'lamp') + R(x - 410, ly + 15, 370, 92, 40, 'lamp') }[s.lamp];
   const plateY = Math.max(-H * .4, -y + 210);
-  return { body: right + left, r, svg:
+  return { body: right + left, line: (right + left).replaceAll('Z', ''), r, svg:
     `<ellipse cx="0" cy="0" rx="${x * 1.02}" ry="55" fill="#000" opacity=".22"/>` +
     [-1, 1].map(d => `<rect x="${d * (x - 150) - 105}" y="-330" width="210" height="330" rx="45" style="fill:var(--tire)"/>`).join('') +
     `<path d="${right}${left}" style="fill:var(--car)"/>` +
@@ -97,5 +158,5 @@ function shape(m) {
     `<rect x="-260" y="${plateY}" width="520" height="112" rx="16" style="fill:var(--plate)"/>` };
 }
 
-globalThis.PARKING_CORE = { fmt, shortName, STD, weekName, genrank, genrankCar, said, changes, DIMS, judge, words, shape };
+globalThis.PARKING_CORE = { fmt, josa, shortName, SIZE, SIDO, day, eraAt, rules, yearCar, passes, nationText, parsePlaces, placeAddr, placeName, findPlaces, weekName, genrank, genrankCar, genrankCats, said, changes, DIMS, judge, words, shape };
 })();

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>입차불가: AI가 추천한 차, 계약 전에 기계식 주차타워에 넣어 보세요</title>
-<meta name="description" content="AI가 추천한 차가 우리 건물 기계식 주차타워에 들어가는지 계약 전에 확인하세요. 높이, 너비, 길이, 무게를 mm와 kg로 대조해요.">
+<title>입차불가: AI가 추천한 차, 우리 건물 기계식 주차타워에 들어갈까요?</title>
+<meta name="description" content="건물 이름이나 주소를 치면 건축물대장에서 허가받은 해를 찾아, 그때 주차장 규칙으로 AI가 추천한 차가 들어가는지 보여 줘요. 전국 기계식 주차 건물 32,537곳.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
@@ -12,10 +12,10 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<main class="app" data-load="loading">
+<main class="app" id="app" data-load="loading">
   <header class="bar">
     <h1 class="led" id="led"><canvas id="ledCanvas" width="280" height="76" aria-hidden="true"></canvas><span class="sr" id="ledText">입차불가</span></h1>
-    <p class="tagline">AI가 추천한 차, 계약 전에 <br>주차타워에 넣어 보세요</p>
+    <p class="tagline">AI가 추천한 차, 우리 건물 <br>주차타워에 들어갈까요?</p>
     <button class="icon" id="sound" type="button" aria-pressed="true" aria-label="소리">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5v5h3.2l4.3 3.6V5.9L7.2 9.5z"/><path class="on" d="M15 9.2a4 4 0 010 5.6M17.6 6.6a7.6 7.6 0 010 10.8"/><path class="off" d="M15.4 9.6l4.8 4.8M20.2 9.6l-4.8 4.8"/></svg>
     </button>
@@ -29,14 +29,15 @@
   </section>
 
   <section class="picks" aria-label="조건 고르기">
-    <label class="pick"><span>질문</span><select id="question"></select><i aria-hidden="true"></i></label>
-    <div class="pick"><label for="standard">주차타워</label><select id="standard"></select><i aria-hidden="true"></i></div>
+    <button type="button" class="pick place" id="find"><span>건물</span><b id="place"></b><i class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><span id="findLabel">우리 건물 찾기</span></i></button>
+    <label class="pick"><span>질문</span><select id="question"></select><i class="down" aria-hidden="true"></i></label>
   </section>
 
   <section class="verdict" aria-live="polite">
     <p class="who" id="who"></p>
     <p class="big" id="big"></p>
     <p class="sub" id="sub"></p>
+    <p class="sub" id="country"></p>
     <button class="keep" id="keep" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10v15l-5-4-5 4z"/></svg><span class="sr">후보 담기</span></button>
   </section>
 
@@ -57,12 +58,29 @@
     <button class="slide" id="slide" type="button"><span class="fill"></span><span class="label" id="slideLabel">리프트에 밀어 넣기</span><span class="thumb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></span></button>
     <div class="row">
       <button class="alt" id="alt" type="button"></button>
-      <button class="copy" id="copy" type="button">판정표 복사</button>
+      <button class="copy" id="send" type="button">결과 보내기</button>
     </div>
   </section>
 </main>
 
 <section class="more">
+  <article class="nation" id="nation">
+    <h2 id="natTitle"></h2>
+    <p class="body" id="natBody"></p>
+    <div class="cars" id="natCars" role="group" aria-label="전국 건물에 넣어 볼 차"></div>
+    <figure class="field">
+      <div class="seg" id="natSize" role="group" aria-label="건물마다 어느 크기로 볼지"><button type="button" data-size="m">중형으로 보면</button><button type="button" data-size="l">대형으로 보면</button></div>
+      <ul class="wall" id="wall"></ul>
+    </figure>
+    <dl class="facts" id="facts"></dl>
+    <p class="src" id="natSrc"></p>
+    <h3 id="natDim"></h3>
+    <figure class="field">
+      <div class="plot" id="plot"><canvas id="field" role="img" aria-label=""></canvas></div>
+      <figcaption id="natYear"></figcaption>
+    </figure>
+  </article>
+
   <article class="mine" id="mine">
     <h2>내 후보</h2>
     <p class="note" id="mineNote"></p>
@@ -76,6 +94,7 @@
       <thead><tr><th scope="col">차</th><th scope="col">높이</th><th scope="col">너비</th><th scope="col">길이</th><th scope="col">무게</th></tr></thead>
       <tbody></tbody>
     </table>
+    <button class="text" id="copy" type="button">판정표 복사</button>
     <h3>지난주와 달라진 추천</h3>
     <p class="note" id="diffNote"></p>
     <ul class="lines" id="diff"></ul>
@@ -84,7 +103,9 @@
   <article>
     <h2 id="evTitle"></h2>
     <p class="body" id="evBody"></p>
-    <h3>규격별로 못 들어가는 추천</h3>
+    <h3>‘기계식’이 나온 질문</h3>
+    <ul class="lines" id="evQ"></ul>
+    <h3>허가받은 때마다 못 들어가는 추천</h3>
     <div class="rates" id="rates"></div>
     <p class="note" id="evNote"></p>
   </article>
@@ -94,14 +115,32 @@
     <ul class="sources">
       <li><a id="srcQ" target="_blank" rel="noopener"></a><span id="srcQNote"></span></li>
       <li><a href="https://www.genrank.com/ko-kr/methodology" target="_blank" rel="noopener">GenRank.com 측정 방법</a><span>질문을 고르고 AI 답변을 모으는 방법이에요.</span></li>
-      <li><a href="https://www.law.go.kr/법령/주차장법시행규칙" target="_blank" rel="noopener">국토교통부 주차장법 시행규칙 제16조의2</a><span id="srcLaw"></span></li>
+      <li><a href="https://www.data.go.kr/data/15044720/fileData.do" target="_blank" rel="noopener">국토교통부 건축물대장 표제부</a><span id="srcLand"></span></li>
+      <li><a id="srcRule" href="https://www.law.go.kr/법령/주차장법시행규칙" target="_blank" rel="noopener">국토교통부 주차장법 시행규칙 제16조의2</a><span id="srcLaw"></span></li>
+      <li><b>해마다 가장 많이 팔린 승용차</b><span>1990~1997년 <a href="https://bestsellingcarsblog.com/2020/05/south-korea-1997-2011-historical-data-now-available/" target="_blank" rel="noopener">Best Selling Cars Blog</a>, 1998~2012년 <a href="https://www.top-rider.com/article/view/trd201212280014" target="_blank" rel="noopener">탑라이더</a>, 그 뒤는 연말 판매 보도예요. 같은 이름은 신형과 구형을 합쳐 셌어요. 따로 세면 1996년과 2009년은 아반떼, 2004년은 싼타페가 1위예요. 1989년까지는 1990년 1위로 대신했어요.</span></li>
       <li><b>차량 제원</b><span>제조사 공개 제원. 너비는 사이드미러를 뺀 값이고, 무게는 가장 가벼운 트림의 공차중량으로 판정해요. 무거운 트림이 제한을 넘으면 주황으로 알려요.</span></li>
     </ul>
-    <p class="note">그림의 틀은 실제 입구 크기가 아니라 들어갈 수 있는 차의 최대 치수예요. 같은 규격이라도 건물마다 제한이 다르니 계약 전에 입구 안내판을 확인하세요.</p>
+    <p class="note">그림의 틀은 실제 입구 크기가 아니라 들어갈 수 있는 차의 최대 치수예요. 건축물대장에는 중형과 대형 구분이 없고, 지금은 쓰지 않거나 장치를 바꾼 곳도 있을 수 있어요. 대수가 적은 곳은 위아래로 쌓는 2단식일 수 있고 칸마다 높이가 달라요. 계약 전에 입구 안내판을 꼭 확인하세요.</p>
   </article>
 </section>
 <!-- pages -->
 
+<dialog id="finder" class="sheet" aria-labelledby="finderTitle">
+  <h2 id="finderTitle" class="sr">우리 건물 찾기</h2>
+  <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg><input id="fq" type="search" placeholder="건물 이름이나 주소" aria-label="건물 이름이나 주소" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" data-close>닫기</button></div>
+  <p class="note" id="fnote" role="status"></p>
+  <div class="cars" id="fex" role="group" aria-label="예시 건물"></div>
+  <ul class="found" id="flist"></ul>
+  <div id="fset">
+    <h3 id="fsetTitle"></h3>
+    <p class="note" id="fsetNote"></p>
+    <label class="line"><span>허가받은 때</span><select id="fyear"></select></label>
+    <div class="line"><span>주차 크기</span><div class="seg" id="fsize" role="group" aria-label="주차 크기"><button type="button" data-size="m">중형</button><button type="button" data-size="l">대형</button></div></div>
+    <button type="button" class="line" id="fsign"><span>입구 안내판 숫자로 정하기</span><i aria-hidden="true"></i></button>
+    <p class="note" id="fhelp"></p>
+    <div class="buttons"><button type="button" class="strong" id="fdone">이대로 보기</button></div>
+  </div>
+</dialog>
 <dialog id="custom" aria-labelledby="customTitle">
   <form method="dialog" novalidate>
     <h2 id="customTitle">내 건물 안내판</h2>

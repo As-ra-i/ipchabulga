@@ -1,0 +1,40 @@
+[
+ {
+  "id": "products-vehicles-ev",
+  "name": "전기차",
+  "questions": [
+   "electric-cars-offer-value-money-ko",
+   "electric-cars-long-distance-driving-ko",
+   "vehicles-ev-best-general",
+   "vehicles-ev-best-general-2",
+   "vehicles-ev-best-general-3",
+   "vehicles-ev-best-general-4"
+  ]
+ },
+ {
+  "id": "products-vehicles-suvs",
+  "name": "SUV 및 크로스오버",
+  "questions": [
+   "suvs-offer-value-price-ko",
+   "vehicles-suvs-best-general",
+   "vehicles-suvs-best-general-3",
+   "vehicles-suvs-best-general-2",
+   "suvs-families-ko",
+   "vehicles-suvs-best-general-5",
+   "vehicles-suvs-best-general-4"
+  ]
+ },
+ {
+  "id": "products-vehicles-cars",
+  "name": "승용차 및 세단",
+  "questions": [
+   "vehicles-cars-choose-general",
+   "sedans-offer-value-money-ko",
+   "vehicles-cars-best-general",
+   "cars-first-time-buyers-ko",
+   "vehicles-cars-best-general-2",
+   "vehicles-cars-best-general-3",
+   "vehicles-cars-best-general-4"
+  ]
+ }
+]

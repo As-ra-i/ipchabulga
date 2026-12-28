@@ -1,9 +1,12 @@
-"""data/answers/(GenRank.com API 응답)와 data/specs.json(제원, 규격)으로 앱 자료 data/bundle.json 을 만든다."""
+"""data/answers/(GenRank.com API 응답), specs.json(제원, 규칙), buildings.json(전국 기계식 주차 건물 집계), years.json(연도별 1위 차)으로 앱 자료 data/bundle.json 을 만든다."""
 import collections, json, pathlib, re
 R = pathlib.Path(__file__).resolve().parent.parent
 load = lambda p: json.loads((R / p).read_text())
-got, spec = load('data/collected.json'), load('data/specs.json')
-S, specs, weeks = spec['standards'], spec['models'], got['weeks']
+got, spec, land, years = load('data/collected.json'), load('data/specs.json'), load('data/buildings.json'), load('data/years.json')
+cats = load('data/categories.json')                                            # GenRank.com 에서 질문이 속한 카테고리 페이지
+ERAS, specs, weeks = spec['eras'], spec['models'], got['weeks']
+RULES = [(size, i) for size in 'ml' for i in range(len(ERAS))]                # 크기와 허가 시기마다의 제한
+OLD = ERAS[-2]['m']                                                            # 새 규칙 전까지 가장 넉넉했던 중형 기준(2016-04-12 ~ 2026-03-30)
 last, before = weeks[-1], weeks[-2]
 alias = {a: n for n, m in specs.items() for a in [n, *m.get('aliases', [])]}
 over = lambda m, s: any(m[k] > s[k] for k in ('height', 'width', 'length', 'weight'))
@@ -58,7 +61,7 @@ for slug in load('data/questions.json'):
     q = load(f'data/answers/{slug}.json'); W = q['weeks']
     for w in weeks:
         for car, l in easy(W[w]).items():
-            said += len(l); said_no += len(l) * over(specs[car], S['legacy_medium'])
+            said += len(l); said_no += len(l) * over(specs[car], OLD)
         for r in W[w]['responses']:
             ok += 1; hits.update(r['hits'])
             for name, _, eid in r['entities']:
@@ -67,22 +70,25 @@ for slug in load('data/questions.json'):
                     if w == last: unknown[name] += 1
                     continue
                 known += 1; ids.setdefault(alias[name], collections.Counter())[eid] += 1
-                for k, s in S.items(): fail[k] += over(specs[alias[name]], s)
+                for size, i in RULES: fail[size, i] += over(specs[alias[name]], ERAS[i][size])
     cars, kind = votes(W[last]), easy(W[last])
     for c in cars:
         if c['name'] in kind: c['easy'] = kind[c['name']]
     if not cars: print('제원을 확인한 추천 차가 없어 이번 판에서 뺀 질문:', q['text']); continue
-    questions.append({'slug': slug, 'text': q['text'],
+    questions.append({'slug': slug, 'text': q['text'], 'cat': next(c['id'] for c in cats if slug in c['questions']),
         'ok_4w': sum(len(W[w]['responses']) for w in weeks), 'mech_4w': sum('기계식' in r['hits'] for w in weeks for r in W[w]['responses']),
         'ok_latest': len(W[last]['responses']), 'cars_latest': cars, 'cars_prev': votes(W[before])})
-first = {k: sum(over(specs[q['cars_latest'][0]['name']], s) for q in questions) for k, s in S.items()}
+places = land['eras']
+first = {z: [sum(over(specs[q['cars_latest'][0]['name']], e[z]) for q in questions) for e in ERAS] for z in 'ml'}
 b = {'meta': {'source': 'https://www.genrank.com', 'collected_at': got['collected_at'], 'weeks': weeks, 'latest_week': last, 'prev_week': before,
         'total_questions': len(questions), 'total_models': len(specs), 'total_ok_responses': ok, 'kw_hits': dict(hits),
         'matched_mentions_4w': known, 'total_mentions_4w': total, 'coverage_4w': round(known / total * 100, 1),
-        'fail_rates_4w': {k: round(fail[k] / known * 100, 1) for k in S}, 'fail_counts_4w': {k: f'{fail[k]}/{known}' for k in S},
-        'easy_4w': said, 'easy_fail_4w': said_no,
-        'rank1_fail_latest': {k: f'{first[k]}/{len(questions)}' for k in S}},
-    'standards': S, 'models': {n: {**{k: v for k, v in m.items() if k != 'aliases'}, **({'entity': ids[n].most_common(1)[0][0]} if n in ids else {})} for n, m in specs.items()}, 'questions': questions}
+        'fail_4w': {z: [fail[z, i] for i in range(len(ERAS))] for z in 'ml'},   # 추천 known 번 가운데 규칙마다 못 들어가는 수
+        'nation_fail_4w': {z: round(sum(fail[z, i] * n for i, n in enumerate(places)) / known / sum(places) * 100, 1) for z in 'ml'},  # 모든 추천을 모든 건물에 넣었을 때 못 들어가는 비율
+        'easy_4w': said, 'easy_fail_4w': said_no, 'rank1_fail_latest': first},
+    'cats': [[c['id'], c['name']] for c in cats], 'eras': ERAS, 'nation': {k: land[k] for k in ('asof', 'registered', 'places', 'eras', 'years', 'finished_after', 'finished_after_new', 'sido', 'examples')},
+    'years': [[*c['years'], {k: v for k, v in c.items() if k != 'years'}] for c in years['cars']],
+    'models': {n: {**{k: v for k, v in m.items() if k != 'aliases'}, **({'entity': ids[n].most_common(1)[0][0]} if n in ids else {})} for n, m in specs.items()}, 'questions': questions}
 (R / 'data/bundle.json').write_text(json.dumps(b, ensure_ascii=False, indent=1) + '\n')
 (R / 'web/data/bundle.js').write_text('window.PARKING_BUNDLE = ' + json.dumps(b, ensure_ascii=False, separators=(',', ':')) + ';\n')
 print(json.dumps(b['meta'], ensure_ascii=False))

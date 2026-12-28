@@ -1,52 +1,41 @@
 {
-  "standards": {
-    "legacy_medium": {
-      "label": "구축 중형 기계식",
-      "sub": "2025년 이전 허가 오피스텔·상가·구축 아파트 다수",
-      "law": "종전 주차장법 시행규칙 제16조의2 (중형)",
-      "length": 5050,
-      "width": 1900,
-      "width_strict": 1850,
-      "height": 1550,
-      "weight": 1850
+  "eras": [
+    {
+      "from": "19960630",
+      "act": "건설교통부령 제69호",
+      "law": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=45940&efYd=19960630",
+      "m": { "length": 5050, "width": 1850, "height": 1550, "weight": 1600 },
+      "l": { "length": 5750, "width": 2050, "height": 1550, "weight": 2200 }
     },
-    "legacy_medium_strict": {
-      "label": "구축 중형 (협소 1,850)",
-      "sub": "현장 안내판 전폭 1,850mm 제한 주차타워",
-      "law": "구축 현장 안전검사확인증 다수 표기",
-      "length": 5050,
-      "width": 1850,
-      "height": 1550,
-      "weight": 1850
+    {
+      "from": "20040701",
+      "act": "건설교통부령 제401호",
+      "law": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=48485&efYd=20040701",
+      "m": { "length": 5050, "width": 1850, "height": 1550, "weight": 1850 },
+      "l": { "length": 5750, "width": 2150, "height": 1550, "weight": 2200 }
     },
-    "legacy_large_sedan": {
-      "label": "구축 대형 (세단형)",
-      "sub": "높이 1,550mm 제한 대형 주차타워",
-      "law": "시행규칙에 따로 없는 현장 세단 전용 규격 (높이 1,550mm 제한)",
-      "length": 5750,
-      "width": 2150,
-      "height": 1550,
-      "weight": 2200
+    {
+      "from": "20101029",
+      "act": "국토해양부령 제304호",
+      "law": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=108497&efYd=20101029",
+      "m": { "length": 5050, "width": 1850, "height": 1550, "weight": 1850 },
+      "l": { "length": 5750, "width": 2150, "height": 1850, "weight": 2200 }
     },
-    "legacy_large_rv": {
-      "label": "구축 대형 (RV·SUV형)",
-      "sub": "SUV 진입 가능 대형 주차타워 (무게 2,200kg)",
-      "law": "종전 주차장법 시행규칙 제16조의2 (대형 RV)",
-      "length": 5750,
-      "width": 2150,
-      "height": 1850,
-      "weight": 2200
+    {
+      "from": "20160412",
+      "act": "국토교통부령 제302호",
+      "law": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=182554&efYd=20160412",
+      "m": { "length": 5050, "width": 1900, "height": 1550, "weight": 1850 },
+      "l": { "length": 5750, "width": 2150, "height": 1850, "weight": 2200 }
     },
-    "new_2025_medium": {
-      "label": "2026 신축 중형",
-      "sub": "2026년 3월 31일 시행 개정 주차장법 신축 기준",
-      "law": "개정 주차장법 시행규칙 (2025년 9월 30일 공포 · 2026년 3월 31일 시행)",
-      "length": 5200,
-      "width": 2000,
-      "height": 1850,
-      "weight": 2350
+    {
+      "from": "20260331",
+      "act": "국토교통부령 제1527호",
+      "law": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=279253&efYd=20260331",
+      "m": { "length": 5200, "width": 2000, "height": 1850, "weight": 2350 },
+      "l": { "length": 5750, "width": 2150, "height": 1850, "weight": 2650 }
     }
-  },
+  ],
   "models": {
     "기아 EV3": {
       "brand": "기아",
