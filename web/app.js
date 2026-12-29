@@ -1,10 +1,57 @@
 (() => {
 'use strict';
 const { fmt, josa, shortName, SIZE, day, eraAt, rules, yearCar, passes, parsePlaces, placeAddr, placeName, findPlaces, weekName, genrank, genrankCar, genrankCats, said, changes, DIMS, words, shape } = PARKING_CORE;
-let B = null; // 측정 자료
+let B = null; // GenRank.com API v2 응답(data/answers/)에서 build_bundle.py가 만든 측정 자료
 const VER = document.documentElement.dataset.v, ver = VER ? '?v=' + VER : ''; // 배포본의 판 번호. 새 화면이 예전 파일과 섞이지 않게 붙인다
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ───────── 자료 불러오기: 빈 결과, 느린 응답, API 오류를 화면에서 안내 ─────────
+   ?state=slow, ?state=empty, ?state=error 로 각 상태를 재현할 수 있다. 다시 시도하면 실제로 불러온다. */
+const LOAD = {
+  loading: ['', ''],
+  slow: ['연결이 느려요', 'GenRank.com 측정 자료를 아직 받고 있어요. 조금만 기다려 주세요.'],
+  empty: ['표시할 추천 자료가 없어요', '이번 주 측정 결과에 일치하는 차가 아직 없어요. 잠시 뒤 다시 시도해 주세요.'],
+  error: ['자료를 불러오지 못했어요', 'API 자료 응답을 받지 못했거나 인터넷 연결이 끊겼어요. 잠시 뒤 다시 시도해 주세요.'],
+};
+let demo = new URLSearchParams(location.search).get('state'), attempt = 0, timers = [];
+const hasShape = b => !!(b && b.meta && b.eras && b.models && Array.isArray(b.questions) && b.nation && b.years && Array.isArray(b.ai_models));
+const isEmpty = b => hasShape(b) && (!b.questions.length || b.questions.every(q => !q.cars_latest || !q.cars_latest.length));
+const valid = b => hasShape(b) && b.questions.length > 0 && b.questions.every(q => q.cars_latest.length && q.cars_latest.every(c => b.models[c.name]));
+function phase(s) {
+  document.querySelector('.app').dataset.load = s;
+  if (!LOAD[s]) return;
+  $('loadTitle').textContent = LOAD[s][0]; $('loadText').textContent = LOAD[s][1];
+  $('retry').hidden = s === 'loading';
+  if (s === 'error' || s === 'empty') led('점검 중', '#d1d1d6');
+}
+function fetchBundle(id) {
+  if (hasShape(window.PARKING_BUNDLE)) return Promise.resolve(window.PARKING_BUNDLE);
+  return new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = 'data/bundle.js' + (id > 1 && /^http/.test(location.protocol) ? '?r=' + Date.now() : ver);
+    s.onload = () => hasShape(window.PARKING_BUNDLE) ? ok(window.PARKING_BUNDLE) : no(Error('자료 형식'));
+    s.onerror = () => no(Error('자료 없음'));
+    document.head.append(s);
+  });
+}
+async function load() {
+  const id = ++attempt, mine = f => (...a) => { if (id === attempt && !B) return f(...a); };
+  timers.forEach(clearTimeout);
+  phase('loading'); led('연결 중', '#d1d1d6');
+  timers = [setTimeout(mine(() => phase('slow')), demo === 'slow' ? 300 : 2500), setTimeout(mine(() => { attempt++; phase('error'); }), 15000)];
+  try {
+    if (demo === 'error') throw Error('재현');
+    if (demo === 'empty') { timers.forEach(clearTimeout); phase('empty'); return; }
+    if (demo === 'slow') await new Promise(r => setTimeout(r, 4000));
+    const b = await fetchBundle(id);
+    if (id !== attempt || B) return;
+    timers.forEach(clearTimeout);
+    if (isEmpty(b)) { phase('empty'); return; }
+    if (!valid(b)) throw Error('자료 형식');
+    start(b);
+  } catch { if (id === attempt && !B) { timers.forEach(clearTimeout); phase('error'); } }
+}
 
 /* ───────── 상태 ─────────
    t: 건물이 허가받은 날짜, size: 중형 m 대형 l, b: 고른 건물, custom: 입구 안내판 숫자 */
@@ -47,13 +94,13 @@ function renderMine() {
   const list = saved(), on = list.includes(state.car), M = B.meta;
   $('keep').setAttribute('aria-pressed', on); $('keep').querySelector('span').textContent = on ? '후보에서 빼기' : '후보 담기';
   const asked = (n, k) => B.questions.filter(q => q[k].some(c => c.name === n)).length;
-  $('mineNote').textContent = list.length ? `${josa(placeLabel(), '을', '를')} 기준으로 봤어요. 추천 횟수는 ${weekName(M.latest_week)} 측정이고 매주 바뀌어요.` : '판정 옆 책갈피를 누르면 마음에 둔 차가 여기에 모여요. 다음에 열어도 우리 건물 기준으로 바로 견줄 수 있어요.';
+  $('mineNote').innerHTML = list.length ? `${josa(placeLabel(), '을', '를')} 기준으로 봤어요. 추천 횟수는 GenRank.com ${genrankCats(B)} ${weekName(M.latest_week)} 측정이고 매주 바뀌어요.` : '판정 옆 책갈피를 누르면 마음에 둔 차가 여기에 모여요. 다음에 열어도 우리 건물 기준으로 바로 견줄 수 있어요.';
   $('mineList').innerHTML = list.map(n => {
     const j = judge(n), a = asked(n, 'cars_latest'), p = asked(n, 'cars_prev');
     return `<li><button type="button" class="go" data-car="${n}"><span class="dot ${j.v}"></span>${shortName(n)}<small>${words(j).big}. 질문 ${B.questions.length}개 중 ${a}개에서 추천${a === p ? '' : `, 지난주 ${p}개`}</small></button><button type="button" class="drop" data-car="${n}" aria-label="${shortName(n)} 빼기">빼기</button></li>`;
   }).join('');
   const fit = list.filter(n => judge(n).v !== 'no').length;
-  $('why').innerHTML = list.length ? `${freshWeek ? `${weekName(M.latest_week)} 추천이 새로 나왔어요. ` : ''}<b>내 후보 ${list.length}대 중 ${fit}대</b>가 들어가요. <a href="#mine">후보 보기</a>` : '건물이 <b>허가받은 해의 주차장 규칙</b>으로 AI 추천 차를 넣어 봐요.';
+  $('why').innerHTML = list.length ? `${freshWeek ? `${weekName(M.latest_week)} 추천이 새로 나왔어요. ` : ''}<b>내 후보 ${list.length}대 중 ${fit}대</b>가 들어가요. <a href="#mine">후보 보기</a>` : '<b>허가받은 해 규칙</b>으로 바로 보고, 후보를 담아 매주 비교해요.';
 }
 
 /* ───────── 소리 ───────── */
@@ -301,7 +348,7 @@ function render() {
   $('alt').hidden = !a; $('alt')._to = a;
   if (a) $('alt').innerHTML = `${shortName(a.name)} 넣어 보기<small>${a.extra ? `추천 ${q.cars_latest.length}대 모두 입차불가 · 다른 질문에서` : `여기에 들어가는 추천 · ${a.votes}곳`}</small>`;
 
-  $('tableNote').textContent = `‘${q.text}’에 AI ${q.ok_latest}곳이 추천한 차 (${weekName(B.meta.latest_week)}), ${ruleName()} 기준. 숫자 아래는 넘친 만큼이에요.`;
+  $('tableNote').innerHTML = `<a href="${genrank(q.slug)}" target="_blank" rel="noopener">‘${q.text}’</a>에 AI ${q.ok_latest}곳이 추천한 차 (${weekName(B.meta.latest_week)}), ${ruleName()} 기준. 숫자 아래는 넘친 만큼이에요.`;
   const lim = `<tr><th scope="row"><b>제한</b></th>${DIMS.map(d => `<td><b>${fmt(L[d.k])}</b></td>`).join('')}</tr>`;
   $('table').tBodies[0].innerHTML = lim + q.cars_latest.map(c => {
     const x = judge(c.name);
@@ -309,11 +356,12 @@ function render() {
       x.rows.map(r => `<td class="${r.v}">${fmt(r.val)}${r.v === 'no' ? `<small>+${fmt(r.over)}</small>` : r.heavy ? `<small>최대 ${fmt(x.m.weight_max)}</small>` : ''}</td>`).join('') + '</tr>';
   }).join('');
 
-  $('src').innerHTML = `출처: <a href="${genrank(q.slug)}" target="_blank" rel="noopener">GenRank.com 질문 원문</a>, ${weekName(B.meta.latest_week)} 측정`;
-  const ch = changes(q), row = (c, t) => { const x = judge(c.name); return `<li><span><span class="dot ${x.v}"></span>${shortName(c.name)}<small>${words(x).big}</small></span><b>${t}</b></li>`; };
-  $('diffNote').textContent = `${weekName(B.meta.prev_week)}와 ${weekName(B.meta.latest_week)}의 답변을 견줬어요.` + (ch.added.length + ch.gone.length ? '' : ' 추천된 차가 같아요.');
+  const cat = B.cats.find(c => c[0] === q.cat);
+  $('src').innerHTML = `출처: <a href="${genrank(q.slug)}" target="_blank" rel="noopener">GenRank.com 질문</a>${cat ? ` · <a href="https://www.genrank.com/ko-kr/c/${cat[0]}" target="_blank" rel="noopener">${cat[1]}</a>` : ''}, ${weekName(B.meta.latest_week)} 측정`;
+  const ch = changes(q), row = (c, t) => { const x = judge(c.name), u = genrankCar(x.m); return `<li><span><span class="dot ${x.v}"></span>${shortName(c.name)}<small>${words(x).big}${u ? `, <a href="${u}" target="_blank" rel="noopener">원문</a>` : ''}</small></span><b>${t}</b></li>`; };
+  $('diffNote').innerHTML = `${weekName(B.meta.prev_week)}와 ${weekName(B.meta.latest_week)}의 <a href="${genrank(q.slug)}" target="_blank" rel="noopener">GenRank.com 답변</a>을 견줬어요.` + (ch.added.length + ch.gone.length ? '' : ' 추천된 차가 같아요.');
   $('diff').innerHTML = ch.added.map(c => row(c, '새로 추천')).join('') + ch.gone.map(c => row(c, '빠짐')).join('');
-  renderMine(); renderNation(); renderRates();
+  renderMine(); renderNation(); renderAI(); renderRates();
 
   $('srcQ').href = genrank(q.slug);
   $('srcQ').textContent = `GenRank.com ‘${q.text}’ 원문`;
@@ -321,6 +369,18 @@ function render() {
   const r = B.eras[eraAt(B, state.t)], old = state.t.slice(0, 4) < '1996' || state.t.slice(0, 6) === '199601';
   $('srcRule').href = r.law; $('srcLaw').textContent = state.custom ? '지금은 직접 입력한 안내판 숫자로 판정하고 있어요.' : `지금 보는 기준은 ${r.act}, ${day(r.from)} 시행이에요. 중형은 높이 ${fmt(r.m.height)} 너비 ${fmt(r.m.width)} 길이 ${fmt(r.m.length)}mm 무게 ${fmt(r.m.weight)}kg, 대형은 ${fmt(r.l.height)} ${fmt(r.l.width)} ${fmt(r.l.length)}mm ${fmt(r.l.weight)}kg까지예요.${old ? ' 크기 숫자는 1996년 6월에 처음 생겨서, 그 전에 허가받은 건물은 첫 숫자로 봐요.' : ''}`;
   build();
+}
+function renderAI() {
+  const L = limits(), M = B.meta;
+  const list = B.ai_models.map(a => {
+    let tot = 0, bad = 0;
+    for (const [car, n] of Object.entries(a.cars)) { tot += n; if (PARKING_CORE.judge(B.models[car], L).v === 'no') bad += n; }
+    return { ...a, tot, bad, pct: tot ? bad / tot * 100 : 0 };
+  }).sort((a, b) => b.pct - a.pct || b.tot - a.tot);
+  const zero = list.filter(a => !a.mech), zeroResp = zero.reduce((n, a) => n + a.responses, 0), top = list[0]?.pct || 0;
+  $('aiTitle').textContent = `${placeLabel()} 기준, AI ${list.length}곳의 입차불가 추천 비율`;
+  $('aiNote').innerHTML = (zero.length ? `${josa(zero.map(a => a.name).join(', '), '은', '는')} 4주 답변 ${zeroResp}편 동안 ‘기계식’을 한 번도 말하지 않았어요. ` : '') + `출처: GenRank.com ${genrankCats(B)}, ${weekName(M.weeks[0])}~${weekName(M.latest_week)} 측정.`;
+  $('aiRates').innerHTML = list.map(a => `<div class="rate${a.pct === top && top > 0 ? ' on' : ''}"><span>${a.name}<br><small>추천 ${fmt(a.tot)}번 중 ${fmt(a.bad)}번 입차불가 · ‘기계식’ 언급 ${a.mech}편</small></span><b>${a.pct.toFixed(1)}%</b><span><i style="width:${a.pct}%"></i></span></div>`).join('');
 }
 function renderRates() {
   const F = B.meta.fail_4w[state.size], known = B.meta.matched_mentions_4w, now = state.custom ? -1 : eraAt(B, state.t);
@@ -692,47 +752,6 @@ function bind() {
   new ResizeObserver(() => { if (J) { drawWall(); drawYears(); } }).observe($('plot'));
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { drawWall(); drawYears(); });
   addEventListener('hashchange', () => { if (/^#(nation|mine|app)$/.test(location.hash)) return; here = null; pick(readHash()); findHere(); });
-}
-
-/* ───────── 자료 불러오기 ─────────
-   ?state=error 와 ?state=slow 로 실패와 지연을 재현한다. 다시 시도하면 실제로 불러온다. */
-const LOAD = {
-  loading: ['', ''],
-  slow: ['연결이 느려요', '측정 자료를 아직 받고 있어요. 조금만 기다려 주세요.'],
-  error: ['자료를 불러오지 못했어요', '인터넷 연결을 확인한 뒤 다시 시도해 주세요.'],
-};
-let demo = new URLSearchParams(location.search).get('state'), attempt = 0, timers = [];
-const valid = b => !!(b && b.meta && b.eras && b.models && Array.isArray(b.questions) && b.questions.length &&
-  b.eras && b.nation && b.years && b.questions.every(q => q.cars_latest.length && q.cars_latest.every(c => b.models[c.name])));
-function phase(s) {
-  document.querySelector('.app').dataset.load = s;
-  if (!LOAD[s]) return;
-  $('loadTitle').textContent = LOAD[s][0]; $('loadText').textContent = LOAD[s][1];
-  $('retry').hidden = s === 'loading';
-  if (s === 'error') led('점검 중', '#d1d1d6');
-}
-function fetchBundle(id) {
-  if (valid(window.PARKING_BUNDLE)) return Promise.resolve(window.PARKING_BUNDLE);
-  return new Promise((ok, no) => {
-    const s = document.createElement('script');
-    s.src = 'data/bundle.js' + (id > 1 && /^http/.test(location.protocol) ? '?r=' + Date.now() : ver);
-    s.onload = () => valid(window.PARKING_BUNDLE) ? ok(window.PARKING_BUNDLE) : no(Error('자료 형식'));
-    s.onerror = () => no(Error('자료 없음'));
-    document.head.append(s);
-  });
-}
-async function load() {
-  const id = ++attempt, mine = f => (...a) => { if (id === attempt && !B) return f(...a); };
-  timers.forEach(clearTimeout);
-  phase('loading'); led('연결 중', '#d1d1d6');
-  timers = [setTimeout(mine(() => phase('slow')), demo === 'slow' ? 300 : 2500), setTimeout(mine(() => { attempt++; phase('error'); }), 15000)];
-  try {
-    if (demo === 'error') throw Error('재현');
-    if (demo === 'slow') await new Promise(r => setTimeout(r, 4000));
-    const b = await fetchBundle(id);
-    if (id !== attempt || B) return;
-    timers.forEach(clearTimeout); start(b);
-  } catch { if (id === attempt && !B) { timers.forEach(clearTimeout); phase('error'); } }
 }
 
 /* ───────── 시작 ───────── */

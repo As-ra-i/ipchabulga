@@ -57,6 +57,7 @@ def votes(week):
 
 
 ok = total = known = said = said_no = 0; ids = {}; hits, fail, unknown = collections.Counter(), collections.Counter(), collections.Counter(); questions = []
+ai_resp, ai_mech = collections.Counter(), collections.Counter(); ai_cars = collections.defaultdict(collections.Counter)
 for slug in load('data/questions.json'):
     q = load(f'data/answers/{slug}.json'); W = q['weeks']
     for w in weeks:
@@ -64,12 +65,17 @@ for slug in load('data/questions.json'):
             said += len(l); said_no += len(l) * over(specs[car], OLD)
         for r in W[w]['responses']:
             ok += 1; hits.update(r['hits'])
+            a = ai(r); ai_resp[a] += 1
+            if '기계식' in r['hits']: ai_mech[a] += 1
+            seen = set()
             for name, _, eid in r['entities']:
                 total += 1
                 if name not in alias:
                     if w == last: unknown[name] += 1
                     continue
                 known += 1; ids.setdefault(alias[name], collections.Counter())[eid] += 1
+                if alias[name] not in seen:
+                    seen.add(alias[name]); ai_cars[a][alias[name]] += 1
                 for size, i in RULES: fail[size, i] += over(specs[alias[name]], ERAS[i][size])
     cars, kind = votes(W[last]), easy(W[last])
     for c in cars:
@@ -86,7 +92,7 @@ b = {'meta': {'source': 'https://www.genrank.com', 'collected_at': got['collecte
         'fail_4w': {z: [fail[z, i] for i in range(len(ERAS))] for z in 'ml'},   # 추천 known 번 가운데 규칙마다 못 들어가는 수
         'nation_fail_4w': {z: round(sum(fail[z, i] * n for i, n in enumerate(places)) / known / sum(places) * 100, 1) for z in 'ml'},  # 모든 추천을 모든 건물에 넣었을 때 못 들어가는 비율
         'easy_4w': said, 'easy_fail_4w': said_no, 'rank1_fail_latest': first},
-    'cats': [[c['id'], c['name']] for c in cats], 'eras': ERAS, 'nation': {k: land[k] for k in ('asof', 'registered', 'places', 'eras', 'years', 'finished_after', 'finished_after_new', 'sido', 'examples')},
+    'cats': [[c['id'], c['name']] for c in cats], 'ai_models': [{'name': a, 'responses': ai_resp[a], 'mech': ai_mech[a], 'cars': dict(ai_cars[a])} for a in AI.values() if ai_resp[a]], 'eras': ERAS, 'nation': {k: land[k] for k in ('asof', 'registered', 'places', 'eras', 'years', 'finished_after', 'finished_after_new', 'sido', 'examples')},
     'years': [[*c['years'], {k: v for k, v in c.items() if k != 'years'}] for c in years['cars']],
     'models': {n: {**{k: v for k, v in m.items() if k != 'aliases'}, **({'entity': ids[n].most_common(1)[0][0]} if n in ids else {})} for n, m in specs.items()}, 'questions': questions}
 (R / 'data/bundle.json').write_text(json.dumps(b, ensure_ascii=False, indent=1) + '\n')

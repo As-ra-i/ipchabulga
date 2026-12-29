@@ -43,7 +43,8 @@ try {
     ok('답변 집계가 번들과 같음', await ev(`evTitle.textContent.includes('${M.total_ok_responses}편')&&evTitle.textContent.includes('${M.kw_hits['기계식']}편')&&evBody.textContent.includes('${(M.kw_hits['기계식'] / M.total_ok_responses * 100).toFixed(1)}%')&&evBody.textContent.includes('${M.easy_4w}번')&&evBody.textContent.includes('${M.easy_fail_4w}번')`), await ev('evBody.textContent'));
     ok('기계식이 나온 질문의 합', await ev(`[...evQ.querySelectorAll('b')].reduce((n,x)=>n+Number(x.textContent.match(/중 (\\d+)편/)[1]),0)`) === M.kw_hits['기계식'] && await ev(`[...evQ.querySelectorAll('a')].every(a=>a.href.startsWith('https://www.genrank.com/ko-kr/q/'))`));
     ok('측정 방법, 법령, 건축물대장 링크', await ev(`['https://www.genrank.com/ko-kr/methodology','https://www.data.go.kr/data/15044720/fileData.do'].every(u=>document.querySelector('.sources a[href="'+u+'"]'))&&srcRule.href==='${b.eras[0].law}'`));
-    ok('첫 화면 출처와 측정 주', await ev(`/^출처: GenRank\\.com .*\\d+년 \\d+월 \\d+일 주 측정$/.test(src.textContent)&&src.querySelector('a').href.endsWith('/q/${EV}')&&src.getBoundingClientRect().bottom<844`), await ev('src.textContent'));
+    ok('첫 화면 출처와 측정 주', await ev(`/^출처: GenRank\\.com .*\\d+년 \\d+월 \\d+일 주 측정$/.test(src.textContent)&&src.querySelector('a').href.endsWith('/q/${EV}')&&[...src.querySelectorAll('a')].some(a=>a.href.includes('/c/products-vehicles-ev'))&&src.getBoundingClientRect().bottom<844`), await ev('src.textContent'));
+    ok('AI 6곳별 입차불가 비율', await ev(`aiRates.children.length===6&&aiTitle.textContent.includes('2002년 허가 건물')&&aiNote.textContent.includes('240편')`), await ev('aiTitle.textContent+" / "+aiNote.textContent'));
     ok('추천 차와 전국 숫자 옆 GenRank.com 원문', await ev(`who.querySelector('a').href==='https://www.genrank.com/ko-kr/e/'+PARKING_BUNDLE.models['현대 캐스퍼 일렉트릭'].entity&&[...natSrc.querySelectorAll('a')].filter(a=>a.href.startsWith('https://www.genrank.com/ko-kr/c/products-vehicles-')).length===3&&[...evNote.querySelectorAll('a')].length===3`));
     // 대안 한 번 누르기, 후보, 지난번 건물
     await ev('keep.click();alt.click()'); await settle(); t = await ev(T); console.log(t); await shot('03-alt'); ok('대안은 들어감', t.led !== '입차불가'); await ev('keep.click()'); await wait(100);
@@ -149,6 +150,8 @@ try {
         await ev('retry.click()'); await settle(); t = await ev(T); ok('다시 시도하면 복구', await ev(load) === 'ready' && t.led === '입차불가', t.big);
         await c.goto(base + '?state=error'); await wait(300); ok('?state=error', await ev(load) === 'error');
         await ev('retry.click()'); await wait(700); ok('?state=error 에서 복구', await ev(load) === 'ready');
+        await c.goto(base + '?state=empty'); await wait(300); ok('?state=empty 안내', await ev(load) === 'empty' && await ev('loadTitle.textContent') === '표시할 추천 자료가 없어요'); await shot('44-empty');
+        await ev('retry.click()'); await wait(700); ok('?state=empty 에서 복구', await ev(load) === 'ready');
         await c.goto(base + '?state=slow'); await wait(900); ok('?state=slow 안내', await ev(load) === 'slow'); await shot('42-slow');
         await wait(4000); ok('느려도 끝내 열림', await ev(load) === 'ready');
         await c.goto(base + '?state=slow'); await wait(600); await ev('retry.click()'); await wait(600); ok('지연 중 다시 시도', await ev(load) === 'ready'); await wait(4000); ok('늦게 온 응답이 화면을 되돌리지 않음', await ev(load) === 'ready' && (await ev(T)).led === '입차불가');
@@ -169,10 +172,10 @@ try {
         await ev('document.getElementById("find").click()'); await wait(300); await ev(`fq.value='밀리오레';fq.oninput({})`); await wait(200); ok('신호가 끊겨도 건물 찾기', await ev('flist.children.length===1')); errs.length = 0;
       }
       if (on('pages')) {
-        const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]), Y = +b.nation.asof.slice(0, 4) - 1982, SUM = 1 + b.questions.length + Object.keys(b.models).length + Y;
+        const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]), Y = +b.nation.asof.slice(0, 4) - 1982, SUM = 1 + b.cats.length + b.questions.length + Object.keys(b.models).length + Y;
         const files = walk(dir).filter(f => f.endsWith('index.html')), rel = f => path.relative(dir, path.dirname(f)).replace(/\\/g, '/'), list = files.map(f => ({ p: rel(f) ? rel(f) + '/' : '', f, h: fs.readFileSync(f, 'utf8') })), under = d => list.filter(x => x.p.startsWith(d));
         const get = (h, r) => (h.match(r) || [])[1], uniq = (n, r) => { const v = list.map(x => get(x.h, r)); ok(`${n} ${SUM}개가 모두 다름`, v.every(Boolean) && new Set(v).size === SUM); };
-        ok('페이지 수', list.length === SUM && under('q/').length === b.questions.length && under('car/').length === Object.keys(b.models).length && under('y/').length === Y, list.length);
+        ok('페이지 수', list.length === SUM && under('c/').length === b.cats.length && under('q/').length === b.questions.length && under('car/').length === Object.keys(b.models).length && under('y/').length === Y, list.length);
         uniq('title', /<title>(.*?)<\/title>/); uniq('description', /name="description" content="(.*?)"/); uniq('canonical', /rel="canonical" href="(.*?)"/); uniq('og:image', /property="og:image" content="(.*?)"/);
         const site = get(list.find(x => !x.p).h, /rel="canonical" href="(.*?)"/), wrongs = [];
         for (const { p, f, h } of list) {
@@ -201,10 +204,10 @@ try {
         for (const x of under('y/')) { const y = x.p.slice(2, 6), e = b.eras[eraOf(y)].m, fit = Object.values(b.models).filter(m => !no(m, e)).length, n = dates.filter(t => y === '1983' ? t.slice(0, 4) <= y : t.slice(0, 4) === y).length, v = dots(sect(x.h, '질문마다')); if (!x.h.includes(`${Object.keys(b.models).length}종 중 ${fit}종`) || !x.h.includes(`전국 ${say(n)}곳이`) || !x.h.includes(`<h2>들어가는 AI 추천 차 ${fit}종`) || b.questions.some((q, i) => v[i] !== no(b.models[q.cars_latest[0].name], e))) { wrong++; console.log(x.p, fit, n); } }
         ok('정적 페이지 판정과 전국 수가 원본과 같음', !wrong, wrong);
         const wide = []; for (const { p } of list) { await c.goto(base + p); if (await ev('document.documentElement.scrollWidth') > 390) wide.push(p); } ok(`${SUM}페이지 가로 넘침 없음`, !wide.length, wide.join());
-        await c.goto(base + `q/${EV}/`); await shot('51-question', true); await media('dark'); await c.goto(base + 'car/kia-ev6/'); await shot('52-car-dark', true); await media('light'); await c.goto(base + 'y/1995/'); await shot('53-year', true);
-        await ev('document.querySelector(".cta").click()'); await until(`document.getElementById('place')`); await settle(); t = await ev(T); ok('해 페이지에서 앱으로', t.place === '1995년 허가 건물' && t.led === '입차불가', t.hash);
+        await c.goto(base + `q/${EV}/`); await shot('51-question', true); await media('dark'); await c.goto(base + 'car/kia-ev6/'); await shot('52-car-dark', true); await media('light'); await c.goto(base + 'y/1995/'); await shot('53-year', true); await c.goto(base + 'c/products-vehicles-ev/'); await shot('54-category', true);
+        await c.goto(base + 'y/1995/'); await ev('document.querySelector(".cta").click()'); await until(`document.getElementById('place')`); await settle(); t = await ev(T); ok('해 페이지에서 앱으로', t.place === '1995년 허가 건물' && t.led === '입차불가', t.hash);
         await c.goto(base + 'car/kia-ev6/'); await ev('document.querySelector(".cta").click()'); await until(`document.getElementById('place')`); await settle(); t = await ev(T); ok('차 페이지에서 앱으로', t.who.includes('EV6') && t.led === '입차불가' && t.place === '2020년 허가 건물', t.call);
-        await c.goto(base); await settle(); ok('배포본 첫 화면', (await ev(T)).led === '입차불가' && await ev('document.querySelectorAll(".links a").length') === b.cats.length + 2 * b.questions.length + Object.keys(b.models).length + Y);
+        await c.goto(base); await settle(); ok('배포본 첫 화면', (await ev(T)).led === '입차불가' && await ev('document.querySelectorAll(".links a").length') === 2 * b.cats.length + 2 * b.questions.length + Object.keys(b.models).length + Y);
       }
     } finally { stop(); }
   }

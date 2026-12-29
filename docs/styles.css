@@ -136,7 +136,7 @@ tbody th small{display:block;color:var(--ink2);font-size:12px;padding-left:14px}
 tbody th .dot{margin-right:6px;vertical-align:1px}
 td small{display:block;font-size:11px}
 td.no{color:var(--red);font-weight:600}td.tight{color:var(--amber);font-weight:600}
-.rates{display:grid;gap:12px}
+.rates{display:grid;gap:12px}.note+.rates{margin-top:12px}
 .rate{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px;color:var(--ink2)}
 .rate b{font-weight:600}
 .rate span:last-child{grid-column:1/-1;height:6px;border-radius:3px;background:var(--fill)}
@@ -243,7 +243,7 @@ dialog .fitBox input{width:100%;height:44px;accent-color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 /* 정적 페이지 */
-.links{max-width:560px;margin:auto;padding:0 16px 56px}.links h2{margin-top:36px}.links h3{margin:20px 0 0}.links h3 a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--ink2)}.lines .orig{flex:none;font-size:13px;color:var(--ink2)}
+.links{max-width:560px;margin:auto;padding:0 16px 56px}.links h2{margin-top:36px}.links h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:20px 0 0}.links h3 a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--ink2)}.links .orig{flex:none;font-size:13px;font-weight:400;color:var(--ink2)}
 .page{max-width:640px;margin:auto;padding:20px 16px 56px}
 .page h1{font-size:28px;line-height:1.28;letter-spacing:-.03em;margin:26px 0 12px}
 .page h2{margin:44px 0 4px}
