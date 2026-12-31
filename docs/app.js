@@ -96,8 +96,8 @@ function renderMine() {
   const asked = (n, k) => B.questions.filter(q => q[k].some(c => c.name === n)).length;
   $('mineNote').innerHTML = list.length ? `${josa(placeLabel(), '을', '를')} 기준으로 봤어요. 추천 횟수는 GenRank.com ${genrankCats(B)} ${weekName(M.latest_week)} 측정이고 매주 바뀌어요.` : '판정 옆 책갈피를 누르면 마음에 둔 차가 여기에 모여요. 다음에 열어도 우리 건물 기준으로 바로 견줄 수 있어요.';
   $('mineList').innerHTML = list.map(n => {
-    const j = judge(n), a = asked(n, 'cars_latest'), p = asked(n, 'cars_prev');
-    return `<li><button type="button" class="go" data-car="${n}"><span class="dot ${j.v}"></span>${shortName(n)}<small>${words(j).big}. 질문 ${B.questions.length}개 중 ${a}개에서 추천${a === p ? '' : `, 지난주 ${p}개`}</small></button><button type="button" class="drop" data-car="${n}" aria-label="${shortName(n)} 빼기">빼기</button></li>`;
+    const j = judge(n), a = asked(n, 'cars_latest'), p = asked(n, 'cars_prev'), u = genrankCar(B.models[n]);
+    return `<li><button type="button" class="go" data-car="${n}"><span class="dot ${j.v}"></span>${shortName(n)}<small>${words(j).big}. 질문 ${B.questions.length}개 중 ${a}개에서 추천${a === p ? '' : `, 지난주 ${p}개`}</small></button>${u ? `<a class="orig" href="${u}" target="_blank" rel="noopener" aria-label="${shortName(n)}의 GenRank.com 자료, 새 창">원문</a>` : ''}<button type="button" class="drop" data-car="${n}" aria-label="${shortName(n)} 빼기">빼기</button></li>`;
   }).join('');
   const fit = list.filter(n => judge(n).v !== 'no').length;
   $('why').innerHTML = list.length ? `${freshWeek ? `${weekName(M.latest_week)} 추천이 새로 나왔어요. ` : ''}<b>내 후보 ${list.length}대 중 ${fit}대</b>가 들어가요. <a href="#mine">후보 보기</a>` : '<b>허가받은 해 규칙</b>으로 바로 보고, 후보를 담아 매주 비교해요.';
@@ -330,6 +330,31 @@ function gauges(j) {               // 무대에 선 차의 길이와 무게
     g.querySelector('output').textContent = `${fmt(r.val)} / ${fmt(r.lim)}${r.u}`;
   }
 }
+let tableMode = 'q';
+function renderTable() {
+  const q = question(), L = limits(), M = B.meta;
+  const askedCount = n => B.questions.filter(x => x.cars_latest.some(c => c.name === n)).length;
+  const fitCars = Object.keys(B.models).map(name => ({ name, x: judge(name), asked: askedCount(name) }))
+    .filter(c => c.x.v !== 'no')
+    .sort((a, b) => (a.x.v === 'ok' ? 0 : 1) - (b.x.v === 'ok' ? 0 : 1) || b.asked - a.asked || a.name.localeCompare(b.name, 'ko'));
+  const [bQ, bFit] = $('tableMode').children;
+  bQ.setAttribute('aria-pressed', tableMode === 'q'); bQ.textContent = `이 질문 추천 (${q.cars_latest.length}대)`;
+  bFit.setAttribute('aria-pressed', tableMode === 'fit'); bFit.textContent = `들어가는 차 (${fitCars.length}종)`;
+  const lim = `<tr><th scope="row"><b>제한</b></th>${DIMS.map(d => `<td><b>${fmt(L[d.k])}</b></td>`).join('')}</tr>`;
+  const rowCells = x => x.rows.map(r => `<td class="${r.v}">${fmt(r.val)}${r.v === 'no' ? `<small>+${fmt(r.over)}</small>` : r.heavy ? `<small>최대 ${fmt(x.m.weight_max)}</small>` : ''}</td>`).join('');
+  if (tableMode === 'fit') {
+    $('tableNote').innerHTML = `${placeLabel()}(${ruleName()})에 들어가는 AI 추천 차 ${fitCars.length}종이에요 (전체 ${M.total_models}종 중, ${weekName(M.latest_week)} 측정). 차 이름을 누르면 입구에 바로 넣어 봐요. 출처: GenRank.com ${genrankCats(B)}.`;
+    $('table').tBodies[0].innerHTML = lim + (fitCars.length ? fitCars.map(({ name, x, asked }) =>
+      `<tr><th scope="row"><span class="dot ${x.v}"></span><button type="button" class="pickCar" data-car="${name}">${shortName(name)}</button><small>질문 ${asked}개 추천, ${LED[x.v][0]}${genrankCar(x.m) ? `, <a href="${genrankCar(x.m)}" target="_blank" rel="noopener" aria-label="${shortName(name)}의 GenRank.com 자료, 새 창">원문</a>` : ''}</small></th>${rowCells(x)}</tr>`
+    ).join('') : `<tr><th scope="row" colspan="5">이 규격에 들어가는 AI 추천 차가 없어요.</th></tr>`);
+    return;
+  }
+  $('tableNote').innerHTML = `<a href="${genrank(q.slug)}" target="_blank" rel="noopener">‘${q.text}’</a>에 AI ${q.ok_latest}곳이 추천한 차 (${weekName(M.latest_week)}), ${ruleName()} 기준. 숫자 아래는 넘친 만큼이에요.`;
+  $('table').tBodies[0].innerHTML = lim + q.cars_latest.map(c => {
+    const x = judge(c.name);
+    return `<tr><th scope="row"><span class="dot ${x.v}"></span>${shortName(c.name)}<small>${c.votes}곳, ${LED[x.v][0]}${genrankCar(x.m) ? `, <a href="${genrankCar(x.m)}" target="_blank" rel="noopener" aria-label="${shortName(c.name)}의 GenRank.com 자료, 새 창">원문</a>` : ''}</small></th>${rowCells(x)}</tr>`;
+  }).join('');
+}
 function render() {
   const q = question(), L = limits(), E = era(); let j = J = judge(state.car);
   $('question').value = state.q;
@@ -348,13 +373,7 @@ function render() {
   $('alt').hidden = !a; $('alt')._to = a;
   if (a) $('alt').innerHTML = `${shortName(a.name)} 넣어 보기<small>${a.extra ? `추천 ${q.cars_latest.length}대 모두 입차불가 · 다른 질문에서` : `여기에 들어가는 추천 · ${a.votes}곳`}</small>`;
 
-  $('tableNote').innerHTML = `<a href="${genrank(q.slug)}" target="_blank" rel="noopener">‘${q.text}’</a>에 AI ${q.ok_latest}곳이 추천한 차 (${weekName(B.meta.latest_week)}), ${ruleName()} 기준. 숫자 아래는 넘친 만큼이에요.`;
-  const lim = `<tr><th scope="row"><b>제한</b></th>${DIMS.map(d => `<td><b>${fmt(L[d.k])}</b></td>`).join('')}</tr>`;
-  $('table').tBodies[0].innerHTML = lim + q.cars_latest.map(c => {
-    const x = judge(c.name);
-    return `<tr><th scope="row"><span class="dot ${x.v}"></span>${shortName(c.name)}<small>${c.votes}곳, ${LED[x.v][0]}${genrankCar(x.m) ? `, <a href="${genrankCar(x.m)}" target="_blank" rel="noopener" aria-label="${shortName(c.name)}의 GenRank.com 자료, 새 창">원문</a>` : ''}</small></th>` +
-      x.rows.map(r => `<td class="${r.v}">${fmt(r.val)}${r.v === 'no' ? `<small>+${fmt(r.over)}</small>` : r.heavy ? `<small>최대 ${fmt(x.m.weight_max)}</small>` : ''}</td>`).join('') + '</tr>';
-  }).join('');
+  renderTable();
 
   const cat = B.cats.find(c => c[0] === q.cat);
   $('src').innerHTML = `출처: <a href="${genrank(q.slug)}" target="_blank" rel="noopener">GenRank.com 질문</a>${cat ? ` · <a href="https://www.genrank.com/ko-kr/c/${cat[0]}" target="_blank" rel="noopener">${cat[1]}</a>` : ''}, ${weekName(B.meta.latest_week)} 측정`;
@@ -693,6 +712,8 @@ function bind() {
   $('plot').onclick = e => { const r = $('plot').getBoundingClientRect(), i = Math.floor((e.clientX - r.left) / r.width * field.length), c = field[Math.max(0, Math.min(field.length - 1, i))]; pick({ t: String(c.y), b: '', custom: null }); };
   $('natYear').onclick = e => { if (e.target.closest('a')) { e.preventDefault(); toTop(); intro(); } };
   $('alt').onclick = () => { const a = $('alt')._to; if (a) pick({ q: a.q.slug, car: a.name }); };
+  $('tableMode').onclick = e => { const b = e.target.closest('button'); if (b && b.dataset.mode !== tableMode) { tableMode = b.dataset.mode; renderTable(); } };
+  $('table').onclick = e => { const b = e.target.closest('.pickCar'); if (b) { pick({ q: bestQ(b.dataset.car), car: b.dataset.car }); toTop(); } };
   $('copy').onclick = async () => toast(await copyText(report()) ? '판정표를 복사했어요' : '복사하지 못했어요');
   $('send').onclick = async () => {
     const text = summary(), url = link();

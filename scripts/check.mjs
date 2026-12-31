@@ -46,9 +46,14 @@ try {
     ok('첫 화면 출처와 측정 주', await ev(`/^출처: GenRank\\.com .*\\d+년 \\d+월 \\d+일 주 측정$/.test(src.textContent)&&src.querySelector('a').href.endsWith('/q/${EV}')&&[...src.querySelectorAll('a')].some(a=>a.href.includes('/c/products-vehicles-ev'))&&src.getBoundingClientRect().bottom<844`), await ev('src.textContent'));
     ok('AI 6곳별 입차불가 비율', await ev(`aiRates.children.length===6&&aiTitle.textContent.includes('2002년 허가 건물')&&aiNote.textContent.includes('240편')`), await ev('aiTitle.textContent+" / "+aiNote.textContent'));
     ok('추천 차와 전국 숫자 옆 GenRank.com 원문', await ev(`who.querySelector('a').href==='https://www.genrank.com/ko-kr/e/'+PARKING_BUNDLE.models['현대 캐스퍼 일렉트릭'].entity&&[...natSrc.querySelectorAll('a')].filter(a=>a.href.startsWith('https://www.genrank.com/ko-kr/c/products-vehicles-')).length===3&&[...evNote.querySelectorAll('a')].length===3`));
+    // 들어가는 차 전체 보기 전환 및 선택
+    await ev(`tableMode.querySelector('[data-mode=fit]').click()`); await wait(100);
+    const fitCount = Object.values(b.models).filter(m => !no(m, b.eras[0].m)).length;
+    ok('이 건물에 들어가는 차 보기', await ev(`tableMode.querySelector('[data-mode=fit]').getAttribute('aria-pressed')==='true'&&table.tBodies[0].rows.length===${fitCount + 1}&&tableNote.textContent.includes('${fitCount}종')&&table.querySelectorAll('.pickCar').length===${fitCount}`), await ev('tableNote.textContent'));
+    await ev(`tableMode.querySelector('[data-mode=q]').click()`); await wait(100);
     // 대안 한 번 누르기, 후보, 지난번 건물
     await ev('keep.click();alt.click()'); await settle(); t = await ev(T); console.log(t); await shot('03-alt'); ok('대안은 들어감', t.led !== '입차불가'); await ev('keep.click()'); await wait(100);
-    ok('후보 두 대', await ev('mineList.children.length===2&&why.textContent.includes("내 후보 2대 중 1대")'), await ev('why.textContent')); await shot('21-mine', true);
+    ok('후보 두 대와 원문 링크', await ev('mineList.children.length===2&&mineList.querySelectorAll("a.orig").length===2&&why.textContent.includes("내 후보 2대 중 1대")'), await ev('why.textContent')); await shot('21-mine', true);
     await ev('document.getElementById("find").click();fyear.value="20260331";fyear.onchange({target:fyear});fdone.click()'); ok('때를 바꾸고 닫으면 그해 1위 차부터', await until(`app.dataset.cast==='era'`)); await settle();
     await c.goto('about:blank'); await go(); ok('다시 열면 지난번 건물과 후보가 남음', await ev('place.textContent==="2026년 허가 건물"&&mineList.children.length===2&&why.textContent.includes("2대 중 2대")'), await ev('place.textContent+" "+why.textContent')); await shot('22-return');
     ok('후보가 있어도 844 안', await ev('app.getBoundingClientRect().bottom<=844'));

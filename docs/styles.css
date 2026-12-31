@@ -70,8 +70,11 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manip
 .src{font-size:12px;line-height:16px;margin:-4px 0;color:var(--ink2);padding:0 2px;letter-spacing:-.01em}
 .src a,.why a,.note a,.who a,#table a{color:inherit;text-underline-offset:2px}.who a{text-decoration-color:var(--line);text-underline-offset:3px}#natSrc{margin:12px 0 0;padding:0}
 .page .src{font-size:13px;margin-top:10px}
-.lines .go{flex:1;text-align:left;font-weight:600;min-height:44px;padding:0}.lines .go small{font-weight:400;padding-left:16px}.lines .go .dot{margin-right:8px}
+.lines .go{display:block;height:auto;margin:0;border-radius:0;background:none;color:var(--ink);flex:1;min-width:0;text-align:left;font-weight:600;min-height:44px;padding:4px 0}.lines .go small{font-weight:400;padding-left:16px}.lines .go .dot{margin-right:8px}
 .lines .drop{height:44px;padding:0 4px 0 12px;font-size:14px;color:var(--ink2)}
+#mineList .orig{height:44px;display:inline-flex;align-items:center;padding:0 6px;font-size:13px;color:var(--ink2);text-underline-offset:2px}
+#tableMode{margin-top:10px;max-width:340px}
+#table .pickCar{font:inherit;color:inherit;text-align:left;padding:0;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 
 .cars{position:relative;display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none;flex:none}
 .cars::-webkit-scrollbar{display:none}
