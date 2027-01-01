@@ -1,8 +1,9 @@
-"""data/answers/(GenRank.com API 응답), specs.json(제원, 규칙), buildings.json(전국 기계식 주차 건물 집계), years.json(연도별 1위 차)으로 앱 자료 data/bundle.json 을 만든다."""
+"""data/answers/(GenRank.com API 응답), specs.json(제원, 규칙), buildings.json(전국 기계식 주차 건물 집계), years.json(연도별 1위 차), names.json(받은 답변에서 차를 찾을 때 쓰는 다른 이름)으로 앱 자료 data/bundle.json 을 만든다."""
 import collections, json, pathlib, re
 R = pathlib.Path(__file__).resolve().parent.parent
 load = lambda p: json.loads((R / p).read_text())
 got, spec, land, years = load('data/collected.json'), load('data/specs.json'), load('data/buildings.json'), load('data/years.json')
+names = load('data/names.json')                                                # 붙여 넣은 답변에서 차를 찾을 이름. 추천 횟수 집계에는 쓰지 않는다
 cats = load('data/categories.json')                                            # GenRank.com 에서 질문이 속한 카테고리 페이지
 ERAS, specs, weeks = spec['eras'], spec['models'], got['weeks']
 RULES = [(size, i) for size in 'ml' for i in range(len(ERAS))]                # 크기와 허가 시기마다의 제한
@@ -94,7 +95,7 @@ b = {'meta': {'source': 'https://www.genrank.com', 'collected_at': got['collecte
         'easy_4w': said, 'easy_fail_4w': said_no, 'rank1_fail_latest': first},
     'cats': [[c['id'], c['name']] for c in cats], 'ai_models': [{'name': a, 'responses': ai_resp[a], 'mech': ai_mech[a], 'cars': dict(ai_cars[a])} for a in AI.values() if ai_resp[a]], 'eras': ERAS, 'nation': {k: land[k] for k in ('asof', 'registered', 'places', 'eras', 'years', 'finished_after', 'finished_after_new', 'sido', 'examples')},
     'years': [[*c['years'], {k: v for k, v in c.items() if k != 'years'}] for c in years['cars']],
-    'models': {n: {**{k: v for k, v in m.items() if k != 'aliases'}, **({'entity': ids[n].most_common(1)[0][0]} if n in ids else {})} for n, m in specs.items()}, 'questions': questions}
+    'models': {n: {**{k: v for k, v in m.items() if k != 'aliases'}, **({'say': names['cars'][n]} if n in names['cars'] else {}), **({'entity': ids[n].most_common(1)[0][0]} if n in ids else {})} for n, m in specs.items()}, 'others': names['others'], 'questions': questions}
 (R / 'data/bundle.json').write_text(json.dumps(b, ensure_ascii=False, indent=1) + '\n')
 (R / 'web/data/bundle.js').write_text('window.PARKING_BUNDLE = ' + json.dumps(b, ensure_ascii=False, separators=(',', ':')) + ';\n')
 print(json.dumps(b['meta'], ensure_ascii=False))

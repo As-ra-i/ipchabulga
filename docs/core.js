@@ -158,5 +158,37 @@ function shape(m) {
     `<rect x="-260" y="${plateY}" width="520" height="112" rx="16" style="fill:var(--plate)"/>` };
 }
 
-globalThis.PARKING_CORE = { fmt, josa, shortName, SIZE, SIDO, day, eraAt, rules, yearCar, passes, nationText, parsePlaces, placeAddr, placeName, findPlaces, weekName, genrank, genrankCar, genrankCats, said, changes, DIMS, judge, words, shape };
+/* ───────── 받은 AI 답변 읽기 ─────────
+   글에서 차 이름을 나온 순서대로 찾는다. cars 는 제원을 아는 차, others 는 제원을 확인하지 못해 판정하지 않는 차 */
+const TAIL = [...'은는이가을를과와도의로나랑만에고며급', '으로', '이나', '이랑', '에서', '보다', '처럼', '까지', '부터', '이며', '이고', '인데', '입니다', '이에요', '예요', '이다', '라면', '이라면', '라는', '말고', '같은', '대비'].join('|');
+const EVS = /^\s*(EVX?|일렉트릭|electric)(?![A-Za-z0-9])/i; // 같은 이름의 전기차는 크기가 달라서 따로 본다
+const PLAIN = /^(\d|[A-Z]{1,2}|골프|씰|크라운|쿠퍼)$/; // 다른 뜻으로도 쓰는 이름은 브랜드와 함께 적었을 때만 찾는다
+const sayKey = s => s.toLowerCase().replace(/[\s.-]/g, '');
+let reader = null;
+function carReader(B) {
+  const to = new Map(), names = [];
+  const add = (say, v) => { const k = sayKey(say); if (!PLAIN.test(say) && !to.has(k)) { to.set(k, v); names.push(say); } };
+  for (const [n, m] of Object.entries(B.models)) for (const s of [n, shortName(n), ...(m.say || [])]) add(s, { car: n });
+  for (const o of B.others || []) for (const s of [o, o.replace(/^\S+ /, '')]) add(s, { other: o });
+  const pat = s => {
+    const gap = /^X\d$/.test(s) ? '' : '[\\s-]?', body = s.split(/[\s.-]+/).map(w => w.replace(/([A-Za-z가-힣])(?=\d)|([A-Za-z\d])(?=[가-힣])/g, `$&${gap}`)).join('[\\s.-]*');
+    return body + '(?![A-Za-z0-9])' + (/[가-힣]$/.test(s) ? `(?=$|[^가-힣]|(?:${TAIL})(?![가-힣]))` : /모델 \d$/.test(s) ? '(?!\\s*(?:개|종|가지|대))' : ''); // '모델 3개'는 차가 아니다
+  };
+  names.sort((a, b) => b.length - a.length);
+  return { B, to, re: new RegExp(`(?<![A-Za-z0-9가-힣])(?:${names.map(pat).join('|')})`, 'gi') };
+}
+function readCars(B, text) {
+  if (!reader || reader.B !== B) reader = carReader(B);
+  const cars = new Set(), others = new Set(), s = text.normalize('NFC').replace(/https?:\/\/[^\s)]+/g, ' ');
+  for (const m of s.matchAll(reader.re)) {
+    const v = reader.to.get(sayKey(m[0])); if (!v) continue;
+    const ev = v.car && !/전기/.test(B.models[v.car].type) && s.slice(m.index + m[0].length).match(EVS);
+    if (ev) others.add(`${shortName(v.car).replace(/ 하이브리드$/, '')} ${ev[1]}`); else if (v.car) cars.add(v.car); else others.add(v.other);
+  }
+  return { cars: [...cars], others: [...others] };
+}
+/* 우리 건물의 제한을 함께 적은 질문 */
+const askText = (q, L) => `${q}\n우리 건물 기계식 주차장에 들어가야 해. 높이 ${fmt(L.height)}mm, 너비 ${fmt(L.width)}mm, 길이 ${fmt(L.length)}mm, 무게 ${fmt(L.weight)}kg 가운데 하나라도 넘는 차는 빼 줘. 차마다 네 숫자를 제조사 제원으로 적어 줘.`;
+
+globalThis.PARKING_CORE = { readCars, askText, fmt, josa, shortName, SIZE, SIDO, day, eraAt, rules, yearCar, passes, nationText, parsePlaces, placeAddr, placeName, findPlaces, weekName, genrank, genrankCar, genrankCats, said, changes, DIMS, judge, words, shape };
 })();

@@ -4,7 +4,7 @@ const BIN = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacO
 export const wait = ms => new Promise(r => setTimeout(r, ms));
 export async function openChrome(port) {
   const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'pk-'));
-  const ch = spawn(BIN, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, '--no-first-run', '--disable-ipc-flooding-protection', 'about:blank'], { stdio: 'ignore' });
+  const ch = spawn(BIN, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${prof}`, '--no-first-run', '--disable-features=BackForwardCache', '--disable-ipc-flooding-protection', 'about:blank'], { stdio: 'ignore' });
   let ws;
   for (let i = 0; i < 60 && !ws; i++) { await wait(150); try { const t = await (await fetch(`http://127.0.0.1:${port}/json`)).json(); ws = new WebSocket(t.find(x => x.type === 'page').webSocketDebuggerUrl); } catch {} }
   await new Promise(r => ws.onopen = r);

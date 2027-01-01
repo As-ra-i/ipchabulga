@@ -81,6 +81,14 @@
     </figure>
   </article>
 
+  <article class="ask" id="ask">
+    <h2>AI에게 이렇게 다시 물어보세요</h2>
+    <p class="body" id="askBody"></p>
+    <blockquote id="askText"></blockquote>
+    <div class="row"><button class="alt" id="askCopy" type="button">질문 복사</button><button class="copy" id="askOpen" type="button">받은 답변 확인</button></div>
+    <p class="note" id="askSrc"></p>
+  </article>
+
   <article class="mine" id="mine">
     <h2>내 후보</h2>
     <p class="note" id="mineNote"></p>
@@ -122,7 +130,7 @@
       <li><a href="https://www.data.go.kr/data/15044720/fileData.do" target="_blank" rel="noopener">국토교통부 건축물대장 표제부</a><span id="srcLand"></span></li>
       <li><a id="srcRule" href="https://www.law.go.kr/법령/주차장법시행규칙" target="_blank" rel="noopener">국토교통부 주차장법 시행규칙 제16조의2</a><span id="srcLaw"></span></li>
       <li><b>해마다 가장 많이 팔린 승용차</b><span>1990~1997년 <a href="https://bestsellingcarsblog.com/2020/05/south-korea-1997-2011-historical-data-now-available/" target="_blank" rel="noopener">Best Selling Cars Blog</a>, 1998~2012년 <a href="https://www.top-rider.com/article/view/trd201212280014" target="_blank" rel="noopener">탑라이더</a>, 그 뒤는 연말 판매 보도예요. 같은 이름은 신형과 구형을 합쳐 셌어요. 따로 세면 1996년과 2009년은 아반떼, 2004년은 싼타페가 1위예요. 1989년까지는 1990년 1위로 대신했어요.</span></li>
-      <li><b>차량 제원</b><span>제조사 공개 제원. 너비는 사이드미러를 뺀 값이고, 무게는 가장 가벼운 트림의 공차중량으로 판정해요. 무거운 트림이 제한을 넘으면 주황으로 알려요.</span></li>
+      <li><b>차량 제원</b><span>2027년 1월에 새 차로 파는 모델의 제조사 제원이에요. 제조사가 숫자를 공개하지 않은 차는 국내 출시 보도와 제원 사이트를 봤어요. 단종된 K3와 스파크는 마지막 모델이에요. 이전 세대 중고차는 크기가 다를 수 있어요. 너비는 사이드미러를 뺀 값이고, 무게는 가장 가벼운 트림의 공차중량으로 판정해요. 무거운 트림이 제한을 넘으면 주황으로 알려요.</span></li>
     </ul>
     <p class="note">그림의 틀은 실제 입구 크기가 아니라 들어갈 수 있는 차의 최대 치수예요. 건축물대장에는 중형과 대형 구분이 없고, 지금은 쓰지 않거나 장치를 바꾼 곳도 있을 수 있어요. 대수가 적은 곳은 위아래로 쌓는 2단식일 수 있고 칸마다 높이가 달라요. 계약 전에 입구 안내판을 꼭 확인하세요.</p>
   </article>
@@ -156,6 +164,16 @@
     <p class="error" id="customError" role="alert"></p>
     <div class="buttons"><button type="button" id="customCancel">취소</button><button type="submit" class="strong">적용</button></div>
   </form>
+</dialog>
+<dialog id="paste" aria-labelledby="pasteTitle">
+  <h2 id="pasteTitle">받은 답변 확인</h2>
+  <p class="note" id="pasteNote"></p>
+  <textarea id="pasteText" rows="5" aria-label="AI에게 받은 답변" placeholder="ChatGPT, Claude, 제미나이, 네이버에서 받은 답변을 그대로 붙여 넣으세요" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
+  <div class="tools" id="pasteTools"><button type="button" id="pasteClip">붙여 넣기</button><button type="button" id="pasteDemo">이번 주 추천으로 해 보기</button></div>
+  <div role="status"><h3 id="pasteSum"></h3></div>
+  <ul class="lines" id="pasteList"></ul>
+  <p class="note" id="pasteMore"></p>
+  <div class="buttons"><button type="button" id="pasteKeep" hidden></button><button type="button" class="strong" data-close>닫기</button></div>
 </dialog>
 <dialog id="easy" aria-labelledby="easyTitle">
   <h2 id="easyTitle"></h2>

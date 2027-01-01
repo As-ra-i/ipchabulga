@@ -2,13 +2,13 @@
 
 **AI가 추천한 차, 우리 건물 주차타워에 들어갈까요?**
 
-AI에게 차를 추천받고 계약하기 전, 우리 집·회사 기계식 주차타워에 들어가는지 확인하는 웹앱이에요. 열자마자 2002년 허가 건물에 AI 추천 1위 차(캐스퍼 일렉트릭)를 설명 없이 바로 밀어 넣어 보고, **우리 건물 찾기**로 전국 건축물대장 806만 동에서 허가받은 해를 찾아 그때 규칙으로 판정해요. 그해 1위 차(예: 1995년 쏘나타)를 점선으로 겹치고, 넘친 25mm는 신용카드 보정 자로 **1:1 실제 크기**를 그리며, 내 건물 기준 **AI 6곳별 입차불가 추천 비율**, **이 건물에 들어가는 AI 추천 차 전체 보기**, 전국 32,537곳 점 지도를 함께 보여 줘요. 내 건물과 후보 차를 담아 두면 매주 새 측정이 나올 때마다 바뀐 추천을 이어서 비교해요.
+AI에게 차를 추천받고 계약하기 전, 우리 집·회사 기계식 주차타워에 들어가는지 확인하는 웹앱이에요. 열자마자 2002년 허가 건물에 AI 추천 1위 차(캐스퍼 일렉트릭)를 설명 없이 바로 밀어 넣어 보고, **우리 건물 찾기**로 전국 건축물대장 806만 동에서 허가받은 해를 찾아 그때 규칙으로 판정해요. 그해 1위 차(예: 1995년 쏘나타)를 점선으로 겹치고, 넘친 25mm는 신용카드 보정 자로 **1:1 실제 크기**를 그리며, 내 건물 기준 **AI 6곳별 입차불가 추천 비율**, **이 건물에 들어가는 AI 추천 차 전체 보기**, 전국 32,537곳 점 지도를 함께 보여 줘요. **이미 받은 AI 답변을 붙여 넣으면 글에 나온 차를 모두 판정**하고, 우리 건물 제한을 넣은 **다시 물을 질문**도 만들어 줘요. 내 건물과 후보 차를 담아 두면 매주 새 측정이 나올 때마다 바뀐 추천을 이어서 비교해요.
 
 **[지금 써 보기](https://as-ra-i.github.io/ipchabulga/)** · [1995년 허가 두산타워 체험](https://as-ra-i.github.io/ipchabulga/#q=vehicles-ev-best-general-4&car=%ED%98%84%EB%8C%80+%EC%BA%90%EC%8A%A4%ED%8D%BC+%EC%9D%BC%EB%A0%89%ED%8A%B8%EB%A6%AD&t=199511&b=1114014800.18-12)
 
-| 건물 검색 | 허가 연도 입구·1위 차 겹침 | AI 칭찬 원문 | 넘친 25mm 실제 크기 | 전국 32,537곳 점 지도 |
-| --- | --- | --- | --- | --- |
-| <img src="assets/search.png" width="145" alt="두산 검색 결과 69곳"> | <img src="assets/building.png" width="145" alt="두산타워 1995년 입구 25mm 걸림과 쏘나타 점선"> | <img src="assets/easy.png" width="145" alt="AI 3곳의 주차 편함 문장과 원문 링크"> | <img src="assets/real.png" width="145" alt="걸린 25mm 신용카드 보정 1:1 자"> | <img src="assets/nation.png" width="145" alt="전국 32,537곳 점 지도와 두산타워 표시"> |
+| 받은 답변 확인 | 건물 검색 | 허가 연도 입구·1위 차 겹침 | AI 칭찬 원문 | 넘친 25mm 실제 크기 | 전국 32,537곳 점 지도 |
+| --- | --- | --- | --- | --- | --- |
+| <img src="assets/paste.png" width="125" alt="붙여 넣은 답변의 차 4대 중 1대가 들어가요"> | <img src="assets/search.png" width="125" alt="두산 검색 결과 69곳"> | <img src="assets/building.png" width="125" alt="두산타워 1995년 입구 25mm 걸림과 쏘나타 점선"> | <img src="assets/easy.png" width="125" alt="AI 3곳의 주차 편함 문장과 원문 링크"> | <img src="assets/real.png" width="125" alt="걸린 25mm 신용카드 보정 1:1 자"> | <img src="assets/nation.png" width="125" alt="전국 32,537곳 점 지도와 두산타워 표시"> |
 
 ## 실행과 검사
 
@@ -20,7 +20,7 @@ GENRANK_API_KEY=... node src/collect.mjs   # 없는 주만 수집 (--check 새 �
 python3 scripts/build_bundle.py            # data/answers/ -> data/bundle.json, web/data/bundle.js
 node scripts/build_pages.mjs               # docs/ 정적 124쪽과 공유 그림(1200×630)
 bash scripts/refresh.sh                    # 새 주 확인 -> 수집 -> 빌드 -> 검사 자동 실행
-bash scripts/check.sh                      # 1,850건 판정·화면·오류·124쪽 여섯 묶음 검사
+bash scripts/check.sh                      # 1,850건 판정·화면·오류·124쪽 일곱 묶음 검사
 ```
 
 ## GenRank.com API, 새 주 갱신, 데이터 옆 원문 링크
@@ -32,8 +32,7 @@ bash scripts/check.sh                      # 1,850건 판정·화면·오류·12
 
 ```js
 // src/collect.mjs (refresh.sh가 --check 종료코드 10일 때 자동 수집·빌드·검사)
-const { runs } = await fetchRuns();
-const weeks = [...new Set(runs.filter(r => r.scope === 'national' && r.language === 'ko' && r.status === 'completed').map(r => r.week_start))].sort().slice(-4);
+const weeks = await latestWeeks(); // fetchRuns() 에서 측정이 끝난 최근 주
 for (const w of weeks) if (has('--all') || !have[slug].weeks[w]) todo.push([slug, w]);
 ```
 
@@ -63,7 +62,6 @@ $('natSrc').innerHTML = `출처: GenRank.com ${genrankCats(B)}, ${weekName(M.wee
 body{ font:400 15px/1.45 -apple-system,"Apple SD Gothic Neo",sans-serif; font-variant-numeric:tabular-nums; word-break:keep-all; }
 @media (max-height:740px) and (max-width:899px){ .stage{flex-basis:200px;min-height:150px} .big{font-size:25px} }
 @media (max-width:350px){ .go span{display:none} .gauge{font-size:12px} }
-@media (min-width:900px){ .app{display:grid;grid-template:"bar bar" auto "stage picks" auto "stage verdict" auto "stage actions" auto} }
 @media (prefers-color-scheme:dark){ :root{ --bg:#000; --card:#1c1c1e; --ink:#f5f5f7; --red:#ff6961; } }
 ```
 
@@ -87,4 +85,4 @@ body{ font:400 15px/1.45 -apple-system,"Apple SD Gothic Neo",sans-serif; font-va
 
 ## 핵심 발견, 자료, 한계
 
-GenRank.com 자동차 질문 20개·4주(2026-12-06~12-27) 답변 480편 × 전국 기계식 주차 32,537곳 대조 결과: **56종 중 41종**은 전국 2곳 이하에만 들어가고(중형), **"주차하기 편하다" 64번 중 50번(78%)**은 2016~2026 중형에도 못 들어가며, **GPT·Claude·네이버 AI 브리핑**은 240편 동안 '기계식'을 0번 언급했고 2004년 전 중형 기준 89~91%가 입차불가예요. 자료: 국토교통부 건축물대장(2026-11, 806만 동), 주차장법 시행규칙 제16조의2, 제조사 제원 56종, `data/years.json`, GenRank.com. 중형·대형 구분이 없어 둘 다 보게 했으며 계약 전 입구 안내판 확인을 안내해요.
+GenRank.com 자동차 질문 20개·4주(2026-12-06~12-27) 답변 480편 × 전국 기계식 주차 32,537곳 대조 결과: **56종 중 42종**은 전국 2곳 이하에만 들어가고(중형), **"주차하기 편하다" 64번 중 50번(78%)**은 2016~2026 중형에도 못 들어가며, **GPT·Claude·네이버 AI 브리핑**은 240편 동안 '기계식'을 0번 언급했고 2004년 전 중형 기준 93~97%가 입차불가예요. 자료: 국토교통부 건축물대장(2026-11, 806만 동), 주차장법 시행규칙 제16조의2, 제조사 제원 56종(2027-01-01 다시 대조, 일부는 출시 보도와 제원 사이트), `data/years.json`, GenRank.com. 중형·대형 구분이 없어 둘 다 보게 했으며 계약 전 입구 안내판 확인을 안내해요.

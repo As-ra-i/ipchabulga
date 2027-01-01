@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const { fmt, josa, shortName, SIZE, day, eraAt, rules, yearCar, passes, parsePlaces, placeAddr, placeName, findPlaces, weekName, genrank, genrankCar, genrankCats, said, changes, DIMS, words, shape } = PARKING_CORE;
+const { readCars, askText, fmt, josa, shortName, SIZE, day, eraAt, rules, yearCar, passes, parsePlaces, placeAddr, placeName, findPlaces, weekName, genrank, genrankCar, genrankCats, said, changes, DIMS, words, shape } = PARKING_CORE;
 let B = null; // GenRank.com API v2 응답(data/answers/)에서 build_bundle.py가 만든 측정 자료
 const VER = document.documentElement.dataset.v, ver = VER ? '?v=' + VER : ''; // 배포본의 판 번호. 새 화면이 예전 파일과 섞이지 않게 붙인다
 const $ = id => document.getElementById(id);
@@ -100,7 +100,7 @@ function renderMine() {
     return `<li><button type="button" class="go" data-car="${n}"><span class="dot ${j.v}"></span>${shortName(n)}<small>${words(j).big}. 질문 ${B.questions.length}개 중 ${a}개에서 추천${a === p ? '' : `, 지난주 ${p}개`}</small></button>${u ? `<a class="orig" href="${u}" target="_blank" rel="noopener" aria-label="${shortName(n)}의 GenRank.com 자료, 새 창">원문</a>` : ''}<button type="button" class="drop" data-car="${n}" aria-label="${shortName(n)} 빼기">빼기</button></li>`;
   }).join('');
   const fit = list.filter(n => judge(n).v !== 'no').length;
-  $('why').innerHTML = list.length ? `${freshWeek ? `${weekName(M.latest_week)} 추천이 새로 나왔어요. ` : ''}<b>내 후보 ${list.length}대 중 ${fit}대</b>가 들어가요. <a href="#mine">후보 보기</a>` : '<b>허가받은 해 규칙</b>으로 바로 보고, 후보를 담아 매주 비교해요.';
+  $('why').innerHTML = list.length ? `${freshWeek ? `${weekName(M.latest_week)} 추천이 새로 나왔어요. ` : ''}<b>내 후보 ${list.length}대 중 ${fit}대</b>가 들어가요. <a href="#mine">후보 보기</a>` : 'AI에게 이미 추천받았다면 <a href="#paste">답변을 붙여 넣어 보세요</a>';
 }
 
 /* ───────── 소리 ───────── */
@@ -380,7 +380,7 @@ function render() {
   const ch = changes(q), row = (c, t) => { const x = judge(c.name), u = genrankCar(x.m); return `<li><span><span class="dot ${x.v}"></span>${shortName(c.name)}<small>${words(x).big}${u ? `, <a href="${u}" target="_blank" rel="noopener">원문</a>` : ''}</small></span><b>${t}</b></li>`; };
   $('diffNote').innerHTML = `${weekName(B.meta.prev_week)}와 ${weekName(B.meta.latest_week)}의 <a href="${genrank(q.slug)}" target="_blank" rel="noopener">GenRank.com 답변</a>을 견줬어요.` + (ch.added.length + ch.gone.length ? '' : ' 추천된 차가 같아요.');
   $('diff').innerHTML = ch.added.map(c => row(c, '새로 추천')).join('') + ch.gone.map(c => row(c, '빠짐')).join('');
-  renderMine(); renderNation(); renderAI(); renderRates();
+  renderMine(); renderNation(); renderAsk(); renderAI(); renderRates();
 
   $('srcQ').href = genrank(q.slug);
   $('srcQ').textContent = `GenRank.com ‘${q.text}’ 원문`;
@@ -646,6 +646,30 @@ function openEasy() {
   $('easy').showModal();
 }
 
+/* ───────── 다시 묻기와 받은 답변 확인 ─────────
+   AI 는 주차타워 크기를 먼저 묻지 않는다. 우리 건물 제한을 넣은 질문을 만들어 주고, 받은 답변 속 차를 모두 판정한다.
+   붙여 넣은 글은 이 화면에서만 읽고 보내거나 저장하지 않는다. */
+function renderAsk() {
+  const M = B.meta;
+  $('askBody').innerHTML = `AI 답변 ${M.total_ok_responses}편 가운데 기계식 주차를 말한 건 ${M.kw_hits['기계식']}편이에요. ${placeLabel()}의 제한을 질문에 함께 적어 주세요.`;
+  $('askText').textContent = askText(question().text, limits());
+  $('askSrc').innerHTML = `첫 줄은 <a href="${genrank(question().slug)}" target="_blank" rel="noopener">GenRank.com 질문</a> 그대로예요. 출처: GenRank.com ${genrankCats(B)}, ${weekName(M.weeks[0])}~${weekName(M.latest_week)} 측정.`;
+}
+function renderPaste() {
+  const text = $('pasteText').value.trim(), { cars, others } = readCars(B, text), L = cars.map(n => ({ n, j: judge(n) })), fit = L.filter(x => x.j.v !== 'no'), add = fit.filter(x => !mine.cars.includes(x.n));
+  $('pasteSum').textContent = !text ? '' : !L.length ? '판정할 수 있는 차를 찾지 못했어요' : fit.length === L.length ? `${L.length}대 모두 들어가요` : fit.length ? `${L.length}대 중 ${fit.length}대가 들어가요` : `${L.length}대 모두 못 들어가요`;
+  $('pasteList').innerHTML = L.map(({ n, j }) => { const u = genrankCar(B.models[n]); return `<li><button type="button" class="go" data-car="${n}"><span class="dot ${j.v}"></span>${shortName(n)}<small>${words(j).big}</small></button>${u ? `<a class="orig" href="${u}" target="_blank" rel="noopener" aria-label="${shortName(n)}의 GenRank.com 자료, 새 창">GenRank.com</a>` : ''}</li>`; }).join('');
+  $('pasteMore').textContent = !text ? '' : others.length ? `제원을 확인하지 못해 판정하지 않은 차: ${others.join(', ')}` : L.length ? '' : `제원을 확인한 ${B.meta.total_models}종을 찾아요. 차 이름이 들어 있는 부분을 붙여 넣어 주세요.`;
+  $('pasteDemo').hidden = !!text;
+  const again = L.length && !fit.length; // 모두 못 들어가면 제한을 넣어 다시 묻게 한다
+  $('pasteKeep').hidden = !add.length && !again; $('pasteKeep')._add = add.map(x => x.n); $('pasteKeep').textContent = again ? '다시 물을 질문 복사' : `들어가는 ${add.length}대 담기`;
+}
+function openPaste() {
+  $('pasteNote').textContent = `글에 나온 차를 모두 ${placeLabel()} 기준으로 판정해요. 붙여 넣은 글은 이 화면에서만 읽어요.`;
+  $('pasteClip').hidden = !(navigator.clipboard && navigator.clipboard.readText);
+  renderPaste(); $('paste').showModal(); $('paste').scrollTop = 0;
+}
+
 /* ───────── 실제 크기: 넘친 만큼을 화면에 1:1로 그린다 ─────────
    CSS 1mm 가 휴대폰의 실제 1mm 와 다르다. 기기별 어림값으로 시작하고 신용카드(짧은 변 53.98mm)로 맞춘 값을 기억한다. */
 const CARD = 53.98, guess = () => /iPhone/.test(navigator.userAgent) ? 6.04 : /Android/.test(navigator.userAgent) ? 6.3 : 4.4;
@@ -676,14 +700,21 @@ function openCustom() {
 }
 const toTop = () => scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
 function bind() {
-  $('question').innerHTML = B.questions.map(q => `<option value="${q.slug}">${q.text}</option>`).join('');
+  $('question').innerHTML = B.questions.map(q => `<option value="${q.slug}">${q.text}</option>`).join('') + '<option value="paste">AI에게 받은 답변 붙여 넣기</option>';
   $('fex').replaceChildren(...parsePlaces(B.nation.examples).map(p => { const b = document.createElement('button'), y = document.createElement('small'); b.type = 'button'; b.className = 'chip'; b._p = p; y.textContent = `${p.t.slice(0, 4)}년`; b.append(placeName(p), y); return b; }));
   $('fyear').innerHTML = YEARS().map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
   document.addEventListener('pointerdown', wakeAudio, { passive: true });
   document.addEventListener('pointerup', wakeAudio, { passive: true });
   document.addEventListener('keydown', wakeAudio);
 
-  $('question').onchange = e => pick({ q: e.target.value, car: '' });
+  $('question').onchange = e => { if (e.target.value === 'paste') { e.target.value = state.q; openPaste(); } else pick({ q: e.target.value, car: '' }); };
+  $('askOpen').onclick = openPaste;
+  const copyAsk = $('askCopy').onclick = async () => toast(await copyText($('askText').textContent) ? '질문을 복사했어요. 쓰는 AI에 붙여 넣으세요' : '복사하지 못했어요');
+  $('pasteText').oninput = renderPaste;
+  $('pasteClip').onclick = async () => { try { $('pasteText').value = await navigator.clipboard.readText(); renderPaste(); } catch { $('pasteText').focus(); } };
+  $('pasteDemo').onclick = () => { const q = question(); $('pasteText').value = `${q.text}\n${q.cars_latest.map(c => c.name).join(', ')}`; renderPaste(); };
+  $('pasteList').onclick = e => { const b = e.target.closest('button'); if (b) { $('paste').close(); pick({ q: bestQ(b.dataset.car), car: b.dataset.car }); toTop(); } };
+  $('pasteKeep').onclick = e => { const l = e.target._add; if (!l.length) return copyAsk(); const ok = keepMine({ cars: [...mine.cars, ...l] }); renderMine(); renderPaste(); toast(ok ? `${l.length}대를 후보에 담았어요` : '이 브라우저에는 저장되지 않아요. 창을 닫으면 사라져요'); };
   $('find').onclick = openFinder;
   $('fq').oninput = search;
   $('fq').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); const b = $('flist').querySelector('button'); if (b) choose(b._p); } };
@@ -730,13 +761,13 @@ function bind() {
     pick({ q: bestQ(b.dataset.car), car: b.dataset.car }); toTop();
   };
   const jump = (e, id) => { if (e.target.closest(`a[href="#${id}"]`)) { e.preventDefault(); $(id).scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' }); } }; // 주소에 적힌 상태를 지우지 않고 옮겨 간다
-  $('why').onclick = e => jump(e, 'mine'); $('country').onclick = e => jump(e, 'nation');
+  $('why').onclick = e => { if (e.target.closest('a[href="#paste"]')) { e.preventDefault(); openPaste(); } else jump(e, 'mine'); }; $('country').onclick = e => jump(e, 'nation');
   $('stage').onclick = e => { if (e.target.closest('#loupe') && $('stage').classList.contains('hit')) openReal(); else run(); };
   $('stage').onkeydown = e => { if (e.target.closest('#loupe') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openReal(); } };
   $('sub').onclick = e => { if (e.target.closest('.said')) openEasy(); };
   $('fitOpen').onclick = () => { $('fitBox').hidden = false; $('fitOpen').hidden = true; };
   $('fitRange').oninput = e => { keepMine({ pxmm: Number(e.target.value) }); drawReal(); };
-  for (const d of [$('easy'), $('real'), $('finder')]) d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+  for (const d of [$('easy'), $('real'), $('finder'), $('paste')]) d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
   const sound = () => $('sound').setAttribute('aria-pressed', soundOn);
   $('sound').onclick = () => { soundOn = !soundOn; sound(); wakeAudio(); try { localStorage.setItem('sound', soundOn ? 'on' : 'off'); } catch {} };
   sound();
@@ -772,7 +803,7 @@ function bind() {
   new ResizeObserver(() => { if (J) build(); }).observe($('stage'));
   new ResizeObserver(() => { if (J) { drawWall(); drawYears(); } }).observe($('plot'));
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { drawWall(); drawYears(); });
-  addEventListener('hashchange', () => { if (/^#(nation|mine|app)$/.test(location.hash)) return; here = null; pick(readHash()); findHere(); });
+  addEventListener('hashchange', () => { if (/^#(nation|mine|app|ask|paste)$/.test(location.hash)) return; here = null; pick(readHash()); findHere(); });
 }
 
 /* ───────── 시작 ───────── */

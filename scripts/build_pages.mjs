@@ -192,7 +192,7 @@ ${src(null, '', spans.map(i => LAW(B.eras[i])).join(''))}
   try {
     await c.size(390, 844); await c.media(['prefers-reduced-motion', 'reduce']); await c.goto(pathToFileURL(path.join(WEB, 'index.html')).href);
     for (let i = 0; i < 80 && !await c.ev(`app.dataset.load==='ready'&&!app.dataset.cast&&app.dataset.v!=='wait'`); i++) await wait(50);
-    const drawn = await c.ev(`Object.fromEntries(['why','place','question','who','big','sub','country','cars','src','callout','natTitle','natBody','natCars','wall','facts','natSrc','natDim','natYear','mineNote','tableMode','tableNote','diffNote','diff','evTitle','evBody','aiTitle','aiNote','aiRates','evQ','rates','evNote','srcQ','srcQNote','srcLand','srcLaw'].map(id=>[id,document.getElementById(id).outerHTML]).concat([['tbody',table.tBodies[0].outerHTML]]))`);
+    const drawn = await c.ev(`Object.fromEntries(['why','place','question','who','big','sub','country','cars','src','callout','natTitle','natBody','natCars','wall','facts','natSrc','natDim','natYear','askBody','askText','askSrc','mineNote','tableMode','tableNote','diffNote','diff','evTitle','evBody','aiTitle','aiNote','aiRates','evQ','rates','evNote','srcQ','srcQNote','srcLand','srcLaw'].map(id=>[id,document.getElementById(id).outerHTML]).concat([['tbody',table.tBodies[0].outerHTML]]))`);
     if (!/걸려요|들어가/.test(drawn.big)) throw Error('첫 화면 판정이 비었다: ' + drawn.big);
     for (let [id, html] of Object.entries(drawn)) {
       const at = id === 'tbody' ? /<tbody><\/tbody>/ : id === 'tableMode' ? /<div[^>]*\bid="tableMode"[^>]*>[\s\S]*?<\/div>/ : new RegExp(`<(\\w+)[^>]*\\bid="${id}"[^>]*></\\1>`);

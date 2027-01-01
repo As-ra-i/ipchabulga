@@ -1,9 +1,9 @@
-// 헤드리스 크롬으로 실제 화면을 조작해 확인한다: node scripts/check.mjs <캡처 폴더> [touch|find|data|shots|states|pages]
+// 헤드리스 크롬으로 실제 화면을 조작해 확인한다: node scripts/check.mjs <캡처 폴더> [touch|find|ask|data|shots|states|pages]
 // 묶음끼리 동시에 돌려도 된다(scripts/check.sh). 판정과 전국 수는 앱 코드를 쓰지 않고 원본 자료에서 따로 계산해 견준다.
 import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { pathToFileURL, fileURLToPath } from 'node:url';
 import { openChrome, wait } from './chrome.mjs'; import '../web/core.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), out = path.resolve(process.argv[2]), part = process.argv[3]; fs.mkdirSync(out, { recursive: true });
-const PARTS = ['touch', 'find', 'data', 'shots', 'states', 'pages'], on = p => !part || part === p;
+const PARTS = ['touch', 'find', 'data', 'shots', 'states', 'pages', 'ask'], on = p => !part || part === p;
 const c = await openChrome(9377 + PARTS.indexOf(part)), { send, ev, errs, size } = c;
 const media = (d, ...more) => c.media(['prefers-color-scheme', d], ...more), shot = (n, full) => c.shot(path.join(out, n + '.png'), full), CALM = ['prefers-reduced-motion', 'reduce'];
 const url = pathToFileURL(path.join(root, 'web/index.html')).href;
@@ -60,7 +60,7 @@ try {
     await c.goto('about:blank'); await go(H('vehicles-cars-best-general', '기아 레이', { t: '2020' })); ok('받은 링크의 건물이 먼저', await ev('place.textContent') === '2020년 허가 건물');
     await ev('localStorage.setItem("mine",JSON.stringify({...JSON.parse(localStorage.mine),week:"2020-01-05"}))'); await c.goto('about:blank'); await go(); ok('새 주 알림', (await ev('why.textContent')).includes('추천이 새로 나왔어요'));
     await ev('mineList.querySelector(".go").click()'); await settle(); ok('후보를 누르면 그 차로', (await ev('who.textContent')).includes('캐스퍼 일렉트릭'));
-    await ev('mineList.querySelector(".drop").click();mineList.querySelector(".drop").click()'); ok('빼면 처음 문구로', await ev('mineList.children.length===0&&why.textContent.includes("허가받은 해")')); await ev('localStorage.removeItem("mine")'); await c.goto('about:blank');
+    await ev('mineList.querySelector(".drop").click();mineList.querySelector(".drop").click()'); ok('빼면 처음 문구로', await ev('mineList.children.length===0&&why.textContent.includes("답변을 붙여 넣어")')); await ev('localStorage.removeItem("mine")'); await c.goto('about:blank');
     // AI가 한 말, 실제 크기
     await go(); ok('AI가 주차하기 편하다고 한 수', (await ev('sub.textContent')).includes(`AI ${q0.cars_latest[0].easy.length}곳`), await ev('sub.textContent'));
     await ev('sub.querySelector(".said").click()'); await wait(150); ok('답변 문장과 원문 링크', await ev(`easy.open&&easyList.children.length===${q0.cars_latest[0].easy.length}&&easySrc.querySelector('a').href.endsWith('/q/${EV}')&&easy.getBoundingClientRect().bottom<=innerHeight+1&&easy.scrollWidth<=easy.clientWidth`)); await shot('23-easy');
@@ -113,6 +113,30 @@ try {
     await go(H(EV, '현대 캐스퍼 일렉트릭', { t: '199511', b: DS.id })); await until(`place.textContent.startsWith('두산타워')`); ok('받은 링크의 건물 이름', (await ev(T)).place === '두산타워1995년 허가');
     await go(H(EV, '현대 캐스퍼 일렉트릭', { t: '1995', b: SM.id })); await until(`place.textContent.startsWith('심산빌딩')`); await settle(); t = await ev(T); ok('링크의 때가 틀리면 대장의 때로', t.hash.includes('t=202607') && t.led === '입차가능', t.hash);
     await go(H(EV, '현대 캐스퍼 일렉트릭', { t: '1995', b: '9999999999.1-1' })); await until(`!location.hash.includes('b=')`); t = await ev(T); ok('없는 건물은 버리고 그해로', t.place === '1995년 허가 건물' && !t.hash.includes('b='), t.hash);
+  }
+  if (on('ask')) {
+    // 받은 답변에서 차 찾기: 모든 이름이 제 차로 읽히고, 다른 뜻의 낱말은 차로 세지 않는다
+    const { readCars, shortName } = globalThis.PARKING_CORE, read = s => { const r = readCars(b, s); return [r.cars.map(shortName).join(), r.others.join()].join('/'); }, miss = [];
+    for (const [n, m] of Object.entries(b.models)) for (const s of [n, ...(/^[A-Z]{1,2}$/.test(shortName(n)) ? [] : [shortName(n)]), ...(m.say || [])]) for (const f of [`${s}, `, `1. **${s}**: 좋아요`, `추천은 ${s}입니다.`]) { const g = readCars(b, f).cars; if (g.length !== 1 || g[0] !== n) miss.push(`${f} -> ${g}`); }
+    ok('모든 차 이름을 제 차로 읽음', !miss.length, miss.slice(0, 5).join(' | '));
+    for (const [s, want] of [['캐스퍼 일렉트릭과 캐스퍼', '캐스퍼 일렉트릭,캐스퍼/'], ['레이더와 디스플레이, 플레이', '/'], ['레이는 좋고 레이 EV도 좋아요', '레이,레이 EV/'], ['코나 일렉트릭보다 코나가', '코나 일렉트릭,코나/'], ['니로 EV와 니로 하이브리드', '니로 하이브리드/기아 니로 EV'], ['셀토스 EV', '/셀토스 EV'], ['아이오닉5, 아이오닉 6', '아이오닉 5,아이오닉 6/'], ['모델 3개를 비교', '/'], ['모델3와 모델Y', 'Model 3,Model Y/'], ['iX3와 X3', 'BMW iX3,BMW X3/'], ['예산 2천만 원, 3가지', '/'], ['EV30, K55, XC600', '/'], ['ES를 눌러요', '/'], ['https://a.kr/ev3 참고', '/'], ['', '/']]) ok(`읽기 '${s}'`, read(s) === want, read(s));
+    await media('light', CALM); await go();
+    const L0 = b.eras[0].m, has = L => K.map(k => `askText.textContent.includes('${say(L[k])}')`).join('&&');
+    ok('우리 건물 제한을 넣은 질문', await ev(`${has(L0)}&&askText.textContent.startsWith('${q0.text}')`), await ev('askText.textContent')); await ev('ask.scrollIntoView();scrollBy(0,-60)'); await shot('61-ask'); await ev('scrollTo(0,0)');
+    await ev(`why.querySelector('a').click()`); await wait(100); ok('첫 화면에서 바로 붙여 넣기 창', await ev(`paste.open&&pasteSum.textContent===''&&!pasteDemo.hidden&&pasteKeep.hidden`));
+    await ev('pasteDemo.click()'); ok('이번 주 추천으로 해 보기', await ev(`pasteList.children.length===${q0.cars_latest.length}&&pasteDemo.hidden`) && await ev('pasteSum.textContent') === `${q0.cars_latest.length}대 모두 못 들어가요` && await ev('pasteKeep.textContent') === '다시 물을 질문 복사', await ev('pasteSum.textContent'));
+    const mix = '도심에서는 기아 모닝과 레이가 무난하고, 전기차라면 EV4나 캐스퍼 일렉트릭, 세단은 아반떼를 추천해요.'; await ev(`pasteText.value='${mix}';pasteText.oninput()`);
+    const want = ['기아 모닝', '기아 레이', '현대 캐스퍼 일렉트릭', '현대 아반떼'].map(n => [n, no(b.models[n], L0)]), fits = want.filter(x => !x[1]).length;
+    ok('붙여 넣은 차의 판정이 원본과 같음', JSON.stringify(await ev(`[...pasteList.children].map(l=>[l.firstChild.dataset.car,l.querySelector('.dot').className.includes('no')])`)) === JSON.stringify(want) && await ev('pasteSum.textContent') === `${want.length}대 중 ${fits}대가 들어가요` && await ev('pasteMore.textContent').then(x => x.endsWith('기아 EV4')), await ev('pasteSum.textContent+" "+pasteMore.textContent'));
+    ok('붙여 넣은 차 옆 GenRank.com 원문', await ev(`[...pasteList.querySelectorAll('a')].length===4&&[...pasteList.querySelectorAll('a')].every(a=>a.href.startsWith('https://www.genrank.com/ko-kr/e/'))`)); await shot('62-paste');
+    await ev('pasteKeep.click()'); ok('들어가는 차만 후보에', await ev(`mineList.children.length===${fits}&&pasteKeep.hidden`)); ok('붙여 넣은 글은 남기지 않음', await ev(`!JSON.stringify({...localStorage}).includes('무난하고')&&!location.href.includes('무난')`));
+    await ev(`pasteText.value='좋은 차는 많아요';pasteText.oninput()`); ok('차가 없으면 안내', await ev(`pasteSum.textContent==='판정할 수 있는 차를 찾지 못했어요'&&pasteMore.textContent.includes('${Object.keys(b.models).length}종')&&pasteKeep.hidden`));
+    await ev(`pasteText.value='<img src=x onerror=alert(1)> 아반떼';pasteText.oninput()`); ok('글 속 태그를 그리지 않음', await ev(`!paste.querySelector('img')&&pasteList.children.length===1`));
+    await ev(`pasteList.querySelector('.go').click()`); await settle(); ok('누르면 입구에 넣어 봄', await ev(`!paste.open&&who.textContent.includes('아반떼')`) && (await ev(T)).led === (no(b.models['현대 아반떼'], L0) ? '입차불가' : '입차가능'), await ev('who.textContent'));
+    await ev(`question.value='paste';question.onchange({target:question})`); ok('질문 목록에서도 열림', await ev(`paste.open&&question.value!=='paste'`)); await ev('paste.close()');
+    await go(H(EV, '현대 캐스퍼 일렉트릭', { dim: '5000x1700x1500x1400' })); ok('안내판 숫자로도 질문을 만듦', await ev(has({ length: 5000, width: 1700, height: 1500, weight: 1400 })));
+    await ev('localStorage.removeItem("mine")'); await size(320, 568); await c.goto('about:blank'); await go(); ok('320 첫 화면 안내 한 줄', await ev('why.getClientRects().length===1&&why.scrollWidth<=why.clientWidth&&src.getBoundingClientRect().height<20'), await ev('[why.scrollWidth,why.clientWidth,src.getBoundingClientRect().height].join()'));
+    await ev(`why.querySelector('a').click();pasteText.value='${mix}';pasteText.oninput()`); await wait(100); ok('320 에서도 판정 점이 보임', await ev(`[...pasteList.querySelectorAll('.dot')].every(d=>d.getBoundingClientRect().width>6)`)); ok('320 창 가로 넘침 없음', await ev('paste.scrollWidth<=paste.clientWidth&&document.documentElement.scrollWidth===320')); await shot('63-paste-320'); await size(390, 844);
   }
   if (on('data')) {
     // 모든 질문, 차, 허가 시기, 크기의 화면 판정과 전국 수를 원본과 대조

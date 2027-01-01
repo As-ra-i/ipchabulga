@@ -44,7 +44,7 @@
       "width": 1850,
       "height": 1560,
       "weight": 1750,
-      "weight_max": 1850,
+      "weight_max": 1950,
       "aliases": [
         "EV3",
         "Kia EV3"
@@ -53,11 +53,11 @@
     "테슬라 Model Y": {
       "brand": "테슬라",
       "type": "전기 SUV",
-      "length": 4750,
-      "width": 1921,
-      "height": 1624,
-      "weight": 1909,
-      "weight_max": 1997,
+      "length": 4790,
+      "width": 1920,
+      "height": 1625,
+      "weight": 1920,
+      "weight_max": 2090,
       "aliases": [
         "Model Y",
         "Tesla Model Y",
@@ -82,11 +82,11 @@
     "기아 셀토스": {
       "brand": "기아",
       "type": "소형 SUV",
-      "length": 4390,
-      "width": 1800,
+      "length": 4430,
+      "width": 1830,
       "height": 1600,
-      "weight": 1350,
-      "weight_max": 1465,
+      "weight": 1465,
+      "weight_max": 1585,
       "aliases": [
         "기아 셀토스 하이브리드",
         "셀토스 하이브리드",
@@ -111,8 +111,8 @@
       "length": 4430,
       "width": 1825,
       "height": 1545,
-      "weight": 1405,
-      "weight_max": 1450,
+      "weight": 1450,
+      "weight_max": 1470,
       "aliases": [
         "기아 니로",
         "니로",
@@ -122,11 +122,11 @@
     "현대 아반떼": {
       "brand": "현대",
       "type": "준중형 세단",
-      "length": 4710,
-      "width": 1825,
-      "height": 1420,
-      "weight": 1235,
-      "weight_max": 1370,
+      "length": 4765,
+      "width": 1855,
+      "height": 1425,
+      "weight": 1350,
+      "weight_max": 1490,
       "aliases": [
         "아반떼",
         "아반떼 하이브리드",
@@ -141,8 +141,8 @@
       "length": 5005,
       "width": 1925,
       "height": 1465,
-      "weight": 1800,
-      "weight_max": 1965,
+      "weight": 1830,
+      "weight_max": 2035,
       "aliases": [
         "G80"
       ]
@@ -166,8 +166,8 @@
       "length": 5060,
       "width": 1980,
       "height": 1805,
-      "weight": 1980,
-      "weight_max": 2165,
+      "weight": 1985,
+      "weight_max": 2340,
       "aliases": [
         "Hyundai Palisade",
         "Hyundai Palisade Hybrid",
@@ -179,9 +179,9 @@
       "type": "중형 SUV",
       "length": 4815,
       "width": 1900,
-      "height": 1700,
+      "height": 1695,
       "weight": 1765,
-      "weight_max": 1935,
+      "weight_max": 1985,
       "aliases": [
         "기아 쏘렌토 하이브리드",
         "기아 쏘렌토 하이브리드 (MQ4)",
@@ -192,11 +192,11 @@
     "현대 싼타페": {
       "brand": "현대",
       "type": "중형 SUV",
-      "length": 4830,
+      "length": 4880,
       "width": 1900,
       "height": 1720,
-      "weight": 1795,
-      "weight_max": 1945,
+      "weight": 1825,
+      "weight_max": 2010,
       "aliases": [
         "Hyundai Santa Fe Hybrid",
         "싼타페",
@@ -207,10 +207,10 @@
     "볼보 EX30": {
       "brand": "볼보",
       "type": "소형 전기차",
-      "length": 4235,
-      "width": 1840,
+      "length": 4233,
+      "width": 1836,
       "height": 1555,
-      "weight": 1775,
+      "weight": 1810,
       "weight_max": 1810,
       "aliases": [
         "Volvo EX30",
@@ -223,8 +223,8 @@
       "length": 5050,
       "width": 1880,
       "height": 1480,
-      "weight": 1540,
-      "weight_max": 1685,
+      "weight": 1555,
+      "weight_max": 1765,
       "aliases": [
         "K8",
         "K8 하이브리드",
@@ -237,8 +237,8 @@
       "length": 5010,
       "width": 1980,
       "height": 1755,
-      "weight": 2405,
-      "weight_max": 2635,
+      "weight": 2310,
+      "weight_max": 2625,
       "aliases": [
         "Kia EV9",
         "EV9"
@@ -250,8 +250,8 @@
       "length": 4655,
       "width": 1890,
       "height": 1605,
-      "weight": 1930,
-      "weight_max": 2145,
+      "weight": 1890,
+      "weight_max": 2160,
       "aliases": [
         "아이오닉 5",
         "현대 아이오닉5"
@@ -260,11 +260,11 @@
     "현대 그랜저": {
       "brand": "현대",
       "type": "준대형 세단",
-      "length": 5035,
+      "length": 5050,
       "width": 1880,
       "height": 1460,
-      "weight": 1620,
-      "weight_max": 1750,
+      "weight": 1600,
+      "weight_max": 1795,
       "aliases": [
         "그랜저",
         "그랜저 하이브리드",
@@ -277,8 +277,8 @@
       "length": 4685,
       "width": 1865,
       "height": 1660,
-      "weight": 1525,
-      "weight_max": 1675,
+      "weight": 1565,
+      "weight_max": 1745,
       "aliases": [
         "기아 스포티지 하이브리드",
         "스포티지",
@@ -291,8 +291,8 @@
       "length": 3595,
       "width": 1595,
       "height": 1575,
-      "weight": 985,
-      "weight_max": 1030,
+      "weight": 995,
+      "weight_max": 1065,
       "aliases": [
         "캐스퍼",
         "현대 캐스퍼 (가솔린)"
@@ -305,7 +305,7 @@
       "width": 1875,
       "height": 1675,
       "weight": 1895,
-      "weight_max": 1935,
+      "weight_max": 2095,
       "aliases": [
         "EV5",
         "Kia EV5"
@@ -329,8 +329,8 @@
       "length": 3595,
       "width": 1595,
       "height": 1700,
-      "weight": 1040,
-      "weight_max": 1060,
+      "weight": 1085,
+      "weight_max": 1090,
       "aliases": [
         "레이"
       ]
@@ -341,8 +341,8 @@
       "length": 4350,
       "width": 1825,
       "height": 1580,
-      "weight": 1365,
-      "weight_max": 1520,
+      "weight": 1360,
+      "weight_max": 1530,
       "aliases": [
         "코나",
         "코나 하이브리드",
@@ -355,7 +355,7 @@
       "length": 4355,
       "width": 1825,
       "height": 1575,
-      "weight": 1620,
+      "weight": 1625,
       "weight_max": 1740,
       "aliases": [
         "코나 일렉트릭"
@@ -367,8 +367,8 @@
       "length": 3595,
       "width": 1595,
       "height": 1485,
-      "weight": 915,
-      "weight_max": 955,
+      "weight": 975,
+      "weight_max": 1010,
       "aliases": [
         "모닝"
       ]
@@ -379,8 +379,8 @@
       "length": 4905,
       "width": 1860,
       "height": 1445,
-      "weight": 1450,
-      "weight_max": 1595,
+      "weight": 1425,
+      "weight_max": 1540,
       "aliases": [
         "K5",
         "K5 하이브리드",
@@ -390,11 +390,11 @@
     "현대 투싼": {
       "brand": "현대",
       "type": "준중형 SUV",
-      "length": 4640,
-      "width": 1865,
-      "height": 1665,
-      "weight": 1520,
-      "weight_max": 1680,
+      "length": 4700,
+      "width": 1905,
+      "height": 1685,
+      "weight": 1630,
+      "weight_max": 1815,
       "aliases": [
         "현대 투싼 하이브리드",
         "투싼 하이브리드",
@@ -408,7 +408,7 @@
       "width": 1880,
       "height": 1550,
       "weight": 1885,
-      "weight_max": 2160,
+      "weight_max": 2100,
       "aliases": [
         "EV6",
         "Kia EV6",
@@ -421,8 +421,8 @@
       "length": 4910,
       "width": 1860,
       "height": 1445,
-      "weight": 1435,
-      "weight_max": 1565,
+      "weight": 1475,
+      "weight_max": 1610,
       "aliases": [
         "쏘나타",
         "쏘나타 디 엣지",
@@ -436,8 +436,8 @@
       "length": 4955,
       "width": 1880,
       "height": 1475,
-      "weight": 1845,
-      "weight_max": 2020,
+      "weight": 1750,
+      "weight_max": 2215,
       "aliases": [
         "벤츠 E클래스",
         "Mercedes-Benz E-Class"
@@ -449,8 +449,8 @@
       "length": 5060,
       "width": 1900,
       "height": 1515,
-      "weight": 1815,
-      "weight_max": 1965,
+      "weight": 1835,
+      "weight_max": 2300,
       "aliases": [
         "BMW 5 Series",
         "BMW 520i",
@@ -473,11 +473,11 @@
     "BMW iX3": {
       "brand": "BMW",
       "type": "중형 전기 SUV",
-      "length": 4735,
-      "width": 1890,
-      "height": 1670,
-      "weight": 2235,
-      "weight_max": 2255,
+      "length": 4780,
+      "width": 1895,
+      "height": 1635,
+      "weight": 2360,
+      "weight_max": 2360,
       "aliases": [
         "iX3"
       ]
@@ -512,8 +512,8 @@
       "length": 5155,
       "width": 1995,
       "height": 1775,
-      "weight": 2045,
-      "weight_max": 2195,
+      "weight": 2080,
+      "weight_max": 2175,
       "aliases": [
         "카니발",
         "기아 카니발 하이브리드"
@@ -525,8 +525,8 @@
       "length": 4755,
       "width": 1920,
       "height": 1660,
-      "weight": 1935,
-      "weight_max": 2050,
+      "weight": 1930,
+      "weight_max": 2045,
       "aliases": []
     },
     "볼보 XC90": {
@@ -536,7 +536,7 @@
       "width": 1960,
       "height": 1770,
       "weight": 2150,
-      "weight_max": 2330,
+      "weight_max": 2350,
       "aliases": []
     },
     "기아 K3": {
@@ -558,7 +558,7 @@
       "width": 1900,
       "height": 1645,
       "weight": 1930,
-      "weight_max": 2160,
+      "weight_max": 2170,
       "aliases": []
     },
     "KG모빌리티 티볼리": {
@@ -576,11 +576,11 @@
     "BMW X5": {
       "brand": "BMW",
       "type": "대형 SUV",
-      "length": 4935,
-      "width": 2005,
-      "height": 1765,
-      "weight": 2195,
-      "weight_max": 2480,
+      "length": 5020,
+      "width": 2000,
+      "height": 1750,
+      "weight": 2370,
+      "weight_max": 2435,
       "aliases": []
     },
     "제네시스 G90": {
@@ -589,8 +589,8 @@
       "length": 5275,
       "width": 1930,
       "height": 1490,
-      "weight": 2025,
-      "weight_max": 2190,
+      "weight": 2035,
+      "weight_max": 2250,
       "aliases": [
         "G90"
       ]
@@ -601,8 +601,8 @@
       "length": 4720,
       "width": 1850,
       "height": 1440,
-      "weight": 1765,
-      "weight_max": 1828,
+      "weight": 1760,
+      "weight_max": 1855,
       "aliases": [
         "Tesla Model 3",
         "Tesla Model 3 Premium Long Range RWD",
@@ -615,11 +615,11 @@
     "현대 아이오닉 6": {
       "brand": "현대",
       "type": "중형 전기 세단",
-      "length": 4855,
+      "length": 4925,
       "width": 1880,
       "height": 1495,
-      "weight": 1800,
-      "weight_max": 2095,
+      "weight": 1825,
+      "weight_max": 2080,
       "aliases": [
         "아이오닉 6",
         "아이오닉 6 롱레인지",
@@ -630,11 +630,11 @@
     "제네시스 GV80": {
       "brand": "제네시스",
       "type": "대형 SUV",
-      "length": 4940,
+      "length": 4950,
       "width": 1975,
       "height": 1715,
       "weight": 2075,
-      "weight_max": 2255,
+      "weight_max": 2385,
       "aliases": [
         "GV80"
       ]
@@ -644,19 +644,19 @@
       "type": "대형 SUV",
       "length": 4925,
       "width": 2010,
-      "height": 1775,
-      "weight": 2295,
-      "weight_max": 2470,
+      "height": 1780,
+      "weight": 2375,
+      "weight_max": 2375,
       "aliases": []
     },
     "메르세데스-벤츠 S-클래스": {
       "brand": "벤츠",
       "type": "대형 세단",
-      "length": 5290,
+      "length": 5305,
       "width": 1920,
       "height": 1505,
-      "weight": 2095,
-      "weight_max": 2245,
+      "weight": 2195,
+      "weight_max": 2410,
       "aliases": []
     },
     "토요타 RAV4 하이브리드": {
@@ -666,7 +666,7 @@
       "width": 1855,
       "height": 1685,
       "weight": 1685,
-      "weight_max": 1735,
+      "weight_max": 1775,
       "aliases": [
         "Toyota RAV4 하이브리드",
         "토요타 RAV4"
@@ -678,8 +678,8 @@
       "length": 4780,
       "width": 1880,
       "height": 1680,
-      "weight": 1750,
-      "weight_max": 1810,
+      "weight": 1655,
+      "weight_max": 1765,
       "aliases": [
         "르노 그랑 콜레오스 E-Tech",
         "그랑 콜레오스 하이브리드"
@@ -692,7 +692,7 @@
       "width": 1890,
       "height": 1720,
       "weight": 1520,
-      "weight_max": 1670,
+      "weight_max": 1685,
       "aliases": [
         "KGM Torres Hybrid",
         "KGM 토레스 EVX"
@@ -724,18 +724,18 @@
       "length": 4715,
       "width": 1825,
       "height": 1440,
-      "weight": 1580,
-      "weight_max": 1690,
+      "weight": 1635,
+      "weight_max": 1770,
       "aliases": []
     },
     "렉서스 ES": {
       "brand": "렉서스",
       "type": "준대형 세단",
-      "length": 4975,
-      "width": 1865,
-      "height": 1445,
-      "weight": 1680,
-      "weight_max": 1720,
+      "length": 5140,
+      "width": 1920,
+      "height": 1555,
+      "weight": 1830,
+      "weight_max": 1890,
       "aliases": [
         "Lexus ES"
       ]
@@ -746,8 +746,8 @@
       "length": 4720,
       "width": 1890,
       "height": 1645,
-      "weight": 1955,
-      "weight_max": 2030,
+      "weight": 1915,
+      "weight_max": 1965,
       "aliases": [
         "Mercedes-Benz GLC"
       ]
